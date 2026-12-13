@@ -1,0 +1,46 @@
+@startuml proces_virtualny_clen
+' Diagram aktivít – pridanie virtuálneho člena bez konta
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFBE6
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+}
+
+|Vodca|
+|Mobilná aplikácia|
+|Backend|
+
+|Vodca|
+start
+:Na karte Členovia zvolí\n„Pridať člena“;
+:Zadá prezývku člena;
+|Mobilná aplikácia|
+if (Prezývka vyplnená?) then (nie)
+  :Zobrazí chybu formulára;
+  stop
+else (áno)
+endif
+:Vygeneruje identifikátor člena
+(bez konta a profilu);
+|Backend|
+:Overí, že zapisujúci je vodca;
+:Vytvorí členstvo s rolou skaut;
+|Mobilná aplikácia|
+:Zobrazí člena v zozname členov;
+|Vodca|
+:Otvorí pokrok člena;
+:Plní a overuje úlohy\nza člena;
+|Backend|
+:Pri prvom zápise vytvorí
+záznam o pokroku člena;
+stop
+@enduml

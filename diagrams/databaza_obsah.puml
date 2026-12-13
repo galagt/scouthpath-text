@@ -1,0 +1,129 @@
+@startuml databaza_obsah
+' Relačný model dát systému Scout Path – obsah programu a konfigurácia (ER, crow's foot)
+' JSON obsah programu a dokument config/app prevedené do normalizovaných tabuliek.
+' * = primárny kľúč, <<FK>> = cudzí kľúč, NULL = nepovinné
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+skinparam class {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam package {
+  BorderColor #333333
+  FontStyle bold
+}
+
+package "Konfigurácia (config/app)" as Config {
+
+  entity "app_config" as app_config {
+    * platform : enum {all, android, ios}
+    --
+    min_version : string
+    store_url : string NULL
+  }
+
+  entity "content_version" as content_version {
+    * schema : int
+    --
+    version : int
+  }
+}
+
+package "Obsah programu (repozitár obsahu, iba na čítanie)" as Content {
+
+  entity "badge" as badge {
+    * id : string
+    --
+    name : string
+    category : enum {merit, challenge,\n  highest_award}
+    age : string
+  }
+
+  entity "badge_level" as badge_level {
+    * id : string
+    --
+    badge_id : string <<FK>>
+    name : string
+    description : string NULL
+    image : string
+  }
+
+  entity "path" as path {
+    * id : string
+    --
+    name : string
+  }
+
+  entity "path_part" as path_part {
+    * id : string
+    --
+    path_id : string <<FK>>
+    name : string
+    color : string
+  }
+
+  entity "path_chapter" as path_chapter {
+    * id : string
+    --
+    part_id : string <<FK>>
+    name : string
+  }
+
+  entity "task" as task {
+    * id : string
+    --
+    badge_level_id : string <<FK>> NULL
+    path_chapter_id : string <<FK>> NULL
+    name : string NULL
+    description : string
+    validator : enum {me, leader}
+  }
+
+  entity "task_badge" as task_badge {
+    * task_id : string <<FK>>
+    * badge_id : string <<FK>>
+  }
+
+  entity "horizon_part" as horizon_part {
+    * id : string
+    --
+    name : string
+    required_minutes : int
+  }
+
+  entity "horizon_chapter" as horizon_chapter {
+    * id : string
+    --
+    part_id : string <<FK>> NULL
+    name : string
+    goal : string
+  }
+
+  entity "horizon_part_optional" as horizon_part_optional {
+    * part_id : string <<FK>>
+    * chapter_id : string <<FK>>
+  }
+}
+
+badge ||--|{ badge_level
+badge_level |o--o{ task
+path ||--|{ path_part
+path_part ||--|{ path_chapter
+path_chapter |o--o{ task
+task ||--o{ task_badge
+badge ||--o{ task_badge
+horizon_part |o--o{ horizon_chapter
+horizon_part ||--o{ horizon_part_optional
+horizon_chapter ||--o{ horizon_part_optional
+
+' --- Rozloženie ---
+app_config -[hidden]right- content_version
+content_version -[hidden]down- path
+@enduml

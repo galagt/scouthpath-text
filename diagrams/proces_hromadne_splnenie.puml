@@ -1,0 +1,57 @@
+@startuml proces_hromadne_splnenie
+' Diagram aktivít – hromadné splnenie úloh vodcom
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFBE6
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+}
+
+|Vodca|
+|Mobilná aplikácia|
+|Backend|
+
+|Vodca|
+start
+:Na karte Členovia zvolí\nhromadné splnenie;
+|Backend|
+:Vráti aktívnych členov družiny;
+|Mobilná aplikácia|
+:Zobrazí členov bez vodcov\na prehliadač programu;
+|Vodca|
+:Vyberie úlohy v programe;
+:Vyberie členov;
+:Potvrdí „Splniť“;
+|Mobilná aplikácia|
+if (Vybraná aspoň jedna úloha\na jeden člen?) then (nie)
+  stop
+else (áno)
+endif
+:Zablokuje tlačidlo,\nzobrazí priebeh;
+repeat
+  :Pripraví dávku záznamov o pokroku
+  (najviac 500 členov): úlohy **splnené**,
+  overil vodca, dátum splnenia a overenia;
+  |Backend|
+  :Overí, že zapisujúci je
+  vodca družiny;
+  :Zapíše dávku;
+  |Mobilná aplikácia|
+  :Aktualizuje priebeh;
+repeat while (Zostávajú členovia\na zápis bol úspešný?) is (áno)
+->nie;
+if (Všetky dávky zapísané?) then (áno)
+  :Zatvorí dialóg;
+else (nie)
+  :Odblokuje tlačidlo\n(zapísané dávky zostávajú);
+endif
+stop
+@enduml

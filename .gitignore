@@ -29,3 +29,5 @@ _minted/
 *.xmpi
 *.xmpdata
 ctufit-thesis.pdf
+# local tool cache (biber workaround, see Makefile)
+.cache/

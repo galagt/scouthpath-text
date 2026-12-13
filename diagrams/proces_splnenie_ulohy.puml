@@ -1,0 +1,70 @@
+@startuml proces_splnenie_ulohy
+' Diagram aktivít – splnenie úlohy skautom
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFBE6
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+}
+
+|Skaut|
+start
+:Otvorí úlohu\n(stupeň odborky, Skautský chodník\nalebo zoznam „Moje úlohy“);
+|Mobilná aplikácia|
+if (Červený stupeň a zelený\nešte nie je splnený?) then (áno)
+  :Zobrazí zámok namiesto\ntlačidla splnenia;
+  stop
+else (nie)
+endif
+|Skaut|
+if (Úloha „splním úlohu z odborky X“?) then (áno)
+  |Mobilná aplikácia|
+  :Ponúkne úlohy z odborky X
+  (bez použitých, čakajúcich
+  a uzamknutých);
+  |Skaut|
+  :Vyberie úlohu (alebo viac\nopakovateľných úloh);
+else (nie)
+endif
+:Označí úlohu ako splnenú;
+|Mobilná aplikácia|
+if (Body určuje vodca?) then (áno)
+  if (Je členom družiny?) then (áno)
+    :Stav **čaká**
+    „Úloha odoslaná na pridelenie bodov“;
+  else (nie)
+    |Skaut|
+    :Zadá počet bodov;
+    |Mobilná aplikácia|
+    :Stav **splnená** s bodmi;
+  endif
+else (nie)
+  if (Overuje skaut sám\n(overovateľ „ja“)?) then (áno)
+    :Stav **splnená**
+    (overil sám seba);
+  else (nie)
+    :Stav **čaká**
+    „Úloha odoslaná na schválenie“;
+  endif
+endif
+|Backend|
+:Uloží stav úlohy, dátum splnenia,
+prípadne overenie a body
+do záznamu o pokroku;
+|Mobilná aplikácia|
+if (Zápis úspešný?) then (nie)
+  :Zobrazí „Nepodarilo sa uložiť,\nskús to znova“;
+  stop
+else (áno)
+endif
+:Aktualizuje pokrok\n(čakajúca úloha má ikonu budíka);
+stop
+@enduml

@@ -1,0 +1,64 @@
+@startuml nasadenie
+' UML 2 diagram nasadenia systému Scout Path (konkrétne technológie)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam node {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+}
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+
+' --- Distribúcia ---
+node "App Store" <<distribučná platforma>> as AppStore {
+  artifact "Runner.ipa" as Ipa
+}
+node "Google Play" <<distribučná platforma>> as Play {
+  artifact "scout_path.aab" as Aab
+}
+
+' --- Zariadenia používateľov (spoločný kód vo Flutteri) ---
+node "Mobilné zariadenie (iOS)" <<device>> as IosDev {
+  node "iOS 15+" <<executionEnvironment>> as IosOS {
+    artifact "Runner.app" as IosApp
+  }
+}
+node "Mobilné zariadenie (Android)" <<device>> as AndroidDev {
+  node "Android" <<executionEnvironment>> as AndroidOS {
+    artifact "scout_path.apk" as Apk
+  }
+}
+node "Mobilné zariadenie" <<device>> as Device
+
+' --- Cloudové služby ---
+node "GitHub" <<cloud>> as GitHub {
+  artifact "scoutpath-content\n(Git repozitár)" as ContentRepo
+}
+node "Firebase (Google Cloud)" <<cloud>> as Firebase {
+  node "Firebase Crashlytics" as Crashlytics
+  node "Cloud Firestore" as Firestore {
+    artifact "firestore.rules" as Rules
+    artifact "config/app" as Config
+  }
+  node "Firebase Authentication" as FAuth
+}
+
+' --- Distribúcia aplikácie ---
+AppStore -- IosDev : inštalácia /\naktualizácia
+Play -- AndroidDev : inštalácia /\naktualizácia
+
+' --- Špecializácia zariadení ---
+IosDev --|> Device
+AndroidDev --|> Device
+
+' --- Komunikačné cesty ---
+Device -- GitHub : HTTPS
+Device -- Crashlytics : HTTPS
+Device -- Firestore : gRPC / HTTPS
+Device -- FAuth : HTTPS
+
+Firestore -right- FAuth : overenie\nID tokenu
+@enduml

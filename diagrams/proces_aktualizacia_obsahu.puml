@@ -1,0 +1,78 @@
+@startuml proces_aktualizacia_obsahu
+' Sekvenčný diagram – aktualizácia obsahu programu bez vydania novej verzie aplikácie
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam sequence {
+  ParticipantBackgroundColor #FFFBE6
+  ParticipantBorderColor #333333
+  LifeLineBorderColor #333333
+  GroupBorderColor #333333
+  GroupBackgroundColor #F4F4F4
+}
+skinparam database {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+autonumber "0."
+hide footbox
+
+participant "Mobilná aplikácia" as App
+database "Lokálne úložisko" as Store
+participant "Backend" as Backend
+participant "Repozitár obsahu" as Repo
+participant "Služba hlásenia chýb" as Err
+
+== Štart aplikácie (bez sieťovej komunikácie) ==
+App -> App : načíta obsah pribalený v aplikácii
+App -> Store : načítaj najnovší uložený balík\n(aktívny, inak predchádzajúci)
+loop pre každého kandidáta novšieho ako pribalený obsah
+  Store --> App : manifest a súbory balíka
+  App -> App : over veľkosť a SHA-256 súborov,\nvaliduj obsah
+  alt balík je poškodený
+    App -> Store : zahoď balík
+  end
+end
+App -> App : použije najnovší platný obsah\n(inak pribalený)
+
+== Kontrola aktualizácie na pozadí ==
+App -> Backend : odber konfigurácie aplikácie
+Backend --> App : verzia obsahu pre schému aplikácie
+note right of App : aj pri každej zmene konfigurácie\na pri návrate aplikácie do popredia
+alt verzia nie je novšia alebo bola predtým zamietnutá
+  App -> App : nič nerobí
+else novšia verzia
+  App -> Repo : GET manifest
+  Repo --> App : manifest (verzia, zoznam súborov s SHA-256)
+  alt manifest je starší ako ohlásená verzia (cache)
+    App -> App : neúspech, skúsi neskôr
+  else manifest je aktuálny
+    loop pre každý chýbajúci súbor
+      alt súbor s rovnakým hashom je v aktívnom balíku
+        App -> Store : použi existujúci súbor
+      else inak
+        App -> Repo : GET súbor
+        Repo --> App : obsah súboru
+      end
+      App -> App : over veľkosť a SHA-256
+    end
+    App -> App : parsuj a validuj celý obsah
+    alt chybný formát obsahu
+      App -> Store : zapíš verziu medzi zamietnuté
+      App -> Err : nefatálne hlásenie chyby
+    else chyba siete alebo hashu
+      App -> App : neúspech, skúsi neskôr
+    else obsah je platný
+      App -> Store : zapíš súbory do dočasného priečinka\na premenuj na nový balík
+      App -> Store : atomicky nastav aktívny balík\n(starý ako predchádzajúci)
+      App -> Store : zmaž staré balíky
+      App -> App : zobrazí ikonu a oznámenie\n„nový obsah pri ďalšom štarte“
+    end
+  end
+end
+@enduml

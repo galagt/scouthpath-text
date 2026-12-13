@@ -1,0 +1,53 @@
+@startuml proces_vynutena_aktualizacia
+' Diagram aktivít – vynútená aktualizácia aplikácie
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFBE6
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+}
+
+|Používateľ|
+|Mobilná aplikácia|
+|Backend|
+
+|Mobilná aplikácia|
+start
+if (Android alebo iOS?) then (nie)
+  :Aplikácia sa nikdy neblokuje;
+  stop
+else (áno)
+endif
+:Zistí nainštalovanú verziu\n(verzia + číslo zostavenia);
+|Backend|
+:Posiela konfiguráciu aplikácie
+(aj pri každej zmene);
+|Mobilná aplikácia|
+repeat
+  :Zvolí minimálnu verziu
+  pre platformu, inak všeobecnú;
+  if (Konfigurácia chýba\nalebo je neplatná?) then (áno)
+    :Aplikácia funguje normálne;
+  elseif (Nainštalovaná verzia\n< minimálna?) then (áno)
+    :Zobrazí blokujúcu obrazovku
+    „Aktualizovať“;
+    |Používateľ|
+    :Klikne „Aktualizovať“;
+    |Mobilná aplikácia|
+    :Otvorí aplikáciu v obchode
+    (Google Play / App Store);
+  else (nie)
+    :Aplikácia funguje normálne;
+  endif
+repeat while (Zmenila sa konfigurácia?) is (áno)
+->nie;
+stop
+@enduml

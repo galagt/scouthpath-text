@@ -1,0 +1,74 @@
+@startuml proces_pridanie_do_druziny
+' Diagram aktivít – pridanie sa do družiny pomocou kódu, QR kódu alebo odkazu
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFBE6
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+}
+
+|Používateľ|
+start
+switch (Spôsob pridania?)
+case (kód)
+  :Zadá kód družiny\n(alebo vloží odkaz);
+case (QR kód)
+  :Naskenuje QR kód;
+case (odkaz)
+  :Otvorí odkaz\nscoutpath.sk/join/<KÓD>\nfotoaparátom telefónu;
+  |Mobilná aplikácia|
+  :Uloží kód;
+  if (Prihlásený?) then (nie / hosť)
+    :Vyzve na prihlásenie;
+    |Používateľ|
+    :Prihlási sa;
+    |Mobilná aplikácia|
+  else (áno)
+  endif
+  :Zobrazí potvrdenie\n„Pridať sa do družiny?“;
+  |Používateľ|
+  if (Potvrdí?) then (nie)
+    stop
+  else (áno)
+  endif
+endswitch
+|Mobilná aplikácia|
+:Získa kód družiny;
+
+|Backend|
+:Vyhľadá prístupový kľúč\npodľa kódu;
+|Mobilná aplikácia|
+if (Kľúč existuje?) then (nie)
+  :Zobrazí „Neplatný kód družiny“;
+  stop
+else (áno)
+endif
+if (Už je členom družiny?) then (áno)
+  :Prepne aktívnu družinu;
+  :Zobrazí „Už si členom tejto družiny“;
+  stop
+else (nie)
+endif
+|Backend|
+:Overí kód v pravidlách\na vytvorí členstvo\ns rolou z kľúča;
+|Mobilná aplikácia|
+if (Zápis úspešný\n(do 20 s)?) then (nie)
+  :Zobrazí „Nepodarilo sa pridať\ndo družiny, skús to znova“;
+  stop
+else (áno)
+endif
+:Nastaví družinu ako aktívnu;
+|Backend|
+:Vytvorí záznam o pokroku\nčlena v družine;
+|Mobilná aplikácia|
+:Zobrazí „Úspešne ste sa pridali\ndo družiny“;
+stop
+@enduml

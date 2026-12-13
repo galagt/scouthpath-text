@@ -1,0 +1,51 @@
+@startuml proces_vytvorenie_druziny
+' Diagram aktivít – vytvorenie novej družiny
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFBE6
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+}
+
+|Používateľ|
+start
+:Zvolí „Vytvoriť novú družinu“;
+:Zadá názov družiny;
+|Mobilná aplikácia|
+if (Názov vyplnený?) then (nie)
+  :Zobrazí chybu formulára;
+  stop
+else (áno)
+endif
+repeat
+  :Vygeneruje kód pre skautov\na kód pre vodcov\n(8 znakov A–Z, 0–9);
+  |Backend|
+  :Atomicky zapíše dávku:
+  * družinu (vytvoril = používateľ)
+  * členstvo zakladateľa s rolou vodca
+  * prístupový kľúč pre skautov
+  * prístupový kľúč pre vodcov;
+  :Overí pravidlá
+  (zakladateľ, vodca po zápise,
+  kľúče sa nesmú prepísať);
+  |Mobilná aplikácia|
+repeat while (Zamietnuté pre kolíziu kódu\na pokus < 3?) is (áno)
+->nie;
+if (Zápis úspešný?) then (nie)
+  :Zaznamená chybu;
+  stop
+else (áno)
+endif
+:Načíta členstvá a zobrazí družinu;
+|Používateľ|
+:Vidí karty Novinky, Členovia, Úlohy\n(rola vodca);
+stop
+@enduml

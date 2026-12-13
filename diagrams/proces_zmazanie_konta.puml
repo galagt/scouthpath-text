@@ -1,0 +1,70 @@
+@startuml proces_zmazanie_konta
+' Diagram aktivít – zmazanie používateľského konta
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFBE6
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+}
+
+|Používateľ|
+|Mobilná aplikácia|
+|Autentifikačný server|
+|Backend|
+
+|Používateľ|
+start
+:V profile zvolí „Zmazať konto“;
+:Zadá heslo;
+|Mobilná aplikácia|
+:Zobrazí potvrdenie;
+|Používateľ|
+if (Potvrdí?) then (nie)
+  stop
+else (áno)
+endif
+|Autentifikačný server|
+:Znovu overí používateľa heslom;
+if (Heslo správne?) then (nie)
+  |Mobilná aplikácia|
+  :Zobrazí „Nesprávne heslo“;
+  stop
+else (áno)
+endif
+|Backend|
+:Zapíše záznam o zmazanom konte
+(ďalšie zápisy používateľa
+pravidlá odmietnu);
+:Zmaže záznamy o pokroku (dávky);
+:Anonymizuje členstvá (dávky)
+a ukončí aktívne;
+:Zmaže profil používateľa;
+if (Všetky kroky úspešné?) then (nie)
+  |Mobilná aplikácia|
+  :Zaznamená chybu (služba hlásenia chýb);
+  :Zobrazí „Údaje sa nepodarilo zmazať,
+  konto zostáva, skús to znova“;
+  stop
+else (áno)
+endif
+|Mobilná aplikácia|
+:Zruší odbery dát\na vymaže lokálne nastavenia;
+|Autentifikačný server|
+:Zmaže používateľské konto;
+|Mobilná aplikácia|
+:Zobrazí „Konto bolo zmazané“\na úvodnú obrazovku;
+|Backend|
+:Oznámi zmazanie profilu
+ostatným prihláseným zariadeniam;
+|Mobilná aplikácia|
+:Ostatné zariadenia\nzobrazia upozornenie a odhlásia sa;
+stop
+@enduml

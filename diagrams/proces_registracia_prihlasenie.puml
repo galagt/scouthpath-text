@@ -1,0 +1,79 @@
+@startuml proces_registracia_prihlasenie
+' Diagram aktivít – registrácia, prihlásenie a režim hosťa
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFBE6
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+}
+
+|Používateľ|
+|Mobilná aplikácia|
+|Autentifikačný server|
+|Backend|
+
+|Mobilná aplikácia|
+start
+if (Používateľ prihlásený?) then (áno)
+  :Zobrazí domovskú obrazovku;
+  stop
+else (nie)
+endif
+if (Predtým zvolil „Preskočiť“?) then (áno)
+  :Režim hosťa
+  (program iba na prezeranie);
+  stop
+else (nie)
+endif
+:Zobrazí úvodnú obrazovku\n(registrácia / prihlásenie);
+|Používateľ|
+if (Zvolí „Preskočiť“?) then (áno)
+  |Mobilná aplikácia|
+  :Zapamätá voľbu,\nrežim hosťa;
+  stop
+else (nie)
+endif
+|Používateľ|
+if (Zabudol heslo?) then (áno)
+  :Zadá e-mail;
+  |Autentifikačný server|
+  :Odošle e-mail na obnovenie hesla;
+  stop
+else (nie)
+endif
+|Používateľ|
+if (Má konto?) then (nie)
+  :Zadá prezývku, e-mail a heslo;
+  |Autentifikačný server|
+  :Vytvorí konto;
+  |Backend|
+  :Vytvorí profil používateľa
+  (meno, e-mail);
+else (áno)
+  |Používateľ|
+  :Zadá e-mail a heslo;
+  |Autentifikačný server|
+  :Overí prihlasovacie údaje;
+endif
+|Mobilná aplikácia|
+if (Úspešné?) then (nie)
+  :Zobrazí chybovú hlášku\n(napr. e-mail už použitý,\nnesprávne heslo);
+  stop
+else (áno)
+endif
+:Zobrazí domovskú obrazovku;
+if (Čaká kód z odkazu na družinu?) then (áno)
+  :Pokračuje pridaním do družiny
+  (viď proces pridania do družiny);
+else (nie)
+endif
+stop
+@enduml

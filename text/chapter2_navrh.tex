@@ -1,24 +1,61 @@
 \chapter{Návrh}
 Táto kapitola sa venuje návrhu frontendu a backendu. Návrh frontendu sa skladá z LoFi a HiFi prototypu. Návrh backandu sa skladá z návrhu API štruktúry.
+% TODO
 
 \section{Doménový model}
-
+%TODO
 
 \section{Procesy}
-Na základe analýzy musí systém podporovať hlavné procesy. Prvým procesom je autentizácia používateľa, tento proces obsahuje prihlásenie registrovaného používateľa alebo registráciu nového používateľa. Na identifikáciu používateľa slúži emailová adresa. 
+Na základe analýzy musí systém podporovať hlavné procesy. Prvým procesom je autentizácia používateľa, tento proces obsahuje prihlásenie registrovaného používateľa alebo registráciu nového používateľa. Na identifikáciu používateľa slúži emailová adresa. Emailová adresa sa ukladá len pri autentizácií a v aplikácií sa používateľ identifikuje pomocou unikátneho identifikátora vráteného z autentizácie. Aplikácia zároveň podporuje aj hosťovský režim bez prihlásenia. V hosťovskom režime je možné prezerať program ale nie je možná družinová funkcai a ani sledovanie úloh. V prípade že sa používateľ rozhodne pre registráciu alebo prihlásenie tak mu je dodatočne umožnené ich vykonať. Celý proces autentizácie je znázornený na obrázku \ref{fig:proces_registracia_prihlasenie}.
 
-Ďalším procesom je vytvorenie družiny, resp. pridanie sa do už existujúcej družiny. Na zvýšenie bezpečnosti dát v rámci aplikácie som sa rozhodol vytvoriť systém pridávania do družiny založený na unikátnom kóde družiny. Na zlepšenie použitenosti a minimalizáciu chýb pri zadávaní kódu družiny som sa rozhodol vytvoriť systém QR kódov, ktorý umožní používateľom jednoducho naskenovat QR kód a automaticky se přidat do družiny bez nutnosti zadávat kód ručně.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/proces_registracia_prihlasenie}
+    \caption{Proces registrácie a prihlásenia}
+    \label{fig:proces_registracia_prihlasenie}
+\end{figure}
 
-V poslednom rade je najdôležitejší proces označovanie úloh za splnené a potrebné schvaľovanie vedúcim.
+Ďalším procesom je vytvorenie družiny, resp. pridanie sa do už existujúcej družiny. Na zvýšenie bezpečnosti dát v rámci aplikácie som sa rozhodol vytvoriť systém pridávania do družiny založený na unikátnom kóde družiny. Na zlepšenie použitenosti a minimalizáciu chýb pri zadávaní kódu družiny som sa rozhodol vytvoriť aj systém QR kódov, ktorý umožní používateľom jednoducho naskenovat QR kód a automaticky sa pridať do družiny bez nutnosti zadávať kód ručně.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/proces_vytvorenie_druziny}
+    \caption{Proces vytvorenia družiny}
+    \label{fig:proces_vytvorenie_druziny}
+\end{figure}
+
+Družina na svoje fungovanie obsahuje 2 unikátne kódy, prvý slúži na pridávanie členov do družiny a druhý slúži na pridávanie vedúcich družiny. Kódy sa zobrazujú len vedúcemu družiny s tým že vedúci kód je iniciálne skrytý. Systém kódov družiny umožňuje jednoduché predávanie družiny medzi vedúcimi.
+
+V poslednom rade je najdôležitejší proces označovanie úloh za splnené a potrebné schvaľovanie vedúcim. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/proces_splnenie_ulohy}
+    \caption{Proces splnenia úlohy}
+    \label{fig:proces_splnenie_ulohy}
+\end{figure}
 
 \section{Aktualizácie obsahu programu SLSK}
 Program SLSK sa síce nemení často, ale môže dôjsť buď k zmene jednotlivých častí, pridanie novej časti napríklad novej výnimočnej výzvy alebo môže dôjsť ku zrušeniu nejakej časti. Na zachovanie možnosti prehliadania si programovej ponuky SLSK musia byť všekty jeho časti uložené aj v zariadení spolu s aplikáciou. Pri štarte aplikácie sa uskutoční dotaz na server ohľadom nových častí programovej ponuky a v prípade zmeny sa tieto zmeny prepíšu do zariadenia používateľa.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/proces_aktualizacia_obsahu}
+    \caption{Proces aktualizácie obsahu}
+    \label{fig:proces_aktualizacia_obsahu}
+\end{figure}
 
 \section{Architektúra systému}
 Systém obsahuje distribuovaných klientov na koncových zariadeniach používateľov. Na synchronizáciu dát na základe analýzy je najvhodnejšia klient server architektúra.
 
 Pri voľbe backendu som zvolil využitie BaaS služby na urýchlenie vývoju pre čo najskoršie uvedenie do testovacej prevádzky.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/komponenty}
+    \caption{Komponentový diagram systému}
+    \label{fig:komponenty}
+\end{figure}
 
 \section{Nástroj pre družiny vs. nástroj pre celý skauting}
 Pri návrhu systému som zvažoval či vytvoriť nástroj ktorý bude určený pre družiny ktoré budú existovať v systéme izolovane alebo vytvoriť nástroj ktorý bude určený pre celý skauting. Avšak nástroj pre celý skauting by musel byť komplexnejší a pokrývať správu zborov alebo aj oblastí, čo by výrazne predĺžilo vývoj a zložitosť systému.
@@ -58,7 +95,7 @@ V poslednom rade je tu obrazovka s prehľadom sledvaných úloh a v prípade ved
 
 
 \section{HiFi prototyp}
-HiFi prototyp som vytvoril na základe LoFi prototypu, pričom som sa zameral na detailné spracovanie vizuálnych prvkov a interakcií. V tomto prototypu som implementoval všetky plánované funkcie a zabezpečil, aby používateľské rozhranie bolo intuitívne a esteticky príjemné. HiFi prototyp slúži ako základ pre vývoj finálnej verzie aplikácie a umožňuje testovanie používateľského zážitku pred samotným vývojom.
+Počas vývoja som postupoval podľa agilnej metodológie a aplikácia bola sama sebe HiFi prototypom.
 
 \subsection{Farebná schéma}
 Pri voľbe farebnej schémy som využil farby ktoré sú použité v rámci vizuálnej identity SLSK, čo zvyšuje konzistenciu a rozpoznateľnosť aplikácie v rámci skautingu. Farebná schéma SLSK je obsiahnutá v rámci brand manuálu SLSK. \cite{brand_manual} Z farieb SLSK som zvolil nasledujúce farby:

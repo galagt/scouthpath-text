@@ -1,0 +1,141 @@
+@startuml databaza_pouzivatelia
+' Relačný model dát systému Scout Path – používateľské dáta (ER, crow's foot)
+' Dokumenty z Firestore prevedené do normalizovaných tabuliek.
+' Tabuľky obsahu programu sú len odkazy (celé sú v diagrame databaza_obsah).
+' * = primárny kľúč, <<FK>> = cudzí kľúč, <<UQ>> = unikátne, NULL = nepovinné
+hide circle
+hide empty members
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+skinparam class {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  ArrowColor #333333
+}
+skinparam package {
+  BorderColor #333333
+  FontStyle bold
+}
+
+package "Používateľské dáta (Firestore)" as UserData {
+
+  entity "user" as user {
+    * id : string
+    --
+    name : string
+    email : string NULL
+    is_virtual : boolean
+  }
+
+  entity "deleted_account" as deleted_account {
+    * user_id : string
+    --
+    deleted_at : timestamp
+  }
+
+  entity "group" as grp {
+    * id : string
+    --
+    name : string
+    changed_at : timestamp
+    created_by : string <<FK>>
+  }
+
+  entity "group_key" as group_key {
+    * code : string
+    --
+    group_id : string <<FK>>
+    role : enum
+  }
+
+  entity "membership" as membership {
+    * group_id : string <<FK>>
+    * user_id : string <<FK>>
+    --
+    role : enum {leader, mentor, scout}
+    date_from : timestamp
+    date_to : timestamp NULL
+    changed_at : timestamp
+    join_code : string <<FK>> NULL
+  }
+
+  entity "progress" as progress {
+    * id : string
+    --
+    user_id : string <<FK>> <<UQ>>
+    group_id : string <<FK>> NULL <<UQ>>
+    last_updated : timestamp
+  }
+
+  entity "task_progress" as task_progress {
+    * id : string
+    --
+    progress_id : string <<FK>> <<UQ>>
+    task_id : string <<FK>> <<UQ>>
+    linked_task_id : string <<FK>> NULL <<UQ>>
+    state : enum {notTracked, tracked,\n  pending, completed}
+    completed_at : timestamp NULL
+    verified_at : timestamp NULL
+    verified_by : string <<FK>> NULL
+    verified_by_self : boolean
+    points : int NULL
+  }
+
+  entity "horizon_part_progress" as horizon_part_progress {
+    * progress_id : string <<FK>>
+    * part_id : string <<FK>>
+    --
+    optional_chapter_id : string <<FK>> NULL
+  }
+
+  entity "horizon_activity" as horizon_activity {
+    * id : string
+    --
+    progress_id : string <<FK>>
+    part_id : string <<FK>>
+    chapter_id : string <<FK>>
+    title : string
+    minutes : int
+    date : date
+  }
+}
+
+package "Obsah programu (viď diagram obsahu)" as Content #F4F4F4 {
+  entity "task" as task #EEEEEE {
+    * id : string
+  }
+  entity "horizon_part" as horizon_part #EEEEEE {
+    * id : string
+  }
+  entity "horizon_chapter" as horizon_chapter #EEEEEE {
+    * id : string
+  }
+}
+
+' --- Používateľské dáta ---
+user ||--o{ grp : created_by
+user ||--o{ membership
+grp ||--o{ membership
+grp ||--|{ group_key
+group_key |o--o{ membership : join_code
+user ||--o{ progress
+grp |o--o{ progress
+progress ||--o{ task_progress
+user |o--o{ task_progress : verified_by
+progress ||--o{ horizon_part_progress
+horizon_part_progress ||--o{ horizon_activity
+
+' --- Väzby na obsah programu ---
+task ||--o{ task_progress : task_id
+task |o--o{ task_progress : linked_task_id
+horizon_part ||--o{ horizon_part_progress
+horizon_chapter |o--o{ horizon_part_progress : optional
+horizon_chapter ||--o{ horizon_activity
+
+' --- Rozloženie ---
+user -[hidden]right- deleted_account
+@enduml

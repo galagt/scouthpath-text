@@ -1,0 +1,64 @@
+@startuml proces_overenie_ulohy
+' Diagram aktivít – overenie (schválenie / zamietnutie) úlohy vodcom
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFBE6
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+}
+
+|Skaut|
+|Vodca|
+|Mobilná aplikácia|
+|Backend|
+
+|Skaut|
+start
+:Odošle úlohu na schválenie\n(stav čaká);
+|Backend|
+:Posiela vodcovi čakajúce úlohy
+členov družiny (iba rola vodca);
+|Vodca|
+if (Kde overuje?) then (zoznam úloh\nna schválenie)
+  :Vyberie čakajúcu úlohu;
+  if (Rozhodnutie?) then (schváliť)
+    if (Body určuje vodca?) then (áno)
+      :Zadá počet bodov
+      (zrušenie = bez zmeny);
+    else (nie)
+    endif
+    |Mobilná aplikácia|
+    :Stav **splnená**, overil vodca,
+    dátum overenia, body;
+  else (zamietnuť)
+    |Mobilná aplikácia|
+    :Stav **sledovaná**
+    (úloha sa vráti skautovi);
+  endif
+else (pokrok člena)
+  |Vodca|
+  :Pri úlohe Skautského chodníka
+  zvolí „Prideliť body“ a zadá body
+  ku každému čakajúcemu záznamu;
+  |Mobilná aplikácia|
+  :Stav **splnená** pre každý záznam
+  (zachová dátum splnenia);
+endif
+|Backend|
+:Overí, že zapisujúci je
+aktívny vodca družiny;
+:Uloží zmenu do záznamu
+o pokroku člena;
+|Skaut|
+:Vidí úlohu ako splnenú
+alebo opäť sledovanú;
+stop
+@enduml

@@ -1,0 +1,68 @@
+@startuml komponenty
+' UML 2 komponentový diagram systému Scout Path (abstraktná úroveň)
+' Konkrétne technológie (Firebase Authentication, Cloud Firestore,
+' Crashlytics, GitHub) sú zámerne skryté.
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam component {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+
+left to right direction
+
+' --- Klientska aplikácia (jeden kód vo Flutteri, dve platformy) ---
+component "Mobilná aplikácia" as App
+component "Android aplikácia" as Android
+component "iOS aplikácia" as IOS
+
+Android --|> App
+IOS --|> App
+
+' --- Externé služby ---
+component "Autentifikačný server" as Auth
+component "Backend" as Backend
+component "Repozitár obsahu" as Content
+component "Služba hlásenia chýb" as Errors
+
+' --- Poskytované rozhrania ---
+interface "IAutentizacia" as IAuth
+interface "IOverenieTokenu" as IToken
+interface "IDokumenty" as IDocs
+interface "IKonfiguracia" as IConf
+interface "IObsahProgramu" as IContent
+interface "IHlasenieChyb" as IErr
+
+IAuth -- Auth
+IToken -- Auth
+IDocs -- Backend
+IConf -- Backend
+IContent -- Content
+IErr -- Errors
+
+note right of IConf
+  verzia obsahu programu
+  (novšia spúšťa stiahnutie
+  cez IObsahProgramu),
+  minimálna verzia aplikácie
+end note
+
+' --- Požadované rozhrania (závislosť = požadované rozhranie) ---
+App ..> IAuth
+App ..> IDocs
+App ..> IConf
+App ..> IContent
+App ..> IErr
+
+Backend ..> IToken
+@enduml

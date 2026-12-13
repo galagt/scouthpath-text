@@ -87,6 +87,20 @@ Pre potreby aplikácie som vytvoril v rámci Firestore nasledovné kolekcie:
 
 Kolekcie obsahujú denormalizované dáta na zamedzenie nutnosti vykonávat joiny na strane klienta. Zároveň znižuje toto rozdelenie počet prečítaných a zapísaných dokumentov čo je dôležité vzhľadom na obmedzenia Firestore databáze v bezplatnom pláne.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/databaza_obsah}
+    \caption{Databázový model - programový obsah a technické data}
+    \label{fig:databaza_obsah}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/databaza_pouzivatelia}
+    \caption{Databázový model - používatelske dáta}
+    \label{fig:databaza_pouzivatelia}
+\end{figure}
+
 \subsection{Zabezpečenie databáze}
 Firestore umožňuje priamy prístup k dátam z klienta. Z tohto dôvodu existujú pravidlá ktoré umožnia zabezpečiť prístup k databázy a požiadavky ktoré nie sú povolené budú zamietnuté.
 
@@ -121,4 +135,13 @@ Pri implementácií som zvažoval pridať do aplikácie podporu pre viac jazykov
 V rámci implementácie autor využil nástroje umelej inteligencie na vygenerovanie boilerplate kódu a na opravu bugov počas vývoja. Pri generovaní boilerplate kódu si nástroje umelej inteligencie poradili s vysokou úspešnosťou avšak stále bolo treba doladiť vygenerovaný kód aby spĺňal požiadavky projektu. Pri oprave bugov si viedli nástroje umelej inteligencie podstatne horšie a často generovali kód ktorý nefungoval alebo bol neefektívny. Analýza kódu pomocou umelej inteligencie nebola dostatočná a často neidentifikovala problém.
 
 \section{Nasadenie aplikácie}
-Po dokončení vývoja a testovania aplikácie som ju nasadil na Google Play Store, aby bola dostupná pre širokú verejnosť. Proces nasadenia zahŕňal vytvorenie účtu vývojára na Google Play, prípravu aplikácie na publikovanie, vrátane vytvorenia ikon, screenshotov a popisu aplikácie, a následné nahranie AAB súboru do Google Play Console. Po nahraní aplikácie prešla procesom kontroly zo strany Google, ktorý trval niekoľko dní, a po schválení bola aplikácia dostupná na stiahnutie pre používateľov.
+Po dokončení vývoja a testovania aplikácie som ju nasadil na Google Play Store, aby bola dostupná pre širokú verejnosť. Proces nasadenia zahŕňal vytvorenie účtu vývojára na Google Play, prípravu aplikácie na publikovanie, vrátane vytvorenia ikon, screenshotov a popisu aplikácie, a následné nahranie AAB súboru do Google Play Console. Po nahraní aplikácie prešla procesom kontroly zo strany Google, ktorý trval niekoľko dní, a po schválení bola aplikácia dostupná na stiahnutie pre používateľov. 
+
+\subsection{Podpisovanie balíčku aplikácie}
+Zvolený framework Flutter umožňuje zostavenie aplikácie v režime pre vydanie, no na správne fungovanie s obchodom Google Play je treba vygenerovať a nastaviť podpisový kľúč ktorý bude použitý na podpísanie balíčku po jeho vytvorení. Predvolené nastavenie podpisovania je pomocou vývojárskeho certifikátu no takýto certifikát nie je akceptovaný zo strany Google Play.
+
+Podpisový certifikát som vytvoril pomocou príkazu: 
+
+\begin{lstlisting}[caption={Vytvorenie certifikátu na vydanie},label=list:8-6,captionpos=b,float,abovecaptionskip=-\medskipamount,abovecaptionskip=\medskipamount,language=bash]
+    
+\end{lstlisting}

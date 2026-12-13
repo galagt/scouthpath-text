@@ -1,0 +1,64 @@
+@startuml proces_horizont_aktivita
+' Diagram aktivít – zaznamenanie aktivity v Rangerskom horizonte
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFBE6
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+}
+
+|Skaut|
+|Mobilná aplikácia|
+|Backend|
+
+|Skaut|
+start
+note right: alebo vodca\nza člena družiny
+:Otvorí časť Rangerského horizontu;
+if (Voliteľná kapitola zvolená?) then (nie)
+  |Mobilná aplikácia|
+  :Ponúkne voliteľné kapitoly
+  (zvolené v iných častiach
+  sú zablokované);
+  |Skaut|
+  :Zvolí kapitolu;
+  |Backend|
+  :Uloží voľbu kapitoly;
+else (áno)
+endif
+|Skaut|
+:Otvorí kapitolu\na zvolí „Pridať aktivitu“;
+:Zadá názov, trvanie\n(30/60/120/180 min alebo vlastné)\na dátum;
+|Mobilná aplikácia|
+if (Údaje platné?\n(názov, trvanie > 0,\ndátum ≤ dnes)) then (nie)
+  :Zobrazí chybu formulára;
+  stop
+else (áno)
+endif
+|Backend|
+:Prepíše zoznam aktivít kapitoly;
+|Mobilná aplikácia|
+:Prepočíta odpracované minúty;
+if (Minúty ≥ požadované\na výzva kapitoly splnená?) then (áno)
+  :Kapitola **splnená**;
+  if (Voliteľná kapitola zvolená\na všetky kapitoly časti splnené?) then (áno)
+    :Časť **splnená**;
+    if (Všetky časti splnené?) then (áno)
+      :Rangerský horizont **splnený**;
+    else (nie)
+    endif
+  else (nie)
+  endif
+else (nie)
+  :Zobrazí priebeh kapitoly;
+endif
+stop
+@enduml
