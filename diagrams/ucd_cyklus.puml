@@ -1,0 +1,34 @@
+@startuml ucd_cyklus
+' Iteratívny cyklus návrhu zameraného na používateľa podľa ISO 9241-210
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam activity {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #333333
+  StartColor #333333
+  EndColor #333333
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+
+start
+:Plánovanie procesu návrhu\nzameraného na používateľa;
+repeat
+  :Pochopenie a špecifikovanie\nkontextu použitia;
+  :Špecifikovanie používateľských\npožiadaviek;
+  :Tvorba návrhových riešení;
+  :Hodnotenie návrhu\nvoči požiadavkám;
+  note right
+    hodnotenie sa môže vrátiť
+    ku ktorejkoľvek
+    predchádzajúcej aktivite
+  end note
+repeat while (Návrh spĺňa\npožiadavky používateľov?) is (nie) not (áno)
+:Návrhové riešenie zodpovedá\npotrebám používateľov;
+stop
+@enduml
