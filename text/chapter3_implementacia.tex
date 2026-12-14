@@ -3,8 +3,10 @@
 \section{Vývojové prostredie}
 Na vývoj aplikácie som využil Visual Studio Code, ktorý poskytuje širokú škálu rozšírení a nástrojov pre vývoj v jazyku Dart a frameworku Flutter. Pre správu závislostí a buildovanie projektu som použil nástroj Flutter CLI, ktorý je súčasťou Flutter SDK.
 
+Pre vývoj na operačný systém iOS som využil aj prostredie Xcode na nastavenie zostavenia aplikácie. Xcode zároveň obshauje aj simulátory operačného systému iOS, ktoré som využil počas vývoja.
+
 \section{Verzovací systém}
-Na správu zdrojového kódu som využil verzovací systém Git.
+Na správu zdrojového kódu som využil verzovací systém Git. V rámci projektu som vytvoril repozitár na platforme GitHub a nastavil si pravidlá pre prácu s vetvami. Hlavnú vetvu som uzamkol pre priame zmeny a všetky funkcie a opravy chýb som vyvíjal v samostatných vetvách ktoré som následne spájal. V rámci procesu spájania vetiev som využil pull requesty a GitHub Actions na automatické zostavovanie aplikácie a spúšťanie testov.
 
 \section{Získavanie dát}
 Programová ponuka slovenského skautingu sa nachádza primárne na webových stŕankach. Obsahom stránok je detailný popis odboriek, výziev, voľných programových modulov a najvyšších programových ocenení. Na získanie dát ohľadom programu som zvolil webscraping\ref{webscraping} so snahou uložiť tieto dáta do štruktúrovanej podoby, ktorú môžem následne využiť v mojej aplikácii.
@@ -25,7 +27,7 @@ Vzhľadom na to že aplikácia musí komunikovat so serverom a databázou, je po
 Na potreby backendu som zvolil databázu Firestore v rámci Firebase, jedná sa o NoSQL JSON dokumentovú databázu. Pre integráciu Flutteru s Firestore je k dispozícií SDK od Googlu. V rámci SDK sú okrem základných operácií k dispozícií aj podpora offline zápisov, ktoré sa zapíšu do cloudu po obnovení internetového pripojenia klienta.
 
 \subsection{Denormalizácia databázy}
-Firestore ako NoSQL JSON dokumentová databáza nepodporuje klasický join z SQL a každý join by musel byť robený na strane klienta po získaní všetkých potrebných dát.
+Použitie Firestore vyriešilo problém s operačnými nákladmi pri počiatočnej prevázdke no prišlo s vlastnými obmedzniami. Medzi najväčšie patrí to že sa jedná o NoSQL dokumentovú databázu a dáta som musel denormalizovať. Firestore ako NoSQL JSON dokumentová databáza nepodporuje klasický join z SQL a každý join by musel byť robený na strane klienta po získaní všetkých potrebných dát.
 
 Obmedzenia v rámci Firestore databázy sú v celkovej veľkosti dokumentu a v počte prečítaných a zapísaných dokumentov, nie v množstve prenesených dát. Z tohto dôvodu som prispel k denormalizácií dát aby som znížil počet prečítaných dokumentov.
 
@@ -124,7 +126,7 @@ Na unifikáciu témy aplikácie flutter poskytuje nástroj ThemeData, ktorý umo
 \end{lstlisting}
 
 \subsection{Skenovanie QR kódu}
-Na splnenie funkčnej požiadavky \ref{req:join-group-member} som využil knižnicu qr\_flutter, ktorá 
+Na splnenie funkčnej požiadavky \ref{req:join-group-member} som využil knižnicu ai_barcode_scanner, ktorá obshuje nástroje na prácu s QR kódmi. Použitiu knižnice predchádzalo deklarovanie oprávnení na prístup k fotoaparátu zariadenia. Súčasťou procesu skenovania QR kódov som pridal aj podporu deep linkov, ktoré umožňujú skenovať QR kód aj mimo aplikácie a následne otvoriť aplikáciu. Pokiaľ aplikácia nie je nainštalovaná, používateľ je presmerovaný na Google Play alebo App Store, kde si môže aplikáciu stiahnuť.
 
 
 \subsection{Internacionalizácia}
@@ -134,14 +136,5 @@ Pri implementácií som zvažoval pridať do aplikácie podporu pre viac jazykov
 \section{Využitie nástrojov umelej inteligencie}
 V rámci implementácie autor využil nástroje umelej inteligencie na vygenerovanie boilerplate kódu a na opravu bugov počas vývoja. Pri generovaní boilerplate kódu si nástroje umelej inteligencie poradili s vysokou úspešnosťou avšak stále bolo treba doladiť vygenerovaný kód aby spĺňal požiadavky projektu. Pri oprave bugov si viedli nástroje umelej inteligencie podstatne horšie a často generovali kód ktorý nefungoval alebo bol neefektívny. Analýza kódu pomocou umelej inteligencie nebola dostatočná a často neidentifikovala problém.
 
-\section{Nasadenie aplikácie}
-Po dokončení vývoja a testovania aplikácie som ju nasadil na Google Play Store, aby bola dostupná pre širokú verejnosť. Proces nasadenia zahŕňal vytvorenie účtu vývojára na Google Play, prípravu aplikácie na publikovanie, vrátane vytvorenia ikon, screenshotov a popisu aplikácie, a následné nahranie AAB súboru do Google Play Console. Po nahraní aplikácie prešla procesom kontroly zo strany Google, ktorý trval niekoľko dní, a po schválení bola aplikácia dostupná na stiahnutie pre používateľov. 
+Samotná implementácia aplikácie prebiehala dlhšiu dobu počas ktorej došlo k výraznym posunom v oblasti umelej inteligencii. V závere implementácie som využíval nástroje umelej inteligencie na generovanie kódu a opravu bugov s výrazne lepšími výsledkami. 
 
-\subsection{Podpisovanie balíčku aplikácie}
-Zvolený framework Flutter umožňuje zostavenie aplikácie v režime pre vydanie, no na správne fungovanie s obchodom Google Play je treba vygenerovať a nastaviť podpisový kľúč ktorý bude použitý na podpísanie balíčku po jeho vytvorení. Predvolené nastavenie podpisovania je pomocou vývojárskeho certifikátu no takýto certifikát nie je akceptovaný zo strany Google Play.
-
-Podpisový certifikát som vytvoril pomocou príkazu: 
-
-\begin{lstlisting}[caption={Vytvorenie certifikátu na vydanie},label=list:8-6,captionpos=b,float,abovecaptionskip=-\medskipamount,abovecaptionskip=\medskipamount,language=bash]
-    
-\end{lstlisting}

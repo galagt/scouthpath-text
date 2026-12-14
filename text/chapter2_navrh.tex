@@ -2,7 +2,7 @@
 Táto kapitola sa venuje návrhu frontendu a backendu. Návrh frontendu sa skladá z LoFi a HiFi prototypu. Návrh backandu sa skladá z návrhu API štruktúry.
 % TODO
 
-\section{Doménový model}
+%\section{Doménový model}
 %TODO
 
 \section{Procesy}
@@ -63,10 +63,12 @@ Pri návrhu systému som zvažoval či vytvoriť nástroj ktorý bude určený p
 \section{Voľba programovacieho jazyku}
 Na tvorbu aplikácie som zvolil jazyk Dart a framework Flutter. Dôvodom je možnosť vytvoriť multiplatformovú aplikáciu s jedným kódom pre Android aj iOS. Flutter poskytuje bohaté možnosti pre tvorbu užívateľského rozhrania a zároveň umožňuje efektívnu správu stavu aplikace, čo je kľúčové pre sledovanie progresu používateľov v programes SLSK.
 
-Na backend som zvolil využitie Firebase, konkrétne Firestore pre databázu a Firebase Authentication pre autentizáciu používateľov. Firebase poskytuje robustné a škálovateľné riešenie, ktoré umožňuje rychlý vývoj a jednoduchú integráciu s Flutterom.
+
+\section{Voľba backendu}
+Na backend som zvolil využitie Firebase. Firebase poskytuje robustné a škálovateľné riešenie, ktoré umožňuje rychlý vývoj a jednoduchú integráciu s Flutterom. Zároveň Firebase poskytuje aj plán Spark ktorý je zdarma a umožňuje využívanie aplikácie v menšom počte používateľov. V rámci Firebase som využil služby Firestore pre databázu a Firebase Authentication pre autentizáciu používateľov. 
 
 \section{LoFi prototyp}
-Pri tvorbe LoFi prototypu som pokračoval vo viacerých fázach. Na začiatok som vytvoril jednoduchý wireframe, v ktorom som sa zameral na logické oddelenie celkov funkcií aplikácie a základnú štruktúru používateľského rozhrania. Následne som vytvoril mockup prototyp, ktorý obsahoval prepracovanie jednotlivých prvkov používateľského rozhrania s ohľadom na farebnú schému a využitie priestora.
+Pri tvorbe LoFi prototypu som pokračoval vo viacerých fázach. Na začiatok som vytvoril jednoduchý wireframe, v ktorom som sa zameral na logické oddelenie celkov funkcií aplikácie a základnú štruktúru používateľského rozhrania. Následne som vytvoril mockup prototyp, ktorý obsahoval prepracovanie jednotlivých prvkov používateľského rozhrania s ohľadom na farebnú schému a využitie priestora. Pri tvorbe mockup som sa nezameral na vytvorenie tmavého režimu, čo sa ukázalo v neskorších iteráciach problematické s ohľadom na možnosti farebnej chémy a kontrastu.
 
 \section{Obrazovky}
 Primárny navigačný panel sa nachádza v spodnej časti obrazovky a obsahuje 3 položky, ktoré umožňujú navigáciu medzi hlavnou obrazovkou s prehľadom programovej ponuky SLSK, obrazovkou s prehľadom sledovaných úloh a obrazovkou mojej družiny.
@@ -107,6 +109,8 @@ Pri voľbe farebnej schémy som využil farby ktoré sú použité v rámci vizu
     \item Farba chyby: Červená, konkrétne RGB 224 60 49. Táto farba je použitá pre indikáciu chyby, zamietnutia alebo zrušenia sledovania úlohy.
 \end{itemize}
 Použitie týchto farieb zachováva vysoký kontrast a zaisťuje dobrú čitateľnosť a použiteľnosť aplikace, zároveň zvyšuje vizuálnu konzistenciu s vizuálnou identitou SLSK.
+
+Pri testoch použiteľnosti som zistil že kombinácia zelenej a červenej farby je pre niektorých používateľov poblematická. Z tohto dôvodu som zmenil farbu úspechu na bledo modrú, konkrétne RGB 0 153 255. Táto farba je tiež súčasťou vizuálnej identity SLSK a zároveň zlepuje použiteľnosť aplikácie pre používateľov s farebnou slepotou.
 
 \subsection{Voľba ikon}
 Na úsporu miesta na obrazovke som sa rozhodol nahradiť textové tlačítka ikonami. Pri výbere ikon som zvolil ikony z knižnice Material Icons, kotré sú volne dostupné a poskytujú široý výber. Pri výbere ikon som sa zameral na to, aby ikony boli intuitívne a ľahko rozpoznateľné. Výsledný výber ikon bol nasledovný:

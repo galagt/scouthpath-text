@@ -8,8 +8,18 @@ V rámci práce som si prešiel aj procesom nasadenia systému. Na nasadenie bac
     \label{fig:nasadenie}
 \end{figure}
 
-\section{Google Play}
-Aplikáciu som zverejnil na google play, kde je dostupná na stiahnutie prepoužívateľov zo Slovenska.
+\section{Nasadenie aplikácie}
+Po dokončení vývoja a testovania aplikácie som ju nasadil na Google Play Store, aby bola dostupná pre širokú verejnosť. Proces nasadenia zahŕňal vytvorenie účtu vývojára na Google Play, prípravu aplikácie na publikovanie, vrátane vytvorenia ikon, screenshotov a popisu aplikácie, a následné nahranie AAB súboru do Google Play Console. Po nahraní aplikácie prešla procesom kontroly zo strany Google, ktorý trval niekoľko dní, a po schválení bola aplikácia dostupná na stiahnutie pre používateľov. 
+
+\subsection{Podpisovanie balíčku aplikácie}
+Zvolený framework Flutter umožňuje zostavenie aplikácie v režime pre vydanie, no na správne fungovanie s obchodom Google Play je treba vygenerovať a nastaviť podpisový kľúč ktorý bude použitý na podpísanie balíčku po jeho vytvorení. Predvolené nastavenie podpisovania je pomocou vývojárskeho certifikátu no takýto certifikát nie je akceptovaný zo strany Google Play.
+
+Podpisový certifikát som vytvoril pomocou príkazu: 
+
+\begin{lstlisting}[caption={Vytvorenie certifikátu na vydanie},label=list:8-6,captionpos=b,float,abovecaptionskip=-\medskipamount,abovecaptionskip=\medskipamount,language=bash]
+    
+\end{lstlisting}
+
 
 \section{App Store}
 Zverejnenie aplikácie na App Store sa mi v rámce práce nepodarilo stihnúť a zostáva v rámci budúceho vývoja.
