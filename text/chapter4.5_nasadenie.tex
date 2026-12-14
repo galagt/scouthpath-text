@@ -8,8 +8,15 @@ V rámci práce som si prešiel aj procesom nasadenia systému. Na nasadenie bac
     \label{fig:nasadenie}
 \end{figure}
 
-\section{Nasadenie aplikácie}
-Po dokončení vývoja a testovania aplikácie som ju nasadil na Google Play Store, aby bola dostupná pre širokú verejnosť. Proces nasadenia zahŕňal vytvorenie účtu vývojára na Google Play, prípravu aplikácie na publikovanie, vrátane vytvorenia ikon, screenshotov a popisu aplikácie, a následné nahranie AAB súboru do Google Play Console. Po nahraní aplikácie prešla procesom kontroly zo strany Google, ktorý trval niekoľko dní, a po schválení bola aplikácia dostupná na stiahnutie pre používateľov. 
+\section{Google Play}
+Po dokončení vývoja a testovania aplikácie som ju nasadil na Google Play Store, aby bola dostupná pre širokú verejnosť. Proces nasadenia zahŕňal vytvorenie účtu vývojára na Google Play, prípravu aplikácie na publikovanie, vrátane vytvorenia ikon, screenshotov a popisu aplikácie, a následné nahranie AAB súboru do Google Play Console. Po nahraní aplikácie prešla procesom kontroly zo strany Google, ktorý trval niekoľko dní, a po schválení bola aplikácia dostupná na stiahnutie pre používateľov. Stránka aplikácie v Google Play je zobrazená na obrázku \ref{google_play}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/google_play}
+    \caption{Stránka ScoutPath v Google Play}
+    \label{google_play}
+\end{figure}
 
 \subsection{Podpisovanie balíčku aplikácie}
 Zvolený framework Flutter umožňuje zostavenie aplikácie v režime pre vydanie, no na správne fungovanie s obchodom Google Play je treba vygenerovať a nastaviť podpisový kľúč ktorý bude použitý na podpísanie balíčku po jeho vytvorení. Predvolené nastavenie podpisovania je pomocou vývojárskeho certifikátu no takýto certifikát nie je akceptovaný zo strany Google Play.
@@ -22,7 +29,9 @@ Podpisový certifikát som vytvoril pomocou príkazu:
 
 
 \section{App Store}
-Zverejnenie aplikácie na App Store sa mi v rámce práce nepodarilo stihnúť a zostáva v rámci budúceho vývoja.
+Zverejnenie aplikácie na App Store sa mi v rámce práce nepodarilo stihnúť a zostáva v rámci budúceho vývoja. Aplikácia bola počas vývoja dostupná iba na platforme TestFlight.
+
+Plánované zverejnenie aplikácie na App Store ovplynilo niektoré požiadavky, medzi inými zlepšenie kontrastu v aplikácii a pridanie možnosti odstrániť účet priamo v aplikácii.
 
 \section{Metriky}
 Pri zverejnení aplikácie som sa rozhodol oznámiť túto skutočnosť hlavne v rámci vlastného zbooru medzi ľudí s ktorými som mal priamy kontakt. Cieľom tohto šírenia bolo udržanie si krátkej doby odozvy a získanie spätnej väzby od používateľov. Zároveň som nechal rozširovaniu prirodzený priebeh aby mi metriky ukazovali či sa aplikácia odporúča ďalej alebo nie.
