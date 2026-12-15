@@ -1,140 +1,439 @@
 \chapter{Implementácia}
+\begin{chapterabstract}
+Táto kapitola popisuje implementáciu aplikácie podľa návrhu. Po vývojovom prostredí a získavaní dát sa venuje štruktúre projektu a postupne každej z troch vrstiev aplikácie. Samostatné sekcie sú venované bezpečnostným pravidlám databázy, aktualizácii obsahu programu, pridávaniu do družiny cez odkaz, zmazaniu účtu a hláseniu chýb. Výpisy kódu sú skrátené na podstatné časti.
+\end{chapterabstract}
 
 \section{Vývojové prostredie}
-Na vývoj aplikácie som využil Visual Studio Code, ktorý poskytuje širokú škálu rozšírení a nástrojov pre vývoj v jazyku Dart a frameworku Flutter. Pre správu závislostí a buildovanie projektu som použil nástroj Flutter CLI, ktorý je súčasťou Flutter SDK.
+Na vývoj aplikácie som využil Visual Studio Code, ktorý poskytuje širokú škálu rozšírení a nástrojov pre vývoj v jazyku Dart a frameworku Flutter. Na správu závislostí a zostavovanie projektu som použil nástroj Flutter CLI, ktorý je súčasťou Flutter SDK.
 
-Pre vývoj na operačný systém iOS som využil aj prostredie Xcode na nastavenie zostavenia aplikácie. Xcode zároveň obshauje aj simulátory operačného systému iOS, ktoré som využil počas vývoja.
+Na vývoj pre operačný systém iOS som využil aj prostredie Xcode na nastavenie zostavenia aplikácie. Xcode zároveň obsahuje simulátory operačného systému iOS, ktoré som využil počas vývoja.
 
-\section{Verzovací systém}
-Na správu zdrojového kódu som využil verzovací systém Git. V rámci projektu som vytvoril repozitár na platforme GitHub a nastavil si pravidlá pre prácu s vetvami. Hlavnú vetvu som uzamkol pre priame zmeny a všetky funkcie a opravy chýb som vyvíjal v samostatných vetvách ktoré som následne spájal. V rámci procesu spájania vetiev som využil pull requesty a GitHub Actions na automatické zostavovanie aplikácie a spúšťanie testov.
+\section{Verzovací systém a priebežná integrácia}
+Na správu zdrojového kódu som využil verzovací systém Git a repozitár na platforme GitHub. Hlavnú vetvu som uzamkol pre priame zmeny a všetky funkcie a opravy chýb som vyvíjal v samostatných vetvách, ktoré sa do hlavnej vetvy dostali iba cez pull request.
+
+Každý pull request spúšťa pipeline v službe GitHub Actions. Tá najprv vykoná statickú analýzu kódu a jednotkové testy, a až po ich úspechu zostaví aplikáciu pre Android aj iOS a spustí nad ňou automatizované testy používateľských scenárov. Zostavenie pre iOS vyžaduje systém macOS, preto ho vykonáva vlastný počítač Mac nastavený ako self-hosted runner. Rovnaká pipeline sa spúšťa aj pred vydaním novej verzie do obchodov. Verziu aplikácie zvyšuje pomocný skript, ktorý overí, že hlavná vetva je bez lokálnych zmien, zostaví obe platformy a až po úspešnom zostavení vytvorí v repozitári značku s číslom verzie. Verzia, ktorá sa nedá zostaviť, tak nikdy nie je označená ako vydaná.
 
 \section{Získavanie dát}
-Programová ponuka slovenského skautingu sa nachádza primárne na webových stŕankach. Obsahom stránok je detailný popis odboriek, výziev, voľných programových modulov a najvyšších programových ocenení. Na získanie dát ohľadom programu som zvolil webscraping\ref{webscraping} so snahou uložiť tieto dáta do štruktúrovanej podoby, ktorú môžem následne využiť v mojej aplikácii.
+Programová ponuka Slovenského skautingu je zverejnená na dvoch miestach. Odborky, výzvy a najvyššie programové ocenenia sú opísané na webových stránkach organizácie, kým stupne napredovania sú dostupné iba v tlačených príručkách. Každý z týchto zdrojov si vyžiadal iný postup.
 
-Analýzou webových stránok slovenského skautingu som dospel k nasledujúcej stratégií. V prvom kroku som získal postupne všetky odborky, ktoré boli na stránkach rozdelené podľa vekových kategórií. V druhom kroku som sa pustil do výziev ktoré boli náročnejšie v dôsledku laxnejšej štruktúry čomu bolo treba upraviť selektory na extrakciu textu a dátový model do ktorého som ich ukladal. V poslednom kroku som extrahoval z web stránky najvyššie programové ocenenia. Voľné programové moduly neobsahovali takmer žiadnu spoločnú štruktúru naprieč sebou, z tohto dôvodu boli vynechané počas získavania dát.
+\subsection{Odborky a výzvy}
+Na získanie odboriek a výziev zo stránok SLSK som zvolil webscraping (sekcia \ref{webscraping}). Skripty som napísal v jazyku Python s knižnicou \texttt{requests} na sťahovanie stránok a knižnicou \texttt{BeautifulSoup} na ich parsovanie. Postup zodpovedal trom fázam webscrapingu.
 
-Na samotnú činnosť procesu webscraping som zvolil knižnicu todo pre programovací jazyk Python. Táto knižnica obsahovala potrebné nástroje na sťahovanie HTML obsahu webstránok a potrebné CSS selektory na extrakciu žiadaného textu.
+Pri \emph{získavaní} skript stiahol prehľadovú stránku odboriek a vybral z nej odkazy na detail jednotlivých odboriek. Odkazy na odborky sa dali spoľahlivo rozpoznať podľa toho, že obsahujú náhľad odznaku s rozmermi 200 × 200 pixelov, čo vyjadruje CSS selektor vo výpise \ref{list:scraper}. Následne stiahol stránku detailu každej odborky.
 
-Získané dáta som ukladal do súborov vo formáte JSON. Ktoré sú následne použité v rámci aplikácie.
+Pri \emph{extrakcii} skript na stránke detailu vyhľadal nadpisy „Zelený stupeň“ a „Červený stupeň“. Za každým nadpisom nasleduje obrázok odznaku daného stupňa a číslovaný zoznam úloh. Obrázok sa stiahol a uložil pod názvom odvodeným z názvu odborky a farby stupňa, položky zoznamu sa stali úlohami.
 
-\section{Flutter}
-Flutter je open-source framework na tvorbu multiplatformných aplikácií. Aplikkácia je tvorená stromom widgetov ktoré tvoria jednotlivé časti používateľského rozhrania.
+\begin{lstlisting}[language=Python,caption={Extrakcia odborky zo stránky SLSK (skrátené)},label=list:scraper]
+LEVEL_MAP = {
+    "Zelený stupeň": ("Zeleny", "green"),
+    "Červený stupeň": ("Cerveny", "red"),
+}
 
-\subsection{Asynchrónne časti}
-Vzhľadom na to že aplikácia musí komunikovat so serverom a databázou, je potrebné implementovat asynchrónne časti ktoré zabezpečia správnu komunikáciu a synchronizáciu dát. Flutter poskytuje nástroje na správu asynchrónnych operácií, ako sú Future a Stream, ktoré umožňujú efektívne načítavanie a aktualizáciu dát bez blokovania používateľského rozhrania. Future sa používa pre jednorazové asynchrónne operácie, zatiaľ čo Stream je vhodný pre kontinuálne prúdy dát, ako sú aktualizácie z databázy v reálnom čase alebo zmeny v stave autentizácie používateľa.
+main_soup = BeautifulSoup(requests.get(MAIN_PAGE_URL).text, "html.parser")
+detail_links = [a["href"] for a in
+                main_soup.select('a:has(img[src$="-200x200.png"])')]
 
-\subsection{Databázové spojenie}
-Na potreby backendu som zvolil databázu Firestore v rámci Firebase, jedná sa o NoSQL JSON dokumentovú databázu. Pre integráciu Flutteru s Firestore je k dispozícií SDK od Googlu. V rámci SDK sú okrem základných operácií k dispozícií aj podpora offline zápisov, ktoré sa zapíšu do cloudu po obnovení internetového pripojenia klienta.
+for link in detail_links:
+    detail_url = urljoin(MAIN_PAGE_URL, link)
+    soup = BeautifulSoup(requests.get(detail_url).text, "html.parser")
+    badge = {"name": soup.find("h1").get_text(strip=True), "levels": []}
 
-\subsection{Denormalizácia databázy}
-Použitie Firestore vyriešilo problém s operačnými nákladmi pri počiatočnej prevázdke no prišlo s vlastnými obmedzniami. Medzi najväčšie patrí to že sa jedná o NoSQL dokumentovú databázu a dáta som musel denormalizovať. Firestore ako NoSQL JSON dokumentová databáza nepodporuje klasický join z SQL a každý join by musel byť robený na strane klienta po získaní všetkých potrebných dát.
-
-Obmedzenia v rámci Firestore databázy sú v celkovej veľkosti dokumentu a v počte prečítaných a zapísaných dokumentov, nie v množstve prenesených dát. Z tohto dôvodu som prispel k denormalizácií dát aby som znížil počet prečítaných dokumentov.
-
-\subsubsection{Kolekcie}
-Pre potreby aplikácie som vytvoril v rámci Firestore nasledovné kolekcie:
-
-\begin{description}
-    \item[users] kolekcia obsahujúca dokumenty predstavujúce jednotlivých používateľov aplikácie.
-        \begin{description}
-            \item[uid] - identifikátor dokumentu, zhodný s UID používateľa v rámci Firebase Authentication
-            \item[email] - emailová adresa používateľa
-            \item[name] - skautská prezývka používateľa
-        \end{description}
-    \item[groups] kolekcia obsahujúca dokumenty predstavujúce jednotlivé družiny.
-        \begin{description}
-            \item[gid] - identifikátor dokumentu, automaticky generovaný
-            \item[changedAt] - dátum a čas poslednej zmeny
-            \item[code] - unikátny kód družiny na pridávanie členov
-            \item[leaderCode] - unikátny kód družiny na pridávanie radcov
-            \item[name] - názov družiny
-        \end{description}
-    \item[group\_keys] kolekcia obsahujúca dokumenty predstavujúce kódy družín, určené pre pridávanie se do družiny.
-        \begin{description}
-            \item[code] - unikátny kód družiny
-            \item[groupId] - identifikátor družiny
-            \item[groupName] - názov družiny
-        \end{description}
-    \item[memberships] kolekcia obsahujúca dokumenty predstavujúce jednotlivé členstvá v družinách
-        \begin{description}
-            \item[id] - identifikátor dokumentu, genrovaný zložením identifikátora používateľa a identifikátora družiny
-            \item[changedAt] - dátum a čas poslednej zmeny
-            \item[dateFrom] - dátum začiatku členstva
-            \item[dateTo] - dátum ukončenia členstva, null v prípade aktívneho členstva
-            \item[entityId] - identifikátor družiny
-            \item[role] - rola člena v družine
-            \item[type] - typ entity, v tomto prípade vždy group
-            \item[userEmail] - emailová adresa používateľa
-            \item[userId] - identifikátor používateľa
-            \item[userName] - skautská prezývka používateľa      
-        \end{description}
-    \item[userProgress] kolekcia obsahujúca dokumenty predstavujúce progres používateľa v rámci programu, denormalizovaná na zníženie počtu čitání a zápisov dokumentov
-        \begin{description}
-            \item[id] - identifikátor dokumentu, genrovaný zložením identifikátora používateľa a prípadne identifikátora družiny
-            \item[lastUpdated] - dátum a čas poslednej zmeny
-            \item[groupId] - identifikátor družiny, null v prípade že progres nieje spojený s družinou
-            \item[userId] - identifikátor používateľa
-            \item[userName] - skautská prezývka používateľa
-            \item[data] - pole objektov predstavujúcich jednotlivé úlohy a ich stav
-                \begin{description}
-                    \item[id] - identifikátor úlohy
-                    \item[c]ompletedAt - dátum a čas splnenia úlohy
-                    \item[s]tate - stav úlohy, nabýva hodnôt "untracked", "tracked", "completed" a "verified"
-                    \item[v]erifiedAt - dátum a čas overenia úlohy
-                    \item[vb] (verifiedBy) - identifikátor používateľa, ktorý overil úlohu
-                    \item[vs] (verifiableBySelf) - príznak, či môže byť úloha overená sebou samým
-                \end{description}
-        \end{description}
-\end{description}
-
-Kolekcie obsahujú denormalizované dáta na zamedzenie nutnosti vykonávat joiny na strane klienta. Zároveň znižuje toto rozdelenie počet prečítaných a zapísaných dokumentov čo je dôležité vzhľadom na obmedzenia Firestore databáze v bezplatnom pláne.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{images/diagrams/databaza_obsah}
-    \caption{Databázový model - programový obsah a technické data}
-    \label{fig:databaza_obsah}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{images/diagrams/databaza_pouzivatelia}
-    \caption{Databázový model - používatelske dáta}
-    \label{fig:databaza_pouzivatelia}
-\end{figure}
-
-\subsection{Zabezpečenie databáze}
-Firestore umožňuje priamy prístup k dátam z klienta. Z tohto dôvodu existujú pravidlá ktoré umožnia zabezpečiť prístup k databázy a požiadavky ktoré nie sú povolené budú zamietnuté.
-
-Pri nastavení pravidiel som postupoval podľa prípadov použiťia a povoloval iba operácie, ktoré boli potrebné.
-
-
-
-\subsection{Nastavenie témy}
-Na unifikáciu témy aplikácie flutter poskytuje nástroj ThemeData, ktorý umožňuje definovat farby, fonty a ďalšie vizuálne prvky aplikácie. V rámci implementácie som vytvoril vlastnú tému, ktorá reflektuje vizuálnu identitu slovenského skautingu, vrátane použití farieb a typografie, ktoré sú v súlade s oficiálnymi materiálmi skautingu. Rozhodol som sa pre vytvorenie dvoch tém, svetlej a tmavej, aby som umožnil používateľom vybrať si preferovaný vzhľad aplikácie. Témy definujú základné farby prvkov používateľského rozhrania, čím zaisťujú konzistentnú aplikáciu farieb naprieč celou aplikáciou a zlepšujú kvalitu kódu tým, že centralizujú definíciu vizuálnych prvkov. Zároveň umožňuje jednoduchú výmenu celej témy aplikácie.
-% add theme snippet
-
-\begin{lstlisting}[caption={Aplikovanie témy},label=list:aplikovanie_temy,captionpos=b,float,abovecaptionskip=-\medskipamount,abovecaptionskip=\medskipamount,language=C]
-    #include<stdio.h>
-    #include<iostream>
-    // A comment
-    int main(void)
-    {
-        printf("Hello World\n");
-        return 0;
-    }
+    for h3 in soup.find_all("h3"):
+        if h3.get_text(strip=True) not in LEVEL_MAP:
+            continue
+        level_name, color = LEVEL_MAP[h3.get_text(strip=True)]
+        img = h3.find_next("img")          # badge image of the level
+        ol = h3.find_next("ol")            # numbered list of tasks
+        tasks = [li.get_text(strip=True) for li in ol.find_all("li")]
+        badge["levels"].append({"name": level_name, "tasks": tasks,
+                                "image": f"{to_ascii(badge['name'])}_{color}.png"})
 \end{lstlisting}
 
-\subsection{Skenovanie QR kódu}
-Na splnenie funkčnej požiadavky \ref{req:join-group-member} som využil knižnicu ai\_barcode\_scanner, ktorá obshuje nástroje na prácu s QR kódmi. Použitiu knižnice predchádzalo deklarovanie oprávnení na prístup k fotoaparátu zariadenia. Súčasťou procesu skenovania QR kódov som pridal aj podporu deep linkov, ktoré umožňujú skenovať QR kód aj mimo aplikácie a následne otvoriť aplikáciu. Pokiaľ aplikácia nie je nainštalovaná, používateľ je presmerovaný na Google Play alebo App Store, kde si môže aplikáciu stiahnuť.
+Výzvy mali voľnejšiu štruktúru. Na prehľadovej stránke sú rozdelené nadpismi podľa vekových kategórií, takže skript pri prechode stránkou sledoval, pod ktorým nadpisom sa práve nachádza. Na stránke detailu výzvy nie sú podmienky v číslovanom zozname, ale v samostatných odsekoch pod nadpisom „Podmienky splnenia“. Extrakciu som preto musel upraviť tak, aby brala všetky odseky v rámci daného bloku stránky. Rovnakým postupom ako odborky som získal aj najvyššie programové ocenenia. Voľné programové moduly nemali takmer žiadnu spoločnú štruktúru, a preto som ich pri získavaní dát vynechal.
 
+Pri \emph{transformácii} som dáta uložil do súborov JSON. V prvej verzii skripty zapisovali výsledok do tabuľky XLSX, ktorú som potom samostatným skriptom prevádzal na JSON. Tabuľka sa hodila na ručnú kontrolu, no medzikrok sa ukázal ako zbytočný, a preto som ho neskôr nahradil priamym zápisom do JSON. Výsledkom bolo 109 odboriek s 1~692 úlohami pre skautov a rangerov, 14 roverských odboriek a 24 výziev.
 
-\subsection{Internacionalizácia}
-Pri implementácií som zvažoval pridať do aplikácie podporu pre viac jazykov. Po preskúmaní programu SLSK ktorý tvorí väčšinu obsahu aplikácie som dospel k záveru že obsah je dostupný len v slovenskom jazyku a neexistuje žiadna oficiálna verzia programu SLSK v inom jazyku. Z tohto dôvodu som sa rozhodol implementovat aplikáciu iba v slovenskom jazyku.
+Požiadavky na server SLSK sa odosielali postupne, vždy až po spracovaní predchádzajúcej stránky. Skript neodosielal požiadavky súbežne, takže server v každom okamihu spracúval najviac jednu z nich. Zber prebehol jednorazovo pri vytváraní obsahu a pri ďalších úpravách sa už pracovalo s uloženými súbormi.
 
+Pred zberom som skontroloval súbor robots.txt webu SLSK. Pre všetkých robotov okrem vymenovaných platí \texttt{Allow: /}, teda prístup ku všetkým stránkam je povolený. Prístup úplne zakazuje iba robotom, ktoré zbierajú dáta na trénovanie modelov umelej inteligencie, a doplnkové pole \texttt{Content-Signal} vyjadruje rovnaký zákaz trénovania modelov aj pre ostatných robotov. Získané dáta som použil iba na zobrazenie programu v aplikácii, nie na trénovanie modelov, takže zber bol v súlade s pravidlami webu. Všetok použitý obsah programu SLSK, teda texty úloh a obrázky odznakov, je verejne dostupný na webe organizácie a v jej verejne zverejnených tabuľkách a príručkách.
+
+\subsection{Stupne napredovania}
+Stupne napredovania nie sú na webe zverejnené v podobe, z ktorej by ich bolo možné získať webscrapingom. Úlohy Skautského chodníka sú však dostupné v tabuľke, v ktorej má každá časť chodníka vlastný hárok.\cite{tabulka_chodnik} Tabuľku som stiahol vo formáte XLSX a úlohy z nej extrahoval do súboru JSON v hierarchii časť, kategória, kapitola a úloha. Každá úloha nesie názov, popis a zoznam spôsobov overenia, napríklad overenie radcom alebo vlastné overenie.
+
+Tabuľka obsahuje iba úlohy, nie pravidlá ich plnenia. Pravidlá, teda koľko bodov je potrebných na splnenie kategórie, ktoré úlohy sú povinné a kedy sa odomyká výzva, som doplnil z tlačených príručiek.\cite{prvy_skaut,nezname_cesty,posledny_vrchol}
+
+Rovnakým postupom som spracoval Rangerský horizont. Úlohy pochádzajú z tabuľky\cite{tabulka_horizont} a pravidlá z príručky.\cite{rangersky_horizont} Výnimkou bola voliteľná kapitola, ktorej pravidlá boli v príručke nejednoznačné. Ich význam som si preto overil e-mailom priamo na ústredí Slovenského skautingu a implementoval ho podľa jeho odpovede.
+
+\subsection{Identifikátory a úprava dát}
+Progres používateľov sa na úlohy odkazuje identifikátorom (sekcia \ref{sec:datovy_model}). Každý prvok programu preto potreboval stabilný identifikátor, ktorý sa pri neskorších úpravách obsahu nezmení. Identifikátory prideľujú pomocné skripty rekurzívne podľa pozície prvku v hierarchii, napríklad \texttt{PATH1-PART2-CHAP3-TASK1} pre prvú úlohu tretej kapitoly druhej kategórie Prvého skauta. Pri odborkách a oceneniach sa prefix úrovne odvodzuje z názvu zoznamu, v ktorom prvok leží. Ďalší skript previedol úlohy uložené ako obyčajné reťazce na objekty s popisom, aby mali všetky úlohy rovnaký tvar bez ohľadu na zdroj.
+
+Po pridelení sa identifikátory už nemenia. Nová úloha dostane nový identifikátor a zrušená úloha svoj identifikátor nikomu neuvoľní, aby sa progres používateľov nikdy nepriradil k inej úlohe.
+
+V prvej verzii aplikácie som program nahrával do kolekcie v databáze Firestore. Program má však tisíce úloh, takže jeho zobrazenie by stálo veľké množstvo čítaní dokumentov, a program by navyše nebol dostupný bez pripojenia. Preto som ho presunul do súborov pribalených k aplikácii a neskôr do verejného repozitára obsahu (sekcia \ref{sec:impl_obsah}).
+
+\section{Štruktúra projektu}
+Zdrojový kód aplikácie je rozdelený do priečinkov, ktoré zodpovedajú vrstvám z návrhu (sekcia \ref{sec:vrstvy}):
+
+\dirtree{%
+    .1 lib/.
+    .2 main.dart\DTcomment{inicializácia a koreňový widget}.
+    .2 screens/\DTcomment{prezentačná vrstva: obrazovky}.
+    .2 widgets/\DTcomment{prezentačná vrstva: znovupoužiteľné prvky}.
+    .2 providers/\DTcomment{prezentačná vrstva: zdieľaný stav}.
+    .2 theme/\DTcomment{prezentačná vrstva: farby a témy}.
+    .2 services/\DTcomment{servisná vrstva}.
+    .3 content/\DTcomment{obsah programu a jeho aktualizácia}.
+    .3 helpers/\DTcomment{zdieľané streamy, hlásenie chýb}.
+    .2 models/\DTcomment{doménové objekty zdieľané vrstvami}.
+}
+
+Doménové modely, napríklad úloha, odborka alebo progres, nepatria žiadnej vrstve. Sú to obyčajné triedy bez závislosti na Flutteri aj na databáze, ktoré si vrstvy medzi sebou odovzdávajú.
+
+\section{Prezentačná vrstva}
+Flutter skladá používateľské rozhranie zo stromu widgetov. Koreň aplikácie vo výpise \ref{list:main} registruje dva poskytovateľe stavu knižnice Provider. \texttt{GroupProvider} drží zoznam družín používateľa a aktuálne zvolenú družinu, \texttt{ThemeProvider} zvolenú farebnú tému. Obrazovky si stav čítajú z poskytovateľov a pri jeho zmene sa automaticky prekreslia.
+
+Parameter \texttt{builder} obaľuje celý navigátor aplikácie widgetom \texttt{UpdateGate}, ktorý zobrazí obrazovku vynútenej aktualizácie (\ref{req:forced-update}). Keďže je umiestnený nad navigátorom, prekryje aj obrazovku, ktorú mal používateľ práve otvorenú.
+
+\begin{lstlisting}[language=Dart,caption={Koreňový widget aplikácie},label=list:main]
+return MultiProvider(
+  providers: [
+    ChangeNotifierProvider(create: (_) => GroupProvider()),
+    ChangeNotifierProvider(create: (_) => ThemeProvider()),
+  ],
+  child: Consumer<ThemeProvider>(
+    builder: (context, themeProvider, child) {
+      return MaterialApp(
+        title: 'Scout Path',
+        theme: LightTheme.theme,
+        darkTheme: DarkTheme.theme,
+        themeMode: themeProvider.themeMode,
+        home: Wrapper(),
+        // Above the Navigator, so a required update also covers
+        // any screen the user has opened.
+        builder: (context, child) =>
+            UpdateGate(child: ContentUpdateNotice(child: child!)),
+      );
+    },
+  ),
+);
+\end{lstlisting}
+
+Widget \texttt{Wrapper} sleduje stav prihlásenia ako stream. Podľa neho zobrazí domovskú obrazovku prihláseného používateľa, domovskú obrazovku hosťa alebo úvodnú obrazovku s prihlásením. Odhlásenie, prihlásenie aj zmazanie účtu na inom zariadení sa tak prejavia okamžite bez ďalšej logiky v obrazovkách.
+
+\subsection{Testovateľnosť prezentačnej vrstvy}
+Aby bolo možné prezentačnú vrstvu testovať bez databázy, prijímajú poskytovatelia stavu aj obrazovky závislosti cez voliteľné parametre konštruktora. Ak parameter chýba, použije sa skutočná služba, v teste ho nahradí jednoduchá náhrada. \texttt{GroupProvider} napríklad prijíma funkcie na odber stavu prihlásenia, načítanie družiny či pridanie do družiny podľa kódu. Služby sa navyše vytvárajú až pri prvom použití, takže provider s dodanými náhradami sa Firebase vôbec nedotkne.
+
+\subsection{Témy}
+Na zjednotenie vzhľadu som využil triedu \texttt{ThemeData}, ktorá centrálne definuje farby a štýly ovládacích prvkov. Aplikácia má svetlú a tmavú tému. Výpis \ref{list:tema} ukazuje časť svetlej témy. Farby nie sú v obrazovkách zapísané priamo, ale vždy sa berú z témy, takže zmena farby na jednom mieste sa prejaví v celej aplikácii.
+
+\begin{lstlisting}[language=Dart,caption={Časť svetlej témy aplikácie},label=list:tema]
+static ThemeData get theme => ThemeData(
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: AppColors.primary,     // #F2A900
+    primary: AppColors.primary,
+    secondary: AppColors.secondary,   // #FFFFFF
+    onPrimary: AppColors.onPrimary,   // #002855
+    tertiary: AppColors.tertiary,
+    error: AppColors.error,
+  ),
+  // Without this a TextButton takes colorScheme.primary, so a
+  // dialog's buttons came out amber on white at 1.64:1.
+  textButtonTheme: TextButtonThemeData(
+    style: ButtonStyle(
+      foregroundColor: WidgetStateProperty.all(AppColors.onPrimary),
+    ),
+  ),
+  appBarTheme: AppBarTheme(backgroundColor: AppColors.primary),
+  scaffoldBackgroundColor: AppColors.secondary,
+);
+\end{lstlisting}
+
+\section{Servisná vrstva}
+Servisná vrstva sa skladá zo služieb, z ktorých každá zodpovedá za jednu oblasť. Tabuľka \ref{tab:sluzby} uvádza najdôležitejšie z nich.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|l|p{8cm}|}
+        \hline
+        \textbf{Služba} & \textbf{Zodpovednosť} \\ \hline
+        \texttt{AuthService} & registrácia, prihlásenie, zmena a obnova hesla \\ \hline
+        \texttt{GroupService} & vytvorenie družiny, kódy, pridanie a odobratie člena \\ \hline
+        \texttt{MembershipService} & členstvá používateľa v družinách \\ \hline
+        \texttt{UserProgressService} & stavy úloh, schvaľovanie, hromadné splnenie, aktivity Horizontu \\ \hline
+        \texttt{TaskRepository} & načítaný program, vyhľadanie úlohy, odvodené splnenie \\ \hline
+        \texttt{ContentUpdateService} & načítanie a aktualizácia obsahu programu \\ \hline
+        \texttt{AppUpdateService} & kontrola minimálnej verzie aplikácie \\ \hline
+        \texttt{AccountDeletionService} & zmazanie všetkých údajov používateľa \\ \hline
+        \texttt{DeepLinkService} & príjem odkazov na pridanie do družiny \\ \hline
+    \end{tabular}
+    \caption{Služby servisnej vrstvy}
+    \label{tab:sluzby}
+\end{table}
+
+\subsection{Asynchrónna komunikácia}
+Komunikácia s databázou je asynchrónna. Dart na ňu poskytuje dva typy: \texttt{Future} pre jednorazovú operáciu, napríklad vytvorenie družiny, a \texttt{Stream} pre priebežný prúd hodnôt. Všetky údaje, ktoré sa môžu zmeniť na inom zariadení, napríklad progres skauta, ktorý práve schválil radca, služby poskytujú ako stream. Ten je napojený na listener databázy, takže obrazovka sa aktualizuje bez obnovovania.
+
+\subsection{Zdieľanie listenerov}
+Každé otvorenie listenera nad dokumentom alebo dotazom sa vo Firestore účtuje ako nové čítanie všetkých jeho dokumentov. V prvých verziách si každá obrazovka otvárala vlastný listener, a tak sa rovnaké dáta čítali opakovane, napríklad pri každom prepnutí záložky. Pomocná trieda \texttt{SharedStream} (výpis \ref{list:sharedstream}) preto drží jediný listener pre každý dokument či dotaz. Novým odberateľom pošle poslednú známu hodnotu, a keď odíde posledný odberateľ, listener ešte dve minúty ponechá otvorený, aby sa pri prechode medzi obrazovkami zbytočne nezatváral a neotváral.
+
+Druhou úlohou triedy je obnova po chybe. Listener, ktorý zlyhá, napríklad keď pravidlá dočasne odmietnu prístup k ešte nevytvorenému dokumentu, sa vo Firestore uzavrie. Obrazovky by tak navždy zostali pri poslednej hodnote, preto ho \texttt{SharedStream} znova otvorí s exponenciálne rastúcim odstupom.
+
+\begin{lstlisting}[language=Dart,caption={Zdieľaný listener s obnovou po chybe},label=list:sharedstream]
+void _attach() {
+  _reconnectTimer?.cancel();
+  _reconnectTimer = null;
+  _subscription ??= _source().listen((value) {
+    _reconnectDelay = _firstReconnectDelay;
+    _subject.add(value);   // replayed to late subscribers
+  }, onDone: _onSourceDone);
+}
+
+/// A failed listener closes. Screens still watching would keep
+/// the last value for good, so it is reopened with a back-off.
+void _onSourceDone() {
+  _subscription = null;
+  if (!_subject.hasListener) return;
+  _reconnectTimer = Timer(_reconnectDelay, _attach);
+  final Duration next = _reconnectDelay * 2;
+  _reconnectDelay =
+      next > _maxReconnectDelay ? _maxReconnectDelay : next;
+}
+
+void _onCancel() {
+  _detachTimer?.cancel();
+  _detachTimer = Timer(linger, _detach);   // linger: 2 minutes
+}
+\end{lstlisting}
+
+Pred odhlásením sa všetky zdieľané listenery okamžite uzavrú, aby žiadny z nich neprežil prihlasovacie údaje, s ktorými bol otvorený.
+
+\subsection{Zmena stavu úlohy}
+Všetky zmeny stavu úloh vykonáva \texttt{UserProgressService}. Keďže progres jedného používateľa v jednej družine je v jednom dokumente (sekcia \ref{sec:datovy_model}), zapisuje sa vždy operáciou \texttt{set} s voľbou \texttt{merge}. Tá zmení iba uvedené položky mapy a ostatné úlohy ponechá. Súčasný zápis skauta a radcu do rôznych úloh sa tak navzájom neprepíše.
+
+Výpis \ref{list:tracking} ukazuje začatie a ukončenie sledovania, ktoré musí dodržať pravidlo zo stavového modelu: hromadné sledovanie nesmie zmeniť úlohy, ktoré už sú splnené alebo čakajú na schválenie (sekcia \ref{sec:stavy_ulohy}). Aktuálny stav sa číta z lokálnej cache, nie zo servera. Obrazovka s tlačidlom sledovania už má na dokument otvorený listener, takže cache je aktuálna a obsahuje aj zápisy, ktoré sa ešte neodoslali. Čítanie zo servera by navyše pred každým zápisom čakalo na sieť a pri zlom signáli by tlačidlo dlho nereagovalo.
+
+\begin{lstlisting}[language=Dart,caption={Zmena sledovania úloh so zachovaním splnených úloh},label=list:tracking]
+static const Set<ProgressState> _settledStates = {
+  ProgressState.pending,
+  ProgressState.completed,
+};
+
+Future<void> _setTrackingState(List<TaskProgress> progresses,
+    ProgressState state, String method) async {
+  final TaskProgress first = progresses.first;
+  final DocumentReference document = _userProgressCollection
+      .doc(_documentId(first.userId, first.groupId));
+
+  Map<String, dynamic> stored = {};
+  try {
+    final snapshot =
+        await document.get(const GetOptions(source: Source.cache));
+    stored = (snapshot.data() as Map<String, dynamic>?)?['data'] ?? {};
+  } catch (e, st) {
+    _logError(method, e, st);   // cache miss: write on an empty map
+  }
+
+  final Map<String, dynamic> data = {};
+  for (var progress in progresses) {
+    if (_settledStates.contains(_stateOf(stored[progress.entryKey]))) {
+      continue;
+    }
+    data[progress.entryKey] = _statusMapFromProgress(/* new state */);
+  }
+  if (data.isEmpty) return;
+
+  await document.set({
+    'userId': first.userId,
+    'groupId': first.groupId,
+    'lastUpdated': FieldValue.serverTimestamp(),
+    'data': data,
+  }, SetOptions(merge: true));
+}
+\end{lstlisting}
+
+Hromadné splnenie úloh radcom (\ref{req:mass-completion}) zapisuje do dokumentov viacerých členov naraz. Zápisy sa preto zoskupujú do dávok (\texttt{WriteBatch}) po najviac 500 operáciách, čo je limit Firestore pre jednu dávku. Obrazovka počas zápisu zobrazuje priebeh podľa počtu odoslaných dávok.
+
+\subsection{Vytvorenie družiny}
+Vytvorenie družiny zapisuje štyri dokumenty: družinu, členstvo zakladateľa s rolou radcu a dva kódy. Bezpečnostné pravidlá povolia vytvoriť kódy iba radcovi a radcom sa zakladateľ stane iba v tom istom zápise, v ktorom vzniká družina. Všetky štyri dokumenty preto musia vzniknúť naraz v jednej atomickej dávke (výpis \ref{list:creategroup}).
+
+Kódy sa vopred nekontrolujú na kolíziu s existujúcimi kódmi, pretože by to stálo dve čítania navyše pri každom vytvorení družiny. Kódy sú v pravidlách nemenné, takže dávka s už existujúcim kódom je ako celok odmietnutá a vytvorenie sa zopakuje s novými kódmi. Pri $36^8$ možných kódoch k tomu v praxi takmer nedochádza. Chybu \texttt{permission-denied} však pravidlá vrátia aj z iných dôvodov, napríklad pri zmazanom účte. Aplikácia tieto príčiny od kolízie kódu nerozlišuje, počet pokusov je však obmedzený na tri, takže pri inej príčine sa chyba po troch pokusoch vráti volajúcemu.
+
+\begin{lstlisting}[language=Dart,caption={Vytvorenie družiny v jednej atomickej dávke},label=list:creategroup]
+for (int attempt = 1; ; attempt++) {
+  final String code = _getRandomString(8);
+  final String leaderCode = _getRandomString(8);
+  final DocumentReference reference = _groupCollection.doc();
+  final batch = FirebaseFirestore.instance.batch()
+    ..set(reference, {
+      'name': name, 'changedAt': DateTime.now(),
+      'code': code, 'leaderCode': leaderCode, 'createdBy': user.id,
+    })
+    ..set(_membershipCollection.doc('${reference.id}_${user.id}'),
+        membershipData(reference.id, user, MembershipRole.leader))
+    ..set(_groupKeysCollection.doc(code), {'groupId': reference.id,
+        'groupName': name, 'role': 'scout'})
+    ..set(_groupKeysCollection.doc(leaderCode), {'groupId': reference.id,
+        'groupName': name, 'role': 'leader'});
+  try {
+    await batch.commit();
+  } on FirebaseException catch (e) {
+    // a colliding code is rejected by the rules: retry with new codes
+    if (e.code == 'permission-denied' && attempt < 3) continue;
+    rethrow;
+  }
+  return Group(/* ... */);
+}
+\end{lstlisting}
+
+Kódy generuje \texttt{Random.secure()}, teda kryptograficky bezpečný generátor. Bežný generátor \texttt{Random()} je inicializovaný z času, takže kódy vytvorené krátko po sebe by sa dali odvodiť jeden od druhého. Kód pre radcov pritom udeľuje plný prístup k údajom družiny maloletých.
+
+\subsection{Odvodené splnenie úloh}
+\texttt{TaskRepository} pri štarte aplikácie načíta celý program a vytvorí z neho mapu všetkých úloh podľa identifikátora. Okrem rýchleho vyhľadania úlohy rozhoduje aj o splnení odvodených úloh (sekcia \ref{sec:domenovy_model}). Pre každý odkaz odvodenej úlohy zistí, či je splnená odkazovaná časť programu: celá časť Skautského chodníka, Rangerský horizont, konkrétna odborka alebo jej stupeň, prípadne zadaný počet ľubovoľných odboriek či výziev. Pri počítaní ľubovoľných odboriek sa vynechajú tie, ktoré úloha už menuje samostatne, aby jedna odborka nebola započítaná dvakrát.
+
+\section{Dátová vrstva}
+Dátovú vrstvu tvoria úložiská z návrhu a ich klientske knižnice. Štruktúru kolekcií v databáze Cloud Firestore uvádza sekcia \ref{sec:datovy_model}.
+
+\subsection{Cloud Firestore a lokálna cache}
+Firestore SDK na mobilných platformách predvolene ukladá prečítané dokumenty do lokálnej cache a zápisy vykonané bez pripojenia odošle po jeho obnovení.\cite{firestore_offline} Aplikácia na to nepotrebuje vlastnú logiku, no musí s tým počítať. Napríklad prázdny výsledok z cache neznamená, že dokument neexistuje, a služby preto rozlišujú, či odpoveď prišla zo servera alebo z cache. Prvú hodnotu progresu navyše zobrazia okamžite ako „ešte nenačítané“, aby obrazovka pri pomalom pripojení nečakala na sieť, no zároveň ju nezobrazila ako progres používateľa, ktorý nič nesplnil.
+
+\subsection{Obsah programu}\label{sec:impl_obsah}
+Obsah programu tvorí päť súborov JSON: odborky, výzvy, najvyššie programové ocenenia, Skautský chodník a Rangerský horizont, spolu s obrázkami odznakov. Pri štarte aplikácia načíta najnovší platný obsah z disku. Ak je k dispozícii stiahnutý balík novší ako obsah pribalený k aplikácii, použije sa on, inak pribalený obsah. Na sieť sa pri štarte nečaká.
+
+Kontrolu novej verzie vykonáva \texttt{ContentUpdater} na pozadí (výpis \ref{list:contentupdater}). Verziu obsahu ohlasuje dokument \texttt{config/app}, súbory sa sťahujú z verejného repozitára na GitHube. Každý stiahnutý súbor sa porovná s veľkosťou a kontrolným súčtom SHA-256 v manifeste. GitHub poskytuje súbory cez cache, takže krátko po zverejnení môže vrátiť starší manifest alebo zmes starých a nových súborov. Takýto stav sa nepovažuje za chybu obsahu, ale za „ešte neaktualizované“, a sťahovanie sa zopakuje neskôr. Naopak obsah, ktorý zodpovedá manifestu, no neprejde validáciou, sa zapamätá ako zamietnutý a znova sa nesťahuje.
+
+\begin{lstlisting}[language=Dart,caption={Overenie stiahnutých súborov obsahu},label=list:contentupdater]
+for (final MapEntry(key: path, value: entry) in parsed.files.entries) {
+  final isDocument = ContentFiles.required.contains(path);
+  final isNewImage = ContentFiles.isImage(path) &&
+      !bundledAsset(ContentFiles.assetKey(path));
+  if (!isDocument && !isNewImage) continue;   // not needed by this build
+
+  // reuse an identical file of the installed pack, download otherwise
+  final bytes = await store.reusableFile(state.active, path, entry) ??
+      await _get(url(path));
+  if (!entry.matches(bytes)) {     // size and SHA-256
+    throw _NotYetUpdated('$path does not match the manifest yet');
+  }
+  files[path] = bytes;
+}
+validateContent(pack, imageExists: /* bundled or downloaded */);
+\end{lstlisting}
+
+Overený balík sa ukladá tak, aby ho pád aplikácie počas zápisu nemohol poškodiť. Súbory sa najprv zapíšu do dočasného priečinka, ktorý sa po dokončení premenuje na cieľový. Rovnako sa nahrádza aj súbor so stavom úložiska, ktorý určuje aktívnu verziu. Premenovanie je v rámci jedného súborového systému atomické, takže na disku je vždy buď starý, alebo celý nový balík. Predchádzajúci balík zostáva uložený ako záloha pre prípad, že by sa aktívny balík pri ďalšom štarte nepodarilo načítať.
+
+\subsection{Lokálne nastavenia}
+Nastavenia viazané na zariadenie, teda zvolená farebná téma, aktívna družina a informácia o tom, že používateľ pokračoval ako hosť, sú uložené v \texttt{SharedPreferences}. Pri odhlásení sa mažú iba nastavenia patriace k prihláseniu, zvolená téma zostáva zachovaná.
+
+\section{Bezpečnostné pravidlá}
+Bezpečnostné pravidlá implementujú zásady z návrhu zabezpečenia (sekcia \ref{sec:navrh_zabezpecenia}). Výpis \ref{list:rules} ukazuje pravidlo, ktorým sa používateľ sám pridáva do družiny. Identifikátor členstva musí byť zložený z identifikátora družiny a identifikátora prihláseného používateľa, nové členstvo musí byť aktívne a kód uvedený v dokumente musí udeľovať presne požadovanú rolu. Funkcia \texttt{isDeleted} zároveň odmietne zápis z účtu, ktorý bol zmazaný.
+
+\begin{lstlisting}[language=FirestoreRules,caption={Pravidlo pre pridanie sa do družiny pomocou kódu},label=list:rules]
+match /memberships/{membershipId} {
+  allow create: if isSignedIn()
+    && !isDeleted()
+    && membershipId == request.resource.data.get('entityId', '')
+                       + '_' + uid()
+    && request.resource.data.get('userId', '') == uid()
+    && request.resource.data.get('dateTo', null) == null
+    && joinCodeGrants(
+         request.resource.data.get('joinCode', null),
+         request.resource.data.get('entityId', ''),
+         request.resource.data.get('role', ''));
+}
+
+function joinCodeGrants(code, groupId, role) {
+  let k = (code is string && code.size() > 0
+      && exists(/databases/$(database)/documents/group_keys/$(code)))
+    ? get(/databases/$(database)/documents/group_keys/$(code))
+    : null;
+  return k != null && k.data.get('groupId', null) == groupId
+                   && k.data.get('role', null) == role;
+}
+
+match /group_keys/{keyId} {
+  allow get: if isSignedIn();        // never `list`
+  allow update, delete: if false;    // codes are immutable
+}
+\end{lstlisting}
+
+Zakladateľ družiny nemá žiadny kód, preto pre neho platí samostatné pravidlo. Členstvo s rolou radcu si môže vytvoriť iba vtedy, ak družina pred zápisom neexistovala a po zápise existuje s ním ako zakladateľom. Na to slúžia funkcie \texttt{exists} a \texttt{getAfter}, ktoré vidia stav databázy pred dávkou a po nej. Pravidlo tak nie je možné zopakovať a prevziať ním existujúcu družinu.
+
+Každé volanie \texttt{get} alebo \texttt{exists} v pravidlách sa účtuje ako jedno čítanie. Pravidlá preto prístup k vlastnému progresu rozpoznávajú najprv podľa identifikátora dokumentu, čo nestojí nič, a členstvo čítajú až pri prístupe k údajom iného používateľa.
+
+\section{Pridanie do družiny cez odkaz}
+QR kód na pridanie do družiny neobsahuje samotný kód, ale odkaz v tvare \texttt{https://scoutpath.sk/join/<KÓD>} (\ref{req:join-link}). Doména poskytuje overovacie súbory pre Android App Links a iOS Universal Links, vďaka ktorým operačný systém otvorí odkaz priamo v aplikácii. Ak aplikácia nainštalovaná nie je, webová stránka na tejto adrese ponúkne jej stiahnutie.
+
+Odkaz prijíma \texttt{DeepLinkService} pomocou knižnice \texttt{app\_links}. Odkaz môže prísť ešte pred prihlásením, preto služba kód iba uloží a pridanie do družiny ponúkne až obrazovka prihláseného používateľa. Spracovanie odkazu je vo výpise \ref{list:joinlink}. Prijíma iba odkazy na vlastnú doménu so správnou cestou a kódom v očakávanom tvare. Pri skenovaní v aplikácii akceptuje aj samotný kód, aby fungovali aj QR kódy vytlačené pred zavedením odkazov.
+
+\begin{lstlisting}[language=Dart,caption={Spracovanie odkazu na pridanie do družiny},label=list:joinlink]
+static final RegExp _codePattern = RegExp(r'^[A-Za-z0-9]{4,32}$');
+
+static String? codeFromUri(Uri uri) {
+  if (uri.scheme != 'https' && uri.scheme != 'http') return null;
+  if (!_hosts.contains(uri.host.toLowerCase())) return null;
+  final segments =
+      uri.pathSegments.where((s) => s.isNotEmpty).toList();
+  if (segments.length != 2 || segments[0] != 'join') return null;
+  return _validCode(segments[1]);
+}
+
+/// A scanned QR value: a join link, or a bare code from QR codes
+/// printed before links existed.
+static String? codeFromScan(String raw) {
+  final value = raw.trim();
+  final uri = Uri.tryParse(value);
+  if (uri != null && uri.hasScheme) return codeFromUri(uri);
+  return _validCode(value);
+}
+\end{lstlisting}
+
+Knižnicu \texttt{ai\_barcode\_scanner} som využil na skenovanie QR kódu priamo v aplikácii. Jej použitiu predchádzalo deklarovanie oprávnenia na prístup k fotoaparátu zariadenia v nastaveniach oboch platforiem.
+
+\section{Zmazanie účtu}
+Zmazanie účtu (\ref{req:delete-account}) vyžaduje aj App Store, ktorý od aplikácií umožňujúcich vytvorenie účtu požaduje aj jeho zmazanie priamo v aplikácii.\cite{app_store_guidelines} Samotné zmazanie účtu v autentizačnej službe by však v databáze ponechalo progres a členstvá používateľa. \texttt{AccountDeletionService} preto pred zmazaním účtu odstráni všetky jeho údaje (výpis \ref{list:purge}).
+
+\begin{lstlisting}[language=Dart,caption={Postupné zmazanie údajov používateľa},label=list:purge]
+Future<void> purge(User user) async {
+  await _step('tombstone', () => _writeTombstone(user.id));
+  await _step('progress', () => _deleteProgress(user.id));
+  await _step('memberships', () => _redactMemberships(user.id));
+  await _step('profile', () => _deleteProfile(user.id));
+}
+
+Future<void> _redactMemberships(String userId) async {
+  final snapshot = await _firestore.collection('memberships')
+      .where('userId', isEqualTo: userId).get();
+  final now = DateTime.now();
+  await _commitAll(snapshot.docs, (batch, snap) {
+    batch.update(snap.reference, {
+      'dateTo': snap.data()['dateTo'] ?? now,   // keep when they left
+      'changedAt': now,
+      'userName': '',
+      'userEmail': '',
+    });
+  });
+}
+\end{lstlisting}
+
+Poradie krokov je zámerné. Prvým krokom je zápis záznamu o zmazanom účte. Zmazanie účtu v autentizačnej službe totiž nezneplatní tokeny, ktoré už boli vydané, a iné zariadenie prihlásené na rovnaký účet by mohlo ešte približne hodinu zapisovať. Bez tohto záznamu by mohlo práve zmazané dokumenty znovu vytvoriť a nikto by ich už nemohol odstrániť. Bezpečnostné pravidlá preto pri každom vytváraní dokumentu kontrolujú, či pre daný účet takýto záznam neexistuje.
+
+Ak niektorý krok zlyhá, služba vyhodí výnimku a účet v autentizačnej službe sa nezmaže. Používateľ sa tak môže znova prihlásiť a zmazanie zopakovať. Keby sa účet zmazal napriek chybe, zostali by v databáze údaje, ku ktorým sa už nikto nedostane. Úplne atomické zmazanie by vyžadovalo serverovú funkciu, ktorá je dostupná až v platenom pláne.
+
+Widget \texttt{DeletedAccountWatcher} odhlási ostatné zariadenia prihlásené na zmazaný účet. Sleduje existenciu profilu používateľa a pri jeho zmazaní ukončí reláciu.
+
+\section{Vynútená aktualizácia}
+\texttt{AppUpdateService} porovnáva nainštalovanú verziu aplikácie s minimálnou verziou z dokumentu \texttt{config/app}. Verzia sa porovnáva po častiach (hlavná, vedľajšia a opravná verzia), a ak je v konfigurácii uvedené aj číslo zostavenia, aj podľa neho. Minimálnu verziu je možné nastaviť spoločne alebo zvlášť pre Android a iOS, pretože obchody môžu novú verziu schváliť v rôzne dni. Nastavenie minimálnej verzie nevyžaduje prístup do konzoly Firebase. Vykonáva ho samostatný workflow v GitHub Actions, ktorý minimálnu verziu nikdy neznižuje.
+
+\section{Hlásenie chýb}
+Chyby, ktoré nezachytí aplikácia, zaznamenáva Firebase Crashlytics. Služby však väčšinu chýb zachytávajú samy, napríklad odmietnutý zápis alebo prerušené čítanie, a tie by sa do Crashlytics nedostali. Všetky služby preto hlásia zachytené chyby cez spoločnú funkciu \texttt{reportServiceError}, ktorá k chybe pripojí názov služby a metódy (\ref{req:error-reporting}). Chyba je označená ako nefatálna, aby neskresľovala štatistiku používateľov bez pádu aplikácie. Funkcia má zároveň testovací vstupný bod, ktorý v testoch namiesto odoslania chyby len zaznamená.
+
+\section{Export progresu družiny}
+Export tabuľky progresu (\ref{req:report}) vytvára súbor vo formáte XLSX pomocou knižnice \texttt{excel}. Riadky tabuľky tvoria zvolené úlohy, stĺpce zvolení členovia družiny a bunky stav úlohy daného člena. Súbor sa uloží do zariadenia a používateľ ho môže ďalej zdieľať.
+
+\section{Internacionalizácia}
+Pri implementácii som zvažoval podporu viacerých jazykov. Program SLSK, ktorý tvorí väčšinu obsahu aplikácie, je však dostupný iba v slovenskom jazyku a neexistuje jeho oficiálna verzia v inom jazyku. Z tohto dôvodu som aplikáciu implementoval iba v slovenčine.
 
 \section{Využitie nástrojov umelej inteligencie}
-V rámci implementácie autor využil nástroje umelej inteligencie na vygenerovanie boilerplate kódu a na opravu bugov počas vývoja. Pri generovaní boilerplate kódu si nástroje umelej inteligencie poradili s vysokou úspešnosťou avšak stále bolo treba doladiť vygenerovaný kód aby spĺňal požiadavky projektu. Pri oprave bugov si viedli nástroje umelej inteligencie podstatne horšie a často generovali kód ktorý nefungoval alebo bol neefektívny. Analýza kódu pomocou umelej inteligencie nebola dostatočná a často neidentifikovala problém.
+Počas implementácie som využíval nástroje umelej inteligencie na generovanie opakujúceho sa kódu a na hľadanie a opravu chýb. Pri generovaní opakujúceho sa kódu si nástroje poradili s vysokou úspešnosťou, no vygenerovaný kód bolo vždy potrebné upraviť, aby spĺňal požiadavky projektu. Pri oprave chýb boli výsledky na začiatku vývoja výrazne horšie. Nástroje často generovali nefunkčný alebo neefektívny kód a pri analýze kódu nedokázali identifikovať príčinu problému.
 
-Samotná implementácia aplikácie prebiehala dlhšiu dobu počas ktorej došlo k výraznym posunom v oblasti umelej inteligencii. V závere implementácie som využíval nástroje umelej inteligencie na generovanie kódu a opravu bugov s výrazne lepšími výsledkami. 
-
+Implementácia prebiehala dlhšiu dobu, počas ktorej došlo k výraznému posunu v oblasti umelej inteligencie. V závere implementácie som nástroje umelej inteligencie využíval na generovanie kódu aj opravu chýb s výrazne lepšími výsledkami.

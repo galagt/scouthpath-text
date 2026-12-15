@@ -1,12 +1,10 @@
 \chapter{Návrh}
-Táto kapitola sa venuje návrhu frontendu a backendu. Návrh frontendu sa skladá z LoFi a HiFi prototypu. Návrh backandu sa skladá z návrhu API štruktúry.
-% TODO
-
-%\section{Doménový model}
-%TODO
+\begin{chapterabstract}
+Táto kapitola popisuje návrh systému na základe požiadaviek z analýzy. Najprv opisuje hlavné procesy, ktoré musí systém podporovať, a potom architektúru systému aj samotnej klientskej aplikácie, ktorá je rozdelená do troch vrstiev. Nasleduje doménový a dátový model, stavový model úlohy a návrh zabezpečenia. Záver kapitoly sa venuje návrhu používateľského rozhrania, od LoFi prototypu až po vyvíjanú aplikáciu, ktorá slúžila ako HiFi prototyp.
+\end{chapterabstract}
 
 \section{Procesy}
-Na základe analýzy musí systém podporovať hlavné procesy. Prvým procesom je autentizácia používateľa, tento proces obsahuje prihlásenie registrovaného používateľa alebo registráciu nového používateľa. Na identifikáciu používateľa slúži emailová adresa. Emailová adresa sa ukladá len pri autentizácií a v aplikácií sa používateľ identifikuje pomocou unikátneho identifikátora vráteného z autentizácie. Aplikácia zároveň podporuje aj hosťovský režim bez prihlásenia. V hosťovskom režime je možné prezerať program ale nie je možná družinová funkcai a ani sledovanie úloh. V prípade že sa používateľ rozhodne pre registráciu alebo prihlásenie tak mu je dodatočne umožnené ich vykonať. Celý proces autentizácie je znázornený na obrázku \ref{fig:proces_registracia_prihlasenie}.
+Na základe analýzy musí systém podporovať niekoľko hlavných procesov. Prvým procesom je autentizácia používateľa, ktorá zahŕňa prihlásenie registrovaného používateľa alebo registráciu nového používateľa. Na identifikáciu používateľa pri prihlásení slúži e-mailová adresa. V ostatných častiach systému sa používateľ identifikuje unikátnym identifikátorom, ktorý vráti služba autentizácie. Aplikácia zároveň podporuje hosťovský režim bez prihlásenia (\ref{req:guest}). V hosťovskom režime je možné prezerať program, no nie je dostupná družinová funkcionalita ani sledovanie úloh. Ak sa používateľ neskôr rozhodne pre registráciu alebo prihlásenie, môže ich vykonať kedykoľvek z profilu. Celý proces autentizácie je znázornený na obrázku \ref{fig:proces_registracia_prihlasenie}.
 
 \begin{figure}[htbp]
     \centering
@@ -15,7 +13,7 @@ Na základe analýzy musí systém podporovať hlavné procesy. Prvým procesom 
     \label{fig:proces_registracia_prihlasenie}
 \end{figure}
 
-Ďalším procesom je vytvorenie družiny, resp. pridanie sa do už existujúcej družiny. Na zvýšenie bezpečnosti dát v rámci aplikácie som sa rozhodol vytvoriť systém pridávania do družiny založený na unikátnom kóde družiny. Na zlepšenie použitenosti a minimalizáciu chýb pri zadávaní kódu družiny som sa rozhodol vytvoriť aj systém QR kódov, ktorý umožní používateľom jednoducho naskenovat QR kód a automaticky sa pridať do družiny bez nutnosti zadávať kód ručně.
+Ďalším procesom je vytvorenie družiny (obrázok \ref{fig:proces_vytvorenie_druziny}), prípadne pridanie sa do už existujúcej družiny (obrázok \ref{fig:proces_pridanie_do_druziny}). Na ochranu údajov družiny som navrhol pridávanie do družiny pomocou unikátneho kódu družiny. Na zlepšenie použiteľnosti a minimalizáciu chýb pri prepisovaní kódu som doplnil aj QR kód, ktorý obsahuje odkaz na pridanie do družiny (\ref{req:join-link}). Po naskenovaní odkazu fotoaparátom telefónu sa otvorí priamo aplikácia a používateľ sa môže pridať do družiny bez nutnosti zadávať kód ručne.
 
 \begin{figure}[htbp]
     \centering
@@ -24,9 +22,16 @@ Na základe analýzy musí systém podporovať hlavné procesy. Prvým procesom 
     \label{fig:proces_vytvorenie_druziny}
 \end{figure}
 
-Družina na svoje fungovanie obsahuje 2 unikátne kódy, prvý slúži na pridávanie členov do družiny a druhý slúži na pridávanie vedúcich družiny. Kódy sa zobrazujú len vedúcemu družiny s tým že vedúci kód je iniciálne skrytý. Systém kódov družiny umožňuje jednoduché predávanie družiny medzi vedúcimi.
+Družina má dva unikátne kódy. Prvý slúži na pridávanie členov a druhý na pridávanie radcov. Kódy sa zobrazujú iba radcovi družiny, pričom kód pre radcov je predvolene skrytý. Kód pre radcov zároveň umožňuje jednoduché odovzdanie družiny ďalšiemu radcovi.
 
-V poslednom rade je najdôležitejší proces označovanie úloh za splnené a potrebné schvaľovanie vedúcim. 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/proces_pridanie_do_druziny}
+    \caption{Proces pridania sa do družiny}
+    \label{fig:proces_pridanie_do_druziny}
+\end{figure}
+
+Najdôležitejším procesom je označenie úlohy za splnenú (obrázok \ref{fig:proces_splnenie_ulohy}) a jej následné schválenie radcom (obrázok \ref{fig:proces_overenie_ulohy}). Program SLSK rozlišuje úlohy, ktoré si skaut overuje sám na svoju skautskú česť, a úlohy, ktoré musí overiť radca. Úloha s vlastným overením sa po označení rovno považuje za splnenú. Ostatné úlohy prejdú do stavu čakania na schválenie a radca ich nájde v zozname úloh na schválenie. Radca môže úlohu schváliť, pri úlohách bez pevného počtu bodov k nej priradiť body (\ref{req:leader-points}), alebo ju zamietnuť. Zamietnutá úloha sa vráti skautovi medzi sledované úlohy. Radca môže úlohu splniť aj priamo za člena, napríklad pri hromadnom splnení úlohy celou družinou na stretnutí (\ref{req:mass-completion}).
 
 \begin{figure}[htbp]
     \centering
@@ -35,8 +40,28 @@ V poslednom rade je najdôležitejší proces označovanie úloh za splnené a p
     \label{fig:proces_splnenie_ulohy}
 \end{figure}
 
-\section{Aktualizácie obsahu programu SLSK}
-Program SLSK sa síce nemení často, ale môže dôjsť buď k zmene jednotlivých častí, pridanie novej časti napríklad novej výnimočnej výzvy alebo môže dôjsť ku zrušeniu nejakej časti. Na zachovanie možnosti prehliadania si programovej ponuky SLSK musia byť všekty jeho časti uložené aj v zariadení spolu s aplikáciou. Pri štarte aplikácie sa uskutoční dotaz na server ohľadom nových častí programovej ponuky a v prípade zmeny sa tieto zmeny prepíšu do zariadenia používateľa.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/proces_overenie_ulohy}
+    \caption{Proces overenia úlohy radcom}
+    \label{fig:proces_overenie_ulohy}
+\end{figure}
+
+Posledným procesom, ktorý vyplýva z požiadavky \ref{req:delete-account}, je zmazanie účtu (obrázok \ref{fig:proces_zmazanie_konta}). Zmazanie účtu musí odstrániť všetky osobné údaje používateľa, no zároveň nesmie poškodiť údaje družiny, v ktorej bol používateľ členom. Progres a profil používateľa sa preto zmažú, kým záznamy o členstve sa iba uzavrú a odstráni sa z nich meno a e-mail. Radca tak naďalej vidí, že družina mala daného člena, no nevidí už, kto to bol, ani to, čo v družine splnil.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/proces_zmazanie_konta}
+    \caption{Proces zmazania účtu}
+    \label{fig:proces_zmazanie_konta}
+\end{figure}
+
+\section{Aktualizácie obsahu programu SLSK}\label{sec:navrh_obsah}
+Program SLSK sa síce nemení často, no môže dôjsť k zmene jednotlivých častí, k pridaniu novej časti, napríklad novej výzvy, alebo k zrušeniu niektorej časti. Aby bolo možné program prezerať aj bez pripojenia na internet (\ref{req:offline}), musia byť všetky jeho časti uložené priamo v zariadení. Obsah programu preto nie je uložený v databáze, ale v súboroch JSON, ktoré sú pribalené k aplikácii.
+
+Aby bolo možné obsah aktualizovať bez vydania novej verzie aplikácie (\ref{req:content-update}), navrhol som samostatný verejný repozitár obsahu. Repozitár obsahuje súbory programu a manifest, ktorý ku každému súboru uvádza jeho veľkosť a kontrolný súčet SHA-256. Novú verziu obsahu ohlási konfiguračný dokument v databáze. Aplikácia ju potom na pozadí stiahne, overí každý súbor voči manifestu a skontroluje, či obsah dáva zmysel, napríklad či existujú všetky obrázky, na ktoré sa odkazuje. Overený obsah sa použije až pri ďalšom spustení aplikácie, aby sa program nemenil používateľovi pod rukami. Celý proces je znázornený na obrázku \ref{fig:proces_aktualizacia_obsahu}.
+
+Formát obsahu je verzovaný číslom schémy. Ak by si zmena programu vyžiadala zmenu formátu súborov, vznikne v repozitári nová schéma a staršie verzie aplikácie budú naďalej čítať obsah v tej, ktorej rozumejú.
 
 \begin{figure}[htbp]
     \centering
@@ -45,10 +70,27 @@ Program SLSK sa síce nemení často, ale môže dôjsť buď k zmene jednotliv�
     \label{fig:proces_aktualizacia_obsahu}
 \end{figure}
 
-\section{Architektúra systému}
-Systém obsahuje distribuovaných klientov na koncových zariadeniach používateľov. Na synchronizáciu dát na základe analýzy je najvhodnejšia klient server architektúra.
+Rovnaký konfiguračný dokument slúži aj na vynútenú aktualizáciu aplikácie (\ref{req:forced-update}). Obsahuje najstaršiu podporovanú verziu aplikácie, prípadne zvlášť pre Android a iOS. Ak je nainštalovaná verzia staršia, aplikácia zobrazí obrazovku s odkazom do obchodu a ďalej sa nedá používať (obrázok \ref{fig:proces_vynutena_aktualizacia}). Chýbajúca alebo neplatná konfigurácia sa vždy vyhodnotí tak, že aktualizácia nie je potrebná, aby chyba v konfigurácii nikdy nezablokovala všetkých používateľov.
 
-Pri voľbe backendu som zvolil využitie BaaS služby na urýchlenie vývoju pre čo najskoršie uvedenie do testovacej prevádzky.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/proces_vynutena_aktualizacia}
+    \caption{Proces vynútenej aktualizácie}
+    \label{fig:proces_vynutena_aktualizacia}
+\end{figure}
+
+\section{Architektúra systému}
+Systém tvoria klientske aplikácie na zariadeniach používateľov a centrálny backend, ktorý zabezpečuje synchronizáciu dát. Na základe analýzy som zvolil architektúru klient-server, v ktorej serverovú časť zabezpečuje platforma typu BaaS (sekcia \ref{sec:potreby_backendu}). Klient tak nekomunikuje s vlastným REST API, ale priamo so službami platformy cez ich SDK. O tom, ktoré operácie sú povolené, rozhodujú bezpečnostné pravidlá databázy.
+
+Komponenty systému a rozhrania medzi nimi sú znázornené na obrázku \ref{fig:komponenty}. Diagram je zámerne abstraktný a neuvádza konkrétne technológie. Mobilná aplikácia, zostavená pre Android aj iOS z rovnakého kódu, využíva päť rozhraní:
+\begin{description}
+    \item[IAutentizacia] na registráciu, prihlásenie, obnovu hesla a zmazanie účtu,
+    \item[IDokumenty] na čítanie a zápis dokumentov a na odber ich zmien v reálnom čase,
+    \item[IKonfiguracia] na zistenie aktuálnej verzie obsahu programu a minimálnej verzie aplikácie,
+    \item[IObsahProgramu] na stiahnutie novej verzie obsahu programu z repozitára obsahu,
+    \item[IHlasenieChyb] na zaznamenanie chýb, ktoré nastali u používateľa (\ref{req:error-reporting}).
+\end{description}
+Backend navyše využíva rozhranie IOverenieTokenu autentizačného servera, pretože pri každej požiadavke overuje identitu používateľa, ktorý ju odoslal.
 
 \begin{figure}[htbp]
     \centering
@@ -57,65 +99,243 @@ Pri voľbe backendu som zvolil využitie BaaS služby na urýchlenie vývoju pre
     \label{fig:komponenty}
 \end{figure}
 
-\section{Nástroj pre družiny vs. nástroj pre celý skauting}
-Pri návrhu systému som zvažoval či vytvoriť nástroj ktorý bude určený pre družiny ktoré budú existovať v systéme izolovane alebo vytvoriť nástroj ktorý bude určený pre celý skauting. Avšak nástroj pre celý skauting by musel byť komplexnejší a pokrývať správu zborov alebo aj oblastí, čo by výrazne predĺžilo vývoj a zložitosť systému.
+\section{Vrstvená architektúra aplikácie}\label{sec:vrstvy}
+Samotnú klientsku aplikáciu som navrhol ako vrstvenú architektúru s tromi vrstvami, ktoré sú znázornené na obrázku \ref{fig:vrstvy}. Každá vrstva smie využívať iba vrstvu priamo pod sebou. Prezentačná vrstva tak nikdy nepristupuje priamo k databáze a dátová vrstva nevie nič o používateľskom rozhraní.
 
-\section{Voľba programovacieho jazyku}
-Na tvorbu aplikácie som zvolil jazyk Dart a framework Flutter. Dôvodom je možnosť vytvoriť multiplatformovú aplikáciu s jedným kódom pre Android aj iOS. Flutter poskytuje bohaté možnosti pre tvorbu užívateľského rozhrania a zároveň umožňuje efektívnu správu stavu aplikace, čo je kľúčové pre sledovanie progresu používateľov v programes SLSK.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/vrstvy}
+    \caption{Vrstvená architektúra klientskej aplikácie}
+    \label{fig:vrstvy}
+\end{figure}
 
+\begin{description}
+    \item[Prezentačná vrstva] obsahuje obrazovky a znovupoužiteľné prvky používateľského rozhrania. Jej úlohou je zobraziť dáta a preložiť akcie používateľa na volania servisnej vrstvy. Patrí sem aj stav zdieľaný medzi obrazovkami, napríklad aktuálne zvolená družina alebo zvolená farebná téma. Prezentačná vrstva neobsahuje žiadnu logiku programu ani pravidlá prístupu k dátam.
+    \item[Servisná vrstva] obsahuje aplikačnú logiku. Každá služba zodpovedá za jednu oblasť: autentizáciu, družiny a členstvá, progres používateľa, obsah programu, kontrolu verzie aplikácie alebo zmazanie účtu. Služby prekladajú dokumenty z databázy na doménové objekty a naopak, rozhodujú o prechodoch medzi stavmi úloh a zdieľajú spojenia s databázou medzi obrazovkami, aby sa rovnaké dáta nečítali viackrát.
+    \item[Dátová vrstva] zahŕňa všetky miesta, kde sú dáta uložené: autentizačnú službu, vzdialenú databázu spolu s jej lokálnou cache, obsah programu pribalený k aplikácii aj stiahnutý z repozitára obsahu a lokálne nastavenia zariadenia. Keďže pri BaaS je prístup k databáze zabezpečený cez SDK poskytovateľa, dátovú vrstvu netvoria vlastné triedy, ale tieto úložiská a ich klientske knižnice.
+\end{description}
 
-\section{Voľba backendu}
-Na backend som zvolil využitie Firebase. Firebase poskytuje robustné a škálovateľné riešenie, ktoré umožňuje rychlý vývoj a jednoduchú integráciu s Flutterom. Zároveň Firebase poskytuje aj plán Spark ktorý je zdarma a umožňuje využívanie aplikácie v menšom počte používateľov. V rámci Firebase som využil služby Firestore pre databázu a Firebase Authentication pre autentizáciu používateľov. 
+Hlavným prínosom rozdelenia do vrstiev je oddelenie zodpovedností a testovateľnosť. Služby servisnej vrstvy pristupujú k Firestore priamo cez jeho SDK a využívajú jeho špecifické vlastnosti, napríklad lokálnu cache a listenery. Prípadný prechod z Firebase na vlastný backend (sekcia \ref{sec:potreby_backendu}) by preto znamenal prepísanie servisnej vrstvy. Prezentačná vrstva, ktorá so službami komunikuje cez doménové objekty, by však zostala z veľkej časti nezmenená. Zároveň je možné prezentačnú vrstvu testovať bez databázy, pretože poskytovateľom stavu a obrazovkám je možné v testoch dodať náhradné implementácie služieb.
+
+\section{Doménový model}\label{sec:domenovy_model}
+Doménový model aplikácie sa skladá z dvoch častí. Prvou je model programu SLSK, ktorý je rovnaký pre všetkých používateľov a nemení sa pri používaní aplikácie. Druhou je model používateľov, družín a ich progresu.
+
+\subsection{Model programu}
+Všetky prvky programu majú spoločný základ, ktorým je uzol programu s identifikátorom, názvom a zoznamom potomkov. Program tak tvorí strom, ktorého listami sú vždy úlohy. Nad týmto spoločným základom sa líšia jednotlivé programové prvky:
+\begin{itemize}
+    \item \textbf{Odborky, výzvy a najvyššie programové ocenenia} sa skladajú zo stupňov, napríklad zeleného a červeného stupňa odborky. Každý stupeň má svoj obrázok odznaku a zoznam úloh.
+    \item \textbf{Skautský chodník} sa skladá z častí Prvý skaut, Neznáme cesty a Posledný vrchol, ktoré sa ďalej delia na kapitoly s úlohami. Časť môže mať určený minimálny počet bodov potrebný na jej splnenie.
+    \item \textbf{Rangerský horizont} sa skladá z častí a kapitol. Kapitola obsahuje výzvu, ktorú schvaľuje radca, a zoznam aktivít, ktoré si ranger zapisuje sám (\ref{req:horizon}).
+\end{itemize}
+
+Úloha nesie popis, bodovú hodnotu a spôsob overenia, ktorým je vlastné overenie, overenie rodičom alebo overenie radcom. Pri niektorých úlohách nie sú body pevne dané a určí ich radca pri schválení. Z modelu programu vyplynuli ešte dva vzťahy, ktoré pri analýze neboli zrejmé:
+\begin{itemize}
+    \item \textbf{Úloha splnená prostredníctvom odborky.} Niektoré úlohy Skautského chodníka znejú „vyberiem si a splním niektorú úlohu z odborky\ldots{}“. Takáto úloha je prepojená s úlohou odborky a jej splnenie sa započíta obom.
+    \item \textbf{Odvodená úloha.} Niektoré úlohy sa neplnia samostatne, ale ich splnenie vyplýva z iných častí programu. Napríklad najvyššie programové ocenenie vyžaduje úspešné ukončenie Skautského chodníka alebo získanie určitého počtu odboriek. Takáto úloha obsahuje odkazy na časti programu a je splnená vtedy, keď sú splnené všetky odkazované časti.
+\end{itemize}
+
+\subsection{Model používateľov a družín}
+Používateľ môže byť členom viacerých družín (\ref{req:multi-group}). Vzťah medzi používateľom a družinou preto nie je atribútom používateľa, ale samostatnou entitou \emph{členstvo}. Členstvo nesie rolu používateľa v družine, dátum začiatku a dátum ukončenia. Ukončené členstvo sa nemaže, iba sa mu nastaví dátum ukončenia, aby radca nestratil prehľad o bývalých členoch. Rola môže byť radca, skaut alebo mentor. Virtuálny člen (\ref{req:virtual-member}) je bežný člen družiny, ktorý nemá vlastný účet a jeho progres zapisuje radca.
+
+Progres sa viaže na dvojicu používateľ a družina, nie na samotného používateľa. Dôvodom je neexistencia centrálnej autority, ktorá by overovala družiny a ich radcov (sekcia \ref{sec:mockup_zmeny}). Každý záznam progresu obsahuje stav každej úlohy, ktorej sa používateľ venoval, a pre Rangerský horizont aj zapísané aktivity. Okrem progresu v družinách má používateľ aj osobný progres, ktorý nepatrí žiadnej družine a nevidí ho žiadny radca. Dôsledkom tohto rozhodnutia je, že pri prechode do inej družiny začína člen v novej družine s prázdnym progresom. Nejde však o stratu progresu, ale o dočasnú komplikáciu. Progres v pôvodnej družine zostáva zachovaný a radca novej družiny môže pomocou hromadného splnenia úloh (\ref{req:mass-completion}) rýchlo nastaviť progres člena do stavu, v ktorom v predchádzajúcej družine skončil.
+
+\section{Stavový model úlohy}\label{sec:stavy_ulohy}
+Úloha prechádza vo vzťahu k používateľovi štyrmi stavmi, ktoré sú znázornené v tabuľke \ref{tab:stavy_ulohy}. Na stav sa viaže aj to, kto ho smie zmeniť.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|l|p{8.5cm}|}
+        \hline
+        \textbf{Stav} & \textbf{Význam a prechody} \\ \hline
+        nesledovaná & Predvolený stav. Používateľ ju môže začať sledovať. \\ \hline
+        sledovaná & Používateľ ju má v zozname svojich úloh. Môže ju prestať sledovať alebo ju označiť za splnenú. \\ \hline
+        čaká na schválenie & Používateľ úlohu splnil, no úloha vyžaduje overenie radcom. Radca ju schváli (prechod do stavu splnená) alebo zamietne (návrat do stavu sledovaná). \\ \hline
+        splnená & Úloha je splnená. Pri úlohe s vlastným overením sa do tohto stavu prechádza priamo zo stavu sledovaná. Záznam uchováva dátum splnenia, dátum overenia, identifikátor overovateľa a prípadné body. \\ \hline
+    \end{tabular}
+    \caption{Stavy úlohy}
+    \label{tab:stavy_ulohy}
+\end{table}
+
+Dôležitým pravidlom je, že hromadné začatie sledovania, napríklad celého stupňa odborky naraz, nesmie zmeniť stav úloh, ktoré už sú splnené alebo čakajú na schválenie. Inak by jedno stlačenie tlačidla vrátilo splnené úlohy späť medzi sledované.
+
+Toto pravidlo aplikácia vyhodnocuje nad lokálnou kópiou dokumentu progresu, aby fungovalo aj bez pripojenia. Ak zariadenie skauta pracuje bez pripojenia so zastaraným stavom a radca medzitým úlohu schváli, zmena sledovania vykonaná na zariadení skauta môže po obnovení pripojenia schválenie prepísať. Úplnou ochranou by bola transakcia, tá však vyžaduje spojenie so serverom, a tým by znemožnila prácu bez pripojenia (\ref{req:offline}). Ide o známe obmedzenie návrhu, ktoré sa prejaví iba pri súbehu práce bez pripojenia a schválenia tej istej úlohy.
+
+\section{Dátový model}\label{sec:datovy_model}
+Firestore je dokumentová databáza bez pevnej schémy. Dátový model preto nie je vynútený databázou, ale určuje ho aplikácia a kontrolujú ho bezpečnostné pravidlá. Pri jeho návrhu som vychádzal z dvoch obmedzení. Firestore nepodporuje spojenia ako SQL, takže každé spojenie by musel vykonať klient. Zároveň sa platí za každý prečítaný dokument, nie za množstvo prenesených dát (sekcia \ref{sec:potreby_backendu}). Dáta som preto čiastočne denormalizoval tak, aby každá obrazovka potrebovala čo najmenej dokumentov. Model používateľských dát je na obrázku \ref{fig:databaza_pouzivatelia}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/databaza_pouzivatelia}
+    \caption{Dátový model používateľských dát}
+    \label{fig:databaza_pouzivatelia}
+\end{figure}
+
+\begin{description}
+    \item[users] Profil používateľa s identifikátorom zhodným s identifikátorom v autentizačnej službe. Obsahuje iba prezývku a e-mail.
+    \item[groups] Družina s názvom, dátumom poslednej zmeny, oboma kódmi a identifikátorom zakladateľa.
+    \item[group\_keys] Kódy na pridanie do družiny. Identifikátorom dokumentu je samotný kód, takže overenie kódu stojí jediné čítanie podľa identifikátora. Dokument nesie identifikátor a názov družiny a rolu, ktorú kód udeľuje.
+    \item[memberships] Členstvo používateľa v družine. Identifikátor dokumentu sa skladá z identifikátora družiny a identifikátora používateľa, takže každé členstvo je možné nájsť priamo podľa cesty bez dotazu. Obsahuje rolu, dátum začiatku a ukončenia, príznak virtuálneho člena a denormalizovanú prezývku a e-mail, aby sa zoznam členov dal zobraziť bez čítania profilov.
+    \item[userProgress] Progres používateľa. Identifikátorom je identifikátor používateľa, pri progrese v družine doplnený o identifikátor družiny. Celý progres jedného používateľa v jednej družine je v jednom dokumente: mapa \texttt{data} obsahuje stav každej úlohy a mapa \texttt{horizon} aktivity Rangerského horizontu. Zobrazenie celého progresu tak stojí jedno čítanie. Kľúče v mape stavov sú skrátené na jedno až dve písmená (napríklad \texttt{s} pre stav a \texttt{vb} pre overovateľa), aby dokument zostal malý. Firestore obmedzuje veľkosť dokumentu na 1 MiB.\cite{firestore_quotas} Program obsahuje približne 2 700 prvkov a záznam jednej úlohy má so skrátenými kľúčmi nanajvýš približne 170 bajtov, takže aj pri splnení celého programu by dokument dosiahol menej ako polovicu tohto limitu.
+    \item[deletedAccounts] Záznam o zmazanom účte, ktorý obsahuje iba čas zmazania. Bezpečnostné pravidlá podľa neho odmietnu zápisy, ktoré by zmazané dáta znovu vytvorili.
+    \item[config/app] Jediný verejne čitateľný dokument s konfiguráciou aplikácie: minimálnou podporovanou verziou a aktuálnou verziou obsahu programu.
+\end{description}
+
+Obsah programu v databáze uložený nie je (sekcia \ref{sec:navrh_obsah}). Jeho model, teda štruktúra súborov JSON, je na obrázku \ref{fig:databaza_obsah}. Progres sa na úlohy odkazuje iba ich identifikátorom.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/diagrams/databaza_obsah}
+    \caption{Model obsahu programu a technických dát}
+    \label{fig:databaza_obsah}
+\end{figure}
+
+\section{Návrh zabezpečenia}\label{sec:navrh_zabezpecenia}
+Keďže klient pristupuje k databáze priamo, sú bezpečnostné pravidlá databázy jedinou ochranou údajov (\ref{req:security}). Pri ich návrhu som sa riadil nasledujúcimi zásadami:
+\begin{itemize}
+    \item \textbf{Predvolene je všetko zakázané.} Pravidlá povoľujú iba konkrétne operácie nad konkrétnymi kolekciami a všetko ostatné je odmietnuté.
+    \item \textbf{Čítanie podľa identifikátora, nie vypisovanie kolekcie.} Väčšina kolekcií povoľuje iba čítanie jedného dokumentu podľa jeho identifikátora. Najdôležitejšie je to pri kolekcii kódov družín. Keby ju bolo možné vypísať, ktokoľvek by získal kódy pre radcov všetkých družín.
+    \item \textbf{Oprávnenie vyplýva z členstva.} Pravidlá pri prístupe k údajom družiny prečítajú členstvo používateľa podľa zloženého identifikátora a skontrolujú jeho rolu. Preto musí byť tento identifikátor pevne daný, inak by si používateľ mohol vytvoriť členstvo pod cudzím identifikátorom.
+    \item \textbf{Rolu určuje kód, nie klient.} Pri pridaní do družiny musí klient spolu s členstvom zapísať aj kód, ktorý použil, a pravidlá overia, že kód naozaj udeľuje požadovanú rolu.
+    \item \textbf{Kódy nie je možné uhádnuť.} Kód má osem znakov z abecedy 26 písmen a 10 číslic, čo dáva $36^8 \approx 2{,}8 \cdot 10^{12}$ možností. Kódy sa generujú kryptograficky bezpečným generátorom náhodných čísel a po vytvorení sa už nedajú zmeniť.
+\end{itemize}
+
+Návrh má aj dve známe obmedzenia. Prvé sa týka integrity progresu. Progres všetkých úloh používateľa je v jednej mape jedného dokumentu a pravidlá Firestore nedokážu prechádzať jednotlivé položky mapy.\cite{firestore_rules} Pravidlá tak vedia overiť, že dokument patrí danému používateľovi, no nevedia zabrániť tomu, aby si skaut technicky upraveným klientom sám zapísal úlohu ako splnenú. Úplné riešenie by vyžadovalo presunúť zápisy progresu do serverovej funkcie, ktorá je dostupná až v platenom pláne, alebo uložiť každú úlohu do samostatného dokumentu, čo by mnohonásobne zvýšilo počet čítaní. Keďže v prostredí skautingu je overovanie úloh založené na dôvere a skautskej cti, toto riziko som vedome prijal a riešenie som zaradil do budúceho vývoja.
+
+Druhé obmedzenie sa týka dostupnosti. Klient pristupuje k databáze priamo a aplikácia nevyužíva službu Firebase App Check, ktorá overuje, že požiadavky pochádzajú z pravej inštancie aplikácie.\cite{firebase_app_check} Prihlásený používateľ by tak mohol vlastným skriptom opakovane čítať dokumenty, ku ktorým má prístup, a vyčerpať denný limit čítaní bezplatného plánu (kapitola Analýza). Aplikácia by potom do konca dňa prestala fungovať všetkým používateľom. Nasadenie App Check je súčasťou budúceho vývoja.
+
+\subsection{Ochrana osobných údajov}\label{sec:gdpr}
+Aplikácia spracúva osobné údaje vrátane údajov maloletých, a preto sa na ňu vzťahuje všeobecné nariadenie o ochrane údajov (GDPR).\cite{gdpr} Návrh sa riadi zásadou minimalizácie údajov. Profil používateľa obsahuje iba prezývku a e-mail, ktorý slúži na prihlásenie, a ďalej sa ukladá iba členstvo v družinách a progres v programe. Aplikácia nezbiera skutočné meno, dátum narodenia, polohu ani fotografie. Právo na výmaz napĺňa zmazanie účtu priamo v aplikácii (\ref{req:delete-account}).
+
+Cieľovou skupinou aplikácie sú aj deti od 11 rokov. Ak je právnym základom spracúvania súhlas, článok 8 GDPR pri službách informačnej spoločnosti ponúkaných priamo dieťaťu vyžaduje u detí mladších ako 16 rokov súhlas zákonného zástupcu. Slovenská republika túto vekovú hranicu nezmenila.\cite{gdpr,zakon_18_2018} Aplikácia v súčasnej verzii mechanizmus na získanie súhlasu zákonného zástupcu neobsahuje. Jeho doplnenie, spolu s jednoznačným určením právneho základu spracúvania, je podmienkou širšieho nasadenia aplikácie a je súčasťou budúceho vývoja.
+
+\section{Nástroj pre družiny vs. nástroj pre celý skauting}\label{sec:druziny_vs_skauting}
+Pri návrhu systému som zvažoval, či vytvoriť nástroj pre družiny, ktoré budú v systéme existovať izolovane, alebo nástroj pre celý skauting s hierarchiou organizačných jednotiek.
+
+Hierarchické riešenie by zároveň ponúkalo iné riešenie problému chýbajúcej autority (sekcia \ref{sec:mockup_zmeny}). Autoritu by tvoril strom rolí správca, zbory a družiny. Správca systému by overoval a zakladal zbory, zboroví vedúci by v rámci svojho zboru zakladali družiny a určovali ich radcov. Progres by potom mohol patriť priamo používateľovi, pretože schvaľovať úlohy by mohli iba overení radcovia.
+
+Takéto riešenie by však výrazne zvýšilo nároky na údržbu. Správca by musel priebežne overovať a spravovať všetky zbory a zboroví vedúci, ktorí sú rovnako ako radcovia dobrovoľníci, by museli v aplikácii udržiavať aktuálnu štruktúru svojho zboru vrátane každej zmeny radcu. Systém by bol použiteľný až vtedy, keď sa do neho zapojí celý zbor, a nie už od prvej družiny. Zároveň by musel pokrývať aj správu zborov a oddielov, čo by výrazne predĺžilo vývoj.
+
+Z týchto dôvodov som sa rozhodol pre čisto družinové riešenie. Družinu si môže založiť ktorýkoľvek radca bez schválenia, nikto nemusí spravovať štruktúru organizácie a problém chýbajúcej autority rieši viazanie progresu na družinu. Dátový model s hierarchiou do budúcnosti počíta: členstvo nesie typ entity, ku ktorej sa vzťahuje, a môže tak vyjadrovať aj členstvo v oddiele alebo zbore.
+
+\section{Voľba programovacieho jazyka a backendu}
+Na tvorbu aplikácie som zvolil jazyk Dart a framework Flutter, ktorý umožňuje vytvoriť aplikáciu pre Android aj iOS z jedného kódu (sekcia \ref{sec:volba_klienta}). Na zdieľanie stavu medzi obrazovkami prezentačnej vrstvy som zvolil knižnicu Provider\cite{provider_package}, ktorá patrí medzi odporúčané prístupy v dokumentácii Flutteru a pre rozsah tejto aplikácie nie je potrebné zložitejšie riešenie.
+
+Na backend som zvolil platformu Firebase, konkrétne služby Firebase Authentication a Cloud Firestore. Dôvody tejto voľby a porovnanie s alternatívami uvádzam v analýze. Na hlásenie chýb som zvolil službu Firebase Crashlytics, ktorá je súčasťou tej istej platformy.
 
 \section{LoFi prototyp}
-Pri tvorbe LoFi prototypu som pokračoval vo viacerých fázach. Na začiatok som vytvoril jednoduchý wireframe, v ktorom som sa zameral na logické oddelenie celkov funkcií aplikácie a základnú štruktúru používateľského rozhrania. Následne som vytvoril mockup prototyp, ktorý obsahoval prepracovanie jednotlivých prvkov používateľského rozhrania s ohľadom na farebnú schému a využitie priestora. Pri tvorbe mockup som sa nezameral na vytvorenie tmavého režimu, čo sa ukázalo v neskorších iteráciach problematické s ohľadom na možnosti farebnej chémy a kontrastu.
+Pri tvorbe LoFi prototypu som postupoval v dvoch krokoch. Najprv som na papieri nakreslil jednoduché wireframy, v ktorých som sa zameral na logické oddelenie celkov funkcií aplikácie a na základnú štruktúru obrazoviek. Na ich základe som vytvoril mockup, ktorý prepracoval jednotlivé prvky používateľského rozhrania s ohľadom na rozloženie a využitie priestoru. Pozadie mockupu má zámerne výraznú zástupnú farbu, pretože farebná schéma v tomto kroku ešte nebola určená. Pri tvorbe mockupu som nepočítal s tmavým režimom, čo sa v neskorších iteráciách ukázalo ako problematické s ohľadom na možnosti farebnej schémy a kontrastu.
+
+Mockup pokrýva všetky hlavné časti aplikácie. Navigačný panel v spodnej časti obrazovky má štyri položky: Progress, teda prehľad vlastných úloh, Družinu, Program a Profil. Program je rozdelený na záložky podľa druhu programu. Záložky najvyšších programových ocenení, výziev a voľných programových modulov som v mockupe nevypĺňal, pretože by vyzerali rovnako ako záložka odboriek.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=5,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=6,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=7,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=8,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}
+    \caption{Mockup programu: zoznam odboriek, detail odborky, prehľad stupňov napredovania a Prvý skaut}
+    \label{fig:mockup_program}
+\end{figure}
+
+Obrázok \ref{fig:mockup_program} zobrazuje časť programu. Odborky sú zobrazené ako mriežka odznakov, na ktorých farebný okraj a značka naznačujú, ktorý stupeň má používateľ rozpracovaný alebo splnený. Detail odborky delí úlohy na splnené a nesplnené. Stupne napredovania majú prehľad častí Skautského chodníka a Rangerského horizontu, z ktorého sa používateľ dostane do konkrétnej časti. Tá je rozdelená na kategórie s ukazovateľom získaných bodov a rozbaľovacími kapitolami. Pri úlohe sú zobrazené značky spôsobu overenia a tlačidlá na sledovanie a splnenie úlohy.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=9,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=10,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=11,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=13,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}
+    \caption{Mockup družiny: členovia, tabuľka úloh, pridanie člena a pozvánka do družiny}
+    \label{fig:mockup_druzina}
+\end{figure}
+
+Družinová časť na obrázku \ref{fig:mockup_druzina} má pre radcu dve záložky. Prvou je zoznam členov s tlačidlom na pridanie člena a plávajúcim tlačidlom na hromadné splnenie úloh, druhou tabuľka, v ktorej riadky tvoria úlohy a stĺpce členovia. Člena bolo v mockupe možné pridať e-mailom alebo QR kódom a pozvaný používateľ dostal pozvánku, ktorú mohol prijať alebo odmietnuť. Pridávanie e-mailom som pri implementácii nahradil kódmi družiny. Vyhľadanie používateľa podľa e-mailu by totiž vyžadovalo povoliť vypisovanie kolekcie používateľov, čím by sa e-maily všetkých používateľov vrátane detí stali dostupnými každému prihlásenému používateľovi (sekcia \ref{sec:navrh_zabezpecenia}).
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=12,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}\hspace{0.05\textwidth}
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=14,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}\hspace{0.05\textwidth}
+    \begin{minipage}[t]{0.24\textwidth}\centering
+        \includegraphics[page=15,width=\linewidth]{images/lofi/draft_mockup.pdf}
+    \end{minipage}
+    \caption{Mockup obrazovky bez družiny, prehľadu vlastných úloh a profilu}
+    \label{fig:mockup_ostatne}
+\end{figure}
+
+Obrázok \ref{fig:mockup_ostatne} zobrazuje obrazovku používateľa, ktorý nie je členom žiadnej družiny, s možnosťou naskenovať QR kód družiny alebo založiť novú družinu. Ďalej zobrazuje prehľad vlastných úloh a profil, ktorý v mockupe zobrazoval aj získané ocenenia, stupne napredovania a výzvy.
+
+\subsection{Zmeny oproti mockupu}\label{sec:mockup_zmeny}
+Pri prechode od mockupu k aplikačnému prototypu som najvýraznejšie zmenil práve profil. Zobrazenie získaných ocenení v profile som odstránil, pretože som sa rozhodol viazať progres používateľa na družinu, v ktorej ho plní (sekcia \ref{sec:domenovy_model}). Profil s oceneniami by totiž predstavoval jeden celkový progres používateľa nezávislý od družiny.
+
+Toto rozhodnutie rieši problém, ktorý vyplýva z neexistencie centrálnej autority. V systéme nie je nikto, kto by schvaľoval vznik družín alebo overoval, že radca družiny je naozaj radcom. Družinu si môže založiť ktokoľvek, a tak by si napríklad skupina kamarátov mohla vytvoriť vlastnú družinu, v ktorej by si navzájom schvaľovali úlohy bez toho, aby ich reálne splnili. Ak by bol progres spoločný pre všetky družiny, takto získané splnenia by videl aj ich skutočný radca. Keďže progres patrí vždy konkrétnej družine, splnenia schválené v takejto družine zostanú iba v nej a v družine so skutočným radcom sa neprejavia. Radca tak vidí iba to, čo schválil on sám alebo iný radca jeho družiny.
 
 \section{Obrazovky}
-Primárny navigačný panel sa nachádza v spodnej časti obrazovky a obsahuje 3 položky, ktoré umožňujú navigáciu medzi hlavnou obrazovkou s prehľadom programovej ponuky SLSK, obrazovkou s prehľadom sledovaných úloh a obrazovkou mojej družiny.
+Primárny navigačný panel sa nachádza v spodnej časti obrazovky a umožňuje navigáciu medzi obrazovkou s prehľadom programovej ponuky SLSK, obrazovkou s prehľadom sledovaných úloh a obrazovkou mojej družiny. Snímky obrazoviek výslednej aplikácie sú uvedené v prílohe, počnúc obrázkom \ref{fig:screen_registracia}.
 
 \subsection{Hlavná obrazovka}
-Hlavnou obrazovkou aplikácie je obrazovka s prehľadom programovej ponuky SLS na ktorej prihlásený používateľ môže označovať úlohy za sledované a splnené. Táto obrazovka je rozdelená do 4 sekcií podľa druhu programu. Na toto rozdelenie som zvolil ovládací prvok TabBar, ktorý umožňuje jednoduché prepínanie medzi jednotlivými sekciami.
+Hlavnou obrazovkou aplikácie je obrazovka s prehľadom programovej ponuky SLSK, na ktorej prihlásený používateľ môže označovať úlohy za sledované a splnené. Táto obrazovka je rozdelená do štyroch sekcií podľa druhu programu. Na toto rozdelenie som zvolil ovládací prvok TabBar, ktorý umožňuje jednoduché prepínanie medzi jednotlivými sekciami.
 
 \subsection{Program}
-Prehľad jednotlivých sekcií má dve rôzne podoby, prvá predstavuje zoznam odznakov ktoré sú zobrazené ako obrázok s názvom, toto zobrazenie je použité pre sekciu odboriek, výziev a najvyšších programových ocenení. Zároveň toto zobrazenie z veľkej časti odpovedá zobrazeniu ktoré sa nachádza na stránkach SLSK, čo zvyšuje použiteľnosť a znižuje kognitívnu záťaž používateľa pri orientácii v aplikácii.
+Prehľad jednotlivých sekcií má dve rôzne podoby. Prvá predstavuje zoznam odznakov, ktoré sú zobrazené ako obrázok s názvom. Toto zobrazenie je použité pre sekciu odboriek, výziev a najvyšších programových ocenení. Zároveň z veľkej časti zodpovedá zobrazeniu na stránkach SLSK, čo znižuje kognitívnu záťaž používateľa pri orientácii v aplikácii.
 
-Druhá podoba zobrazenia je použitá pre sekciu napredovania, ktoré je obsahovo neobsahuje žiadne obrázky, za to je ale členené ako strom rôznych sekcií s listami predstavujúcimi jednotlivé úlohy. Na zobrazenie som preto využil Accordion, ktorý umožňuje efektívne zobrazenie hierarchických dát a zároveň poskytuje jednoduché ovládanie pre používateľov. Zároveň umožňuje zbalenie úloh ktoré sú už splenené a zvyšuje tak prehľadnosť naprieč množstvom textu.
+Druhá podoba je použitá pre sekciu napredovania, ktorá neobsahuje žiadne obrázky, no je členená ako strom sekcií s listami predstavujúcimi jednotlivé úlohy. Na jej zobrazenie som preto využil Accordion, ktorý umožňuje efektívne zobrazenie hierarchických dát a zároveň poskytuje jednoduché ovládanie. Umožňuje tiež zbaliť už splnené úlohy, čím zvyšuje prehľadnosť pri veľkom množstve textu.
 
-\subsection{Profil pužívateľa}
-Ďalšou obrazovkou je obrazovka s prehľadom profilu používateľa, na ktorej sa nachádza základné informácie o používateľovi, presmerovanie na zmenu hesla a tlačitka na opustenie družiny a odhlásenie sa z aplikácie. V prípade že používateľ nie je prihlásený tak sa mu na tejto obrazovke zobrazí možnosť na registráciu alebo prihlásenie sa do aplikácie.
+\subsection{Profil používateľa}
+Ďalšou obrazovkou je profil používateľa, na ktorom sa nachádzajú základné informácie o používateľovi, presmerovanie na zmenu hesla, zmazanie účtu, tlačidlá na opustenie družiny a odhlásenie sa z aplikácie. Ak používateľ nie je prihlásený, zobrazí sa mu na tejto obrazovke možnosť registrácie alebo prihlásenia.
 
 \subsection{Moja družina}
-V prípade že je používateľ prihlásený tak sa mu na navigačnom paneli zobrazí možnosť moja družina. Táto obrazovka má tri rôzne podoby podľa toho či je používateľ členom družiny, vedúcim družiny alebo nie je členom žiadnej družiny. V prípade že používateľ nie je členom žiadnej družiny tak sa mu zobrazí možnosť vytvorenia novej družiny alebo pridania sa do už existujúcej družiny pomocou kódu družiny alebo naskenovaním QR kódu družiny.
+Ak je používateľ prihlásený, zobrazí sa mu na navigačnom paneli možnosť Moja družina. Táto obrazovka má tri podoby podľa toho, či je používateľ členom družiny, radcom družiny alebo nie je členom žiadnej družiny. Ak používateľ nie je členom žiadnej družiny, zobrazí sa mu možnosť vytvoriť novú družinu alebo sa pridať do existujúcej družiny pomocou kódu alebo naskenovaním QR kódu.
 
-V prípade že používateľ je členom družiny ale nie je vedúcim tak sa mu zobrazí prehľad činnosti členov družiny so zámerom na podporu aktivity medzi členmi družiny.
+Ak je používateľ členom družiny, no nie je jej radcom, zobrazí sa mu prehľad činnosti členov družiny so zámerom podporiť aktivitu medzi členmi.
 
-V prípade že používateľ je vedúcim družiny tak sa mu zobrazí zoznam všetkých členov družiny s možnosťou splnenia úloh členom družiny. Zároveň sa mu zobrazí tabuľka s prehľadom progresu zvolených členov družiny v zvolených úlohách, čím uožní efektívne sledovanie progresu celej družiny. Túto tabuľku zároveň môže vedúci vyexportovať, čím získá možnosť analyzovat progres družiny mimo aplikácie a zdieľať tento progres s ostatnými vedúcimi družín.
+Ak je používateľ radcom družiny, zobrazí sa mu zoznam všetkých členov družiny s možnosťou splniť úlohy za členov. Zároveň sa mu zobrazí tabuľka s prehľadom progresu zvolených členov vo zvolených úlohách, čím môže efektívne sledovať progres celej družiny. Túto tabuľku môže radca exportovať do formátu XLSX (\ref{req:report}), a tak analyzovať progres družiny mimo aplikácie alebo ho zdieľať s ostatnými vedúcimi.
 
 \subsection{Sledované úlohy}
-V poslednom rade je tu obrazovka s prehľadom sledvaných úloh a v prípade vedúceho aj prehľad úloh čakajúcich na schválenie. Na šetrenie miesta a zlepšenie prehľadnosti som zvolil akcie ktoré idú vykonať nad úlohou pomocou gest potiahnutia do strany, v prípade sledovanej úlohy sa jedná o splenenie úlohy a odstránenie úlohy zo sledovaných, v prípade úlohy čakajúcej na schválenie sa jedná o schválenie úlohy a zamietnutie úlohy. 
-
-
+Poslednou obrazovkou je prehľad sledovaných úloh a v prípade radcu aj prehľad úloh čakajúcich na schválenie. Na šetrenie miesta a zlepšenie prehľadnosti som zvolil akcie vykonávané nad úlohou gestom potiahnutia do strany. Pri sledovanej úlohe ide o splnenie úlohy a jej odstránenie zo sledovaných, pri úlohe čakajúcej na schválenie o jej schválenie a zamietnutie.
 
 \section{HiFi prototyp}
-Počas vývoja som postupoval podľa agilnej metodológie a aplikácia bola sama sebe HiFi prototypom.
+V súlade so zvolenou prototypovou metódou som po LoFi prototype nevytváral samostatný HiFi prototyp v návrhovom nástroji. Úlohu HiFi prototypu plnila samotná vyvíjaná aplikácia. Každá jej verzia predložená používateľom na testovanie slúžila ako HiFi prototyp nasledujúcej verzie a zistenia z testovania sa premietli priamo do jej ďalšej iterácie. Aplikácia tak bola HiFi prototypom sama sebe.
 
 \subsection{Farebná schéma}
-Pri voľbe farebnej schémy som využil farby ktoré sú použité v rámci vizuálnej identity SLSK, čo zvyšuje konzistenciu a rozpoznateľnosť aplikácie v rámci skautingu. Farebná schéma SLSK je obsiahnutá v rámci brand manuálu SLSK. \cite{brand_manual} Z farieb SLSK som zvolil nasledujúce farby:
+Pri voľbe farebnej schémy som využil farby, ktoré sú použité v rámci vizuálnej identity SLSK, čo zvyšuje konzistenciu a rozpoznateľnosť aplikácie v rámci skautingu. Farebná schéma SLSK je obsiahnutá v brand manuáli SLSK.\cite{brand_manual} Z farieb SLSK som zvolil nasledujúce farby:
 \begin{itemize}
-    \item Primárna farba: Žltá, konkrétne RGB 242 169 0. Táto farba je dominantná a je použitá pre zvýraznenie dôležitých prvkov a akcií v aplikácii, ako sú tlačítka a zvýraznené texty.
-    \item Sekundárna farba: Tmavo modrá, konkrétne RGB 0 40 85. Táto farba je použitá pre kontrast a podporu primárnej farby, používa sa pre zobrazenie textu a ikon.
-    \item Farba pozadia: Biela, konkrétne RGB 255 255 255. Táto farba je použitá pre pozadie aplikácie.
-    \item Farba úspechu: Zelená, konkrétne RGB 114 191 68. Táto farba je použitá pre indikáciu úspešného splnenia úlohy.
-    \item Farba chyby: Červená, konkrétne RGB 224 60 49. Táto farba je použitá pre indikáciu chyby, zamietnutia alebo zrušenia sledovania úlohy.
+    \item Primárna farba: žltá, konkrétne RGB 242 169 0. Táto farba je dominantná a je použitá na zvýraznenie dôležitých prvkov a akcií v aplikácii, ako sú tlačidlá a lišty.
+    \item Sekundárna farba: tmavomodrá, konkrétne RGB 0 40 85. Táto farba sa používa na text a ikony.
+    \item Farba pozadia: biela, konkrétne RGB 255 255 255.
+    \item Farba úspechu: zelená, konkrétne RGB 114 191 68. Táto farba je použitá na indikáciu úspešného splnenia úlohy.
+    \item Farba chyby: červená, konkrétne RGB 224 60 49. Táto farba je použitá na indikáciu chyby, zamietnutia alebo zrušenia sledovania úlohy.
 \end{itemize}
-Použitie týchto farieb zachováva vysoký kontrast a zaisťuje dobrú čitateľnosť a použiteľnosť aplikace, zároveň zvyšuje vizuálnu konzistenciu s vizuálnou identitou SLSK.
 
-Pri testoch použiteľnosti som zistil že kombinácia zelenej a červenej farby je pre niektorých používateľov poblematická. Z tohto dôvodu som zmenil farbu úspechu na bledo modrú, konkrétne RGB 0 153 255. Táto farba je tiež súčasťou vizuálnej identity SLSK a zároveň zlepuje použiteľnosť aplikácie pre používateľov s farebnou slepotou.
+Žltá farba má na bielom pozadí nízky kontrast, preto ju nepoužívam ako farbu textu. Text na žltom aj na bielom pozadí je vždy tmavomodrý, ktorý má na bielom pozadí kontrast približne 12,6~:~1 a na žltom približne 6,3~:~1, čo spĺňa odporúčania na čitateľnosť aj pri slnečnom svetle.
+
+Pri testoch použiteľnosti som zistil, že kombinácia zelenej a červenej farby je pre niektorých používateľov problematická. Z tohto dôvodu som zmenil farbu úspechu na modrú, konkrétne RGB 0 153 255. Táto farba je tiež súčasťou vizuálnej identity SLSK a zároveň zlepšuje použiteľnosť aplikácie pre používateľov s poruchou farebného videnia.
+
+Pre tmavý režim som namiesto tmavomodrej použil odtiene čiernej z brand manuálu, pretože tmavomodrá na čiernom pozadí nemá dostatočný kontrast.
 
 \subsection{Voľba ikon}
-Na úsporu miesta na obrazovke som sa rozhodol nahradiť textové tlačítka ikonami. Pri výbere ikon som zvolil ikony z knižnice Material Icons, kotré sú volne dostupné a poskytujú široý výber. Pri výbere ikon som sa zameral na to, aby ikony boli intuitívne a ľahko rozpoznateľné. Výsledný výber ikon bol nasledovný:
+Na úsporu miesta na obrazovke som sa rozhodol nahradiť textové tlačidlá ikonami. Pri výbere ikon som zvolil knižnicu Material Icons, ktorá je voľne dostupná a poskytuje široký výber. Pri výbere som sa zameral na to, aby ikony boli intuitívne a ľahko rozpoznateľné. Výsledný výber ikon bol nasledovný:
 \begin{itemize}
-    \item Použivateľský profil - \materialicon{account\_circle}
+    \item Používateľský profil - \materialicon{account\_circle}
     \item Moje úlohy - \materialicon{assignment}
     \item Moja družina - \materialicon{group}
     \item Program - \materialicon{menu\_book}
@@ -129,15 +349,13 @@ Na úsporu miesta na obrazovke som sa rozhodol nahradiť textové tlačítka iko
     \item Splnená úloha - \materialicon{check}
     \item Pridanie úlohy medzi výber - \materialicon{add}
     \item Odstránenie úlohy z výberu - \materialicon{remove}
-    \item Návrat v navigácií - \materialicon{arrow\_back}
-    \item Pokračovanie v navigácií - \materialicon{arrow\_forward\_ios}
+    \item Návrat v navigácii - \materialicon{arrow\_back}
+    \item Pokračovanie v navigácii - \materialicon{arrow\_forward\_ios}
     \item Zdieľanie - \materialicon{share}
-    \item Prepínanie medzi svetlým a tmavým módom aplikácie - \materialicon{light\_mode} / \materialicon{dark\_mode}
+    \item Prepínanie medzi svetlým a tmavým režimom aplikácie - \materialicon{light\_mode} / \materialicon{dark\_mode}
     \item Chybové hlásenie - \materialicon{error\_outline}
     \item Skrývanie kódu radcu - \materialicon{visibility} / \materialicon{visibility\_off}
     \item Oznámenie progresu člena - \materialicon{celebration}
     \item Stiahnutie progresu družiny - \materialicon{file\_download}
 \end{itemize}
 Konzistentné použitie ikon naprieč aplikáciou zvyšuje použiteľnosť a prehľadnosť aplikácie.
-
-

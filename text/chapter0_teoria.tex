@@ -1,6 +1,6 @@
 \chapter{Teoretický základ}
 \begin{chapterabstract}
-Táto kapitola sa venuje predstaveniu prostredia Slovenského skautingu. Ďalej sú predstavené moderné technológie a metódy ktoré sú používané na vývoj aplikácií.
+Kapitola je rozdelená do štyroch častí. Prvá predstavuje prostredie Slovenského skautingu a jeho program, z ktorého vychádza obsah aplikácie. Druhá sa venuje procesu vývoja softvéru, teda životnému cyklu vývoja, práci s požiadavkami a návrhu zameranému na používateľa. Tretia popisuje návrh používateľského rozhrania a jeho testovanie. Štvrtá predstavuje technológie, na ktorých je možné aplikáciu postaviť.
 \end{chapterabstract}
 % predstav slovensky skauting
 % resers podobnych aplikacii
@@ -10,21 +10,24 @@ Táto kapitola sa venuje predstaveniu prostredia Slovenského skautingu. Ďalej 
 % data synchronization
 % usability testing
 
-\section{Slovenský skauting}
+\section{Doména Slovenského skautingu}
+Aplikácia je určená pre členov Slovenského skautingu a jej obsah tvorí program tejto organizácie. Táto časť preto predstavuje organizáciu, jej štruktúru a programové prvky, ktoré aplikácia sprístupňuje.
+
+\subsection{Slovenský skauting}
 Slovenský skauting (ďalej len SLSK) je dobrovoľná, nezávislá, nepolitická, nezisková, výchovná organizácia mladých ľudí, prístupná všetkým bez rozdielu pohlavia, pôvodu, národnosti, rasy alebo náboženstva, ktorí chcú žiť a konať v súlade s poslaním, princípmi a výchovnou metódou definovanou zakladateľom hnutia Robertom Baden-Powellom. 
-SLSK pôsobí najmä v oblasti neformálneho vzdelávania detí a mládeže, vzdelávania dobrovoľných pracovníkov, dospelých a mladých lídrov. Medzi kľúčové piliere činnosti patrí podpora občianskej participácie výchova k demokratickým hodnotám, prevencia závislostí, ochrana životného prostredia, realizácia sociálnych aktivít a práce so znevýhodnenými skupinami. Organizácia taktiež aktívne buduje kultúru dobrovoľníctva a zmysluplného trávenia voľného času.
+SLSK pôsobí najmä v oblasti neformálneho vzdelávania detí a mládeže, vzdelávania dobrovoľných pracovníkov, dospelých a mladých lídrov. Medzi kľúčové piliere činnosti patrí podpora občianskej participácie, výchova k demokratickým hodnotám, prevencia závislostí, ochrana životného prostredia, realizácia sociálnych aktivít a práce so znevýhodnenými skupinami. Organizácia taktiež aktívne buduje kultúru dobrovoľníctva a zmysluplného trávenia voľného času.
 \cite{noauthor_vyrocna_nodate}
 
-SLSK je zároveň najväčšia mládežnícka organizácia na Slovensku, ktorá reprezentuje Slovenských skautov v medzinárodnom hnutí. V súčasnosti má SLSK okolo 9 000 členov s cieľom dosiahnuť 10 000 členov do roku 2030.
+SLSK je zároveň najväčšia mládežnícka organizácia na Slovensku, ktorá reprezentuje slovenských skautov v medzinárodnom hnutí. V súčasnosti má SLSK okolo 9 000 členov s cieľom dosiahnuť 10 000 členov do roku 2030.
 \cite{noauthor_vyrocna_nodate}
 
-\section{Štruktúra Slovenského skautingu}
+\subsection{Štruktúra Slovenského skautingu}
 Organizačná štruktúra SLSK je postavená na hierarchickom systéme, ktorý zabezpečuje stabilitu a metodickú podporu na všetkých úrovniach. Najvyšším orgánom je Skautský snem, ktorý sa schádza každé tri roky a volí Náčelníctvo zodpovedné za riadenie organizácie. Regionálnu úroveň tvoria oblasti a zbory, ktoré poskytujú právnu a finančnú podporu nižším organizačným zložkám – oddielom.
 
 Z hľadiska priamej výchovnej činnosti je však kľúčovou jednotkou družina. Predstavuje základnú bunku hnutia, ktorú tvorí malý kolektív spravidla piatich až ôsmich detí. Družinu vedie radca – starší a skúsený člen, ktorý pripravuje program pravidelných týždenných stretnutí. Práve v tomto malom kolektíve dochádza k praktickej realizácii skautskej výchovnej metódy prostredníctvom hier, príbehov a rozvoja zručností.
 \cite{struktura_skautingu}
 
-\section{Program SLSK}
+\subsection{Program SLSK}
 Skautský program je systém výchovy a vzdelávania, ktorý rozvíja člena v štyroch oblastiach. Tieto oblasti sa v metodike SLSK označujú ako piliere rozvoja. V rámci každého piliera sa používajú iné formy činnosti:
 \begin{description}
     \item[Charakter] sa rozvíja v družinovom systéme, cez hodnoty skautského zákona a preberaním osobnej zodpovednosti v kolektíve.
@@ -64,11 +67,11 @@ Stupne napredovania tvoria metodický základ programu Slovenského skautingu a 
 %     \item[11+ rokov] Nováčik - pre všetkých nových členov v Slovenskom skautingu.
 % \end{description}\cite{stupne_napredovania}
 
-\subsection{Janík a Grétka}
-Program pre najmenších je zostrojený z aktivitových kariet, ktoré slúžia ako pracovné listy pre deti. Program je vykonávaný v prítomnosti a s pomocou staršej osoby, najčastejšie rodiča. Nakoľko sa jedná skôr o hravú formu pre predškolákov než seriózny zoznam úloh, a deti sa začínajú zoskupovať do družín až v školskom veku na skautských školských krúžkoch, tak som sa rozhodol napredovanie Janík a Grétka do aplikácie nezahrnúť. \cite{janik_a_gretka}
+\subsubsection{Janík a Grétka}
+Program pre najmenších je zostrojený z aktivitových kariet, ktoré slúžia ako pracovné listy pre deti. Program je vykonávaný v prítomnosti a s pomocou staršej osoby, najčastejšie rodiča. Nakoľko sa jedná skôr o hravú formu pre predškolákov než seriózny zoznam úloh, a deti sa začínajú zoskupovať do družín až v školskom veku na skautských školských krúžkoch, rozhodol som sa napredovanie Janík a Grétka do aplikácie nezahrnúť. \cite{janik_a_gretka}
 
-\subsection{Vlčia stopa}
-Vlčia stopa je zložená zo štyroch stupňov - Vlčie mláďa, Tajomná džungľa, Slobodný lovec a Mauglí človek. Tieto stupne sú rozdelené do dvoch príručiek. Obsahom príručiek sú úlohy prezentované vizuálnou formou plnou ilustrácií a doplňujúceho vzdelávacieho textu ako je ukázané na obrázku \ref{fig:vlcia_stopa}. Tématicky je inšpirovaná knihou Kniha džunglí od Rudyarda Kiplinga a v tomto duchu sa nesú aj jednotlivé formy rozvoja členov Silný a zdravý ako leopard Baghíra, Vynaliezavý ako medveď Balú a pod. \cite{vlcia_stopa}
+\subsubsection{Vlčia stopa}
+Vlčia stopa je zložená zo štyroch stupňov - Vlčie mláďa, Tajomná džungľa, Slobodný lovec a Mauglí človek. Tieto stupne sú rozdelené do dvoch príručiek. Obsahom príručiek sú úlohy prezentované vizuálnou formou plnou ilustrácií a doplňujúceho vzdelávacieho textu ako je ukázané na obrázku \ref{fig:vlcia_stopa}. Tematicky je inšpirovaná knihou Kniha džunglí od Rudyarda Kiplinga a v tomto duchu sa nesú aj jednotlivé formy rozvoja členov Silný a zdravý ako leopard Baghíra, Vynaliezavý ako medveď Balú a pod. \cite{vlcia_stopa} Program Vlčej stopy v prvej verzii aplikácie zahrnutý nie je a jeho doplnenie vediem ako voliteľnú požiadavku \ref{req:vlcia-stopa}.
 
 \begin{figure}[ht!]
     \centering
@@ -77,7 +80,7 @@ Vlčia stopa je zložená zo štyroch stupňov - Vlčie mláďa, Tajomná džung
     \label{fig:vlcia_stopa}    
 \end{figure}
 
-\subsection{Skautský chodník}
+\subsubsection{Skautský chodník}
 Skautský chodník je kľúčovým programovým prvkom pre skautskú vekovú kategóriu. Je rozdelený na tri postupné etapy: Prvý skaut, Neznáme cesty a Posledný vrchol. Každá etapa je koncipovaná na obdobie približne jedného školského roka.
 
 % Skautský chodník sa delí na tri časti. Prvý skaut, Neznáme cesty a Posledný vrchol. Každá z týchto troch častí by mala zabrať rok.
@@ -108,26 +111,26 @@ Každá kategória obsahuje kapitoly so sadou úloh. Metodika SLSK umožňuje ra
 
 % Po splnení určitého množstva úloh sa odomyká skautovi možnosť plniť výzvu z danej kategórie. Každá kategória má vlastnú výzvu.\cite{prvy_skaut,nezname_cesty,posledny_vrchol}
 
-\subsubsection{Prvý skaut}
+\paragraph{Prvý skaut}
 Predstavuje úvodnú etapu chodníka (vek 11 – 12 rokov), ktorej symbolickým sprievodcom je zakladateľ hnutia Robert Baden-Powell. Z hľadiska programovej štruktúry je táto etapa najviac fixná. Úlohy sú vopred definované bez možnosti voľby, čo zodpovedá potrebe jasného smerovania v úvode skautského veku. Výzvy sa sprístupňujú až po splnení všetkých úloh v danej kategórii. \cite{prvy_skaut}
 % Prvý skuat predstavuje prvú časť skautského chodníka. Očakávaný vek skauta ktorý plní Prvého skauta je medzi 11 a 12 rokov. Veku skauta odpovedá aj forma ktorou je vedený Prvý skaut. V rámci Prvého skauta sú všetky úlohy predom dané a skaut nemá žiadnu voľbu čo by plnil. Kapitoly obshaujú veľa rozprávania a témam sa venujú skôr povrchne. Výzvy sa odomykajú po splnení všetkých úloh v danej kategórii.\cite{prvy_skaut}
 
-\subsubsection{Neznáme cesty}
+\paragraph{Neznáme cesty}
 Druhá etapa (vek 12 – 13 rokov) nadväzuje na získané základy a do programu vnáša prvok voliteľnosti. Symbolický rámec prenáša skauta do štyroch krajín (ľad, lúka, púšť, prales), ktoré reprezentujú jednotlivé kategórie rozvoja. V tejto fáze sa zavádza bodový systém: každá kapitola obsahuje jednu povinnú úlohu a súbor voliteľných úloh s rôznou bodovou hodnotou. Cieľom člena je získať potrebný počet bodov pre každú kategóriu. \cite{nezname_cesty}
 % Neznáme cesty predstavujú druhú časť skautského chodníka na ktorý nadväzujú. Oproti Prvému skautovi poskytujú skautovi väčšiu voľnosť vo výbere úloh. Každá úloha má počet bodov ktoré skaut dosiahne za jej splnenie. Cieľom každej kategórie je nazbieranie potrebného počtu bodov z úloh z danej kategórie. Každá kapitola obshuje jednu povinnú úlohu a sadu nepovinných úloh z ktorých si môže skaut vybrať. Výzvy sa odomykajú po splnení povinných úloh z danej kategórie.\cite{nezname_cesty}
 
-\subsubsection{Posledný vrchol}
+\paragraph{Posledný vrchol}
 Záverečná etapa (vek 13 – 14 rokov) symbolizuje výstup na vrchol a prípravu na prechod k rangerom. Ponúka najvyššiu mieru slobody vo výbere programu. Člen si volí nielen konkrétne úlohy, ale aj celé kapitoly, ktoré ho zaujímajú. Na rozdiel od predchádzajúcich etáp sa body sčítavajú kumulatívne naprieč všetkými kategóriami, čo umožňuje skautovi profilovať sa v oblastiach, ktoré sú mu najbližšie. \cite{posledny_vrchol}
 % Posledný vrchol je posledná a záverečná časť skautského chodníka. Predstavuje najväčšiu volňnosť vo výbere úloh z celého skautského chodníka v podobe povinných a voliteľných kapitól. Obsahom kapitol je podobná Neznámym cestám. Na rozdiel od Neznámych ciest v rámci Posledného vrcholu stačí skutovi nazbierať celkový počet naprieč všetkými kategóriami. Má takto najväčšiu volňnosť vo výslednej podobe jeho priechodu Posledným vrcholom.\cite{posledny_vrchol}
 
-\subsection{Rangerský horizont}
+\subsubsection{Rangerský horizont}
 Rangerský horizont predstavuje programovú etapu určenú pre vekovú kategóriu 15 – 18 rokov a je koncipovaný na obdobie maximálne troch rokov. Programová štruktúra sa v tejto fáze odkláňa od fixných kategórií Skautského chodníka a sústreďuje sa na päť kľúčových míľnikov: Osobný rast I, Osobný rast II, Expedícia I, Expedícia II a Rangerský projekt.
 
 Časti Osobný rast I a II obsahujú sériu úloh podobnú tým zo Skautského chodníka, avšak s vyššou mierou náročnosti a dôrazom na sebareflexiu a vedenie príkladom. Expedície sú zamerané na spoznávanie okolia a rozvoj samostatnosti v neznámom prostredí. Na ich splnenie si rangeri volia konkrétny typ výpravy, napríklad putovnú, cyklistickú alebo vodácku expedíciu, pričom druhá expedícia (II) spravidla vyžaduje vyššiu mieru plánovania a náročnejší terén či dĺžku trvania. Rangerský projekt je vyvrcholením tejto etapy a je určený na tímové riešenie spoločenskej, ekologickej alebo skautskej problematiky, ktorú si rangeri sami zvolia a nechajú schváliť oddielovým vodcom. Celý program Rangerského horizontu je navyše navrhnutý tak, aby bol kompatibilný s Medzinárodnou cenou vojvodu z Edinburghu (DofE), čo umožňuje členom paralelné uznávanie ich aktivít v oboch programoch.\cite{rangersky_horizont}
 % Rangerský horizont je koncipovaný na maximálne 3 roky. Skladá sa z piatich častí. Osobný rozvoj I, osobný rozvoj II, expedícia I, expedícia II a rangerský projekt. Osobný rast I a II predstavuje podobnú sériu úloh s akou sa skaut stretol počas plnenia skautského chodníka. Slúži na ďalšie prekonávanie samého seba. Expedícia sa zameriava zas na spoznávanie okolia. Na splnenie expedície si je treba vybrať druh expedície na ktorý sa skuat vydá, xy pre I a za pre II. Projekt je určený na tímové riešenie danej problematiky ktorú si rangery zvolia a schváli im ju vodca.\cite{rangersky_horizont}
 
-\subsection{Roverský svet}
-Záverečným komplexným programom pre skautov vo vekoch od 19 do 24 rokov je Roverský svet. Hlavnou podstatou je stanovenie si vlastného cieľa a pod dohľadom tútora ho napĺňať. Stanovený rámec je čisto symbolický a slúži skôr na predstavenie jednotlivých oblastí v ktorých sa môže skaut rozvíjať. Plnenie Roverského sveta je určené primárne pre jednotlivcov no práca v skupine na väčšom projekte nie je výlúčená. Nakoľko ide o silne individuálnu aktivitu ktorá je pre každého jednotlivca rozličná som sa rozhodol ju v aplikácií nezahrnúť. \cite{roversky_svet}
+\subsubsection{Roverský svet}
+Záverečným komplexným programom pre skautov vo veku od 19 do 24 rokov je Roverský svet. Jeho podstatou je stanoviť si vlastný cieľ a pod dohľadom tútora ho napĺňať. Stanovený rámec je čisto symbolický a slúži skôr na predstavenie jednotlivých oblastí, v ktorých sa môže skaut rozvíjať. Plnenie Roverského sveta je určené primárne pre jednotlivcov, no práca v skupine na väčšom projekte nie je vylúčená. Nakoľko ide o silne individuálnu aktivitu, ktorá je pre každého jednotlivca rozličná, rozhodol som sa ju do aplikácie nezahrnúť. \cite{roversky_svet}
 
 \subsection{Odborky}
 Odborky predstavujú špecializovanú časť skautského programu, ktorá funguje komplementárne a nezávisle od stupňov napredovania. Ich hlavným cieľom je umožniť členom hlbšie sa orientovať v konkrétnej oblasti záujmu, rozvíjať špecifické talenty a v staršom veku pomáhať pri voľbe budúceho povolania. Každá odborka pozostáva zo súboru úloh, ktorých splnenie vedie k nadobudnutiu odbornosti v danej téme (napr. astronóm, zdravotník, informatik či tlmočník).
@@ -153,53 +156,44 @@ Voľné programové moduly predstavujú voliteľný doplnok skautského programu
 Najvyššie programové ocenenia predstavujú vrcholné méty, ktoré môže člen v rámci jednotlivých vekových kategórií dosiahnuť. Tieto ocenenia nie sú samostatnými súbormi úloh, ale fungujú ako integrovaný súhrn prerekvizít naprieč celou programovou ponukou. Ich získanie je podmienené kombináciou úspešného absolvovania stupňov napredovania, získania definovaného počtu odboriek, splnenia konkrétnych výziev a zloženia skautského sľubu.\cite{noauthor_najvyssie_2025}
 % Vyvrcholením programovej činnosti pre vekovú kategóriu je najvyššie programové ocenenie, ktoré sa získava po splnení ostatných častí programu pre danú vekovú kategóriu. \cite{noauthor_najvyssie_2025}
 
-\section{Softvérové inžinierstvo}
+\section{Proces vývoja softvéru}
 Podobne ako má proces osobnostného rastu skauta svoju pevnú štruktúru, pravidlá a postupné fázy, aj samotný proces tvorby nástrojov na jeho podporu si vyžaduje systematický prístup. Aby bolo možné efektívne riadiť vývoj akéhokoľvek technologického riešenia, ktoré bude tieto skautské procesy zastrešovať, je nutné oprieť sa o pravidlá softvérového inžinierstva.
 
 \subsection{Životný cyklus vývoja softvéru SDLC}
-Výber správnej metodológie pre SDLC kladie dôležitú rolu na úspech projektu. SDLC metodológie ponúkajú kostru ktorá sprevádza projekt naprieč návrhom, vývojom a implementáciou softvérového riešenia. SDLC je proces ktorý načŕta fázy a aktivity zapojené do tvorby softvéru od konceptu cez vývoj po údržbu. Medzi typické fázy SDLC patrí:
+Výber správnej metodológie SDLC má významný vplyv na úspech projektu. Metodológie SDLC ponúkajú kostru, ktorá sprevádza projekt naprieč návrhom, vývojom a implementáciou softvérového riešenia. SDLC je proces, ktorý načrtáva fázy a aktivity zapojené do tvorby softvéru od konceptu cez vývoj po údržbu. Medzi typické fázy SDLC patrí:
 \begin{description}
     \item[Plánovanie] definuje rozsah a požiadavky projektu, identifikuje kľúčových členov a ich role a vytvára plán projektu.
-    \item[Analýza] získava a okomentuje podrobné požiadavky od používateľov a kľúčových členov. Analyzuje zozbierané potreby na pochopenie funkčných a nefunkčných požiadaviek systému.
-    \item[Dizajn] vytvára architektúru aplikácie, definujúc vzájomné interakcie komponent. Navrhuje podobu používateľského rozhrania a používateľských skúsenosti.
+    \item[Analýza] získava a dokumentuje podrobné požiadavky od používateľov a kľúčových členov. Analyzuje zozbierané potreby na pochopenie funkčných a nefunkčných požiadaviek systému.
+    \item[Dizajn] vytvára architektúru aplikácie, definujúc vzájomné interakcie komponentov. Navrhuje podobu používateľského rozhrania a používateľskej skúsenosti.
     \item[Implementácia] obsahuje vlastnú tvorbu kódu podľa výstupov z predchádzajúcich fáz napr., požiadavky, návrh UI a ďalších.
-    \item[Testovanie] prebieha viacerých úrovniach od testovania jednotlivých častí až po systémové testy, ktoré testujú systém ako celok. V rámci testovania sa verifikuje splnenie požiadaviek.
-    \item[Nasadenie] prebieha primárne v dvoch fázach, nasadenie do testovacieho prostredia a do ostrého prostredia. V rámci nasadenia sa rieši finálne prostredie v ktorom budú softvér využívať používatelia.
-    \item[Údržba a podpora] sa zameriava na monitorovanie a údržbu softvéru v produkčnom prostredí. Prebiehajú v nej opravy na chyby ktoré sa nenašli v rámci predchádzajúcich fáz. Prípadne sem môžu patriť vylepšenia na základe spätnej väzby od používateľov.
+    \item[Testovanie] prebieha na viacerých úrovniach od testovania jednotlivých častí až po systémové testy, ktoré testujú systém ako celok. V rámci testovania sa verifikuje splnenie požiadaviek.
+    \item[Nasadenie] prebieha primárne v dvoch fázach, nasadenie do testovacieho prostredia a do ostrého prostredia. V rámci nasadenia sa rieši finálne prostredie, v ktorom budú softvér využívať používatelia.
+    \item[Údržba a podpora] sa zameriava na monitorovanie a údržbu softvéru v produkčnom prostredí. Prebiehajú v nej opravy chýb, ktoré sa nenašli v rámci predchádzajúcich fáz. Prípadne sem môžu patriť vylepšenia na základe spätnej väzby od používateľov.
 \end{description}
 
-Metodológie SDLC sa líšia primárne v prístupe k týmto fázam. \cite{sdlc,swebok_v4} Medzi najznámejšie patrí vodopádová metóda, špirálová metóda, iteratívna metóda, inkrementálna metóda, prototypová metóda, metóda v tvare V, metóda rýchlej aplikácie a agilné metódy.
+\subsection{Metodiky vývoja softvéru}
+Metodológie SDLC sa líšia primárne v prístupe k týmto fázam. \cite{sommerville_software_2016,swebok_v4} Z množstva existujúcich metodík uvádzam štyri, ktoré pokrývajú hlavné rozdiely medzi prístupmi a medzi ktorými som pre túto prácu vyberal: lineárnu vodopádovú metódu, iteratívnu metódu, prototypovú metódu a agilné metódy.
 
 \subsubsection{Vodopádová metóda}
-Vodopád je typický lineárnym priechodom naprieč fázami, kde každá fáza začína po skončení predchádzajúcej. Tento prístup je vhodný na projekty s dobre definovanými požiadavkami na začiatku projektu, a prípadné zmeny sú len minimálne. Pevná štruktúra tejto metódy sa ťažko prispôsobuje zmenám po skončení fáze. Výhodou tejto metódy je dobrá odhadnuteľnosť prostriedkov a času na projekt.\cite{royce_managing_1970,sdlc}
-
-\subsubsection{Špirálová metóda}
-Špirálová metóda rozdeľuje projekt do série iteratívnych cyklov. V každom cykle sa postupne prejde cez všetky fázy. Na konci cyklu sa spraví vyhodnotenie a spolu so spätnou väzbou vstupujú do plánovania ďalšieho cyklu. Toto umožňuje vyššiu flexibilitu na zmeny. Hlavnou vlastnosťou špirálového modelu je jeho zameranie sa na analýzu rizík. Nevýhodou špirálového modelu je jeho zložitosť a náročnosť na prostriedky. Zároveň mu chýbajú dobre stanovené ciele oproti vodopádovej metóde.\cite{boehm_spiral_1988}
+Vodopád je typický lineárnym priechodom naprieč fázami, kde každá fáza začína po skončení predchádzajúcej. Tento prístup je vhodný na projekty s dobre definovanými požiadavkami na začiatku projektu, a prípadné zmeny sú len minimálne. Pevná štruktúra tejto metódy sa ťažko prispôsobuje zmenám po skončení fázy. Výhodou tejto metódy je dobrá odhadnuteľnosť prostriedkov a času na projekt.\cite{royce_managing_1970,sommerville_software_2016}
 
 \subsubsection{Iteratívna metóda}
-Iteratívna metóda sa zameriava na postupný vývoj a zdokonalenie softvéru pomocou iterativných cyklov. Umožňuje kontinuálne zlepšovanie a adaptáciu na zmenu požiadaviek. Výhodou je vytvorenie čiastočného no funkčného produktu na konci každej iterácie. Nevýhodou však môže byť prerastanie rozsahu projektu počas vývojového procesu čo môže viesť k prekročeniu rozpočtu a neskorým časom dodania.\cite{sdlc}
-
-\subsubsection{Inkrementálna metóda}
-Inkrementálna metóda rozdelí na začiatku projekt na ucelené celky. Tieto celky sú následne vývíjané nezávisle a inkrementy sú sekvenčne integrované do projektu. Hlavnou výhodou je možnosť paralelizmu, no toto zároveň prináša väčšie nároky na koordinovanie tímu. Táto metóda je vhodná len na projekty ktoré umožňujú rozdelenie na nezávislé časti.\cite{sdlc}
+Iteratívna metóda sa zameriava na postupný vývoj a zdokonalenie softvéru pomocou iteratívnych cyklov. Umožňuje kontinuálne zlepšovanie a adaptáciu na zmenu požiadaviek. Výhodou je vytvorenie čiastočného no funkčného produktu na konci každej iterácie. Nevýhodou však môže byť prerastanie rozsahu projektu počas vývojového procesu, čo môže viesť k prekročeniu rozpočtu a k oneskoreniu dodania.\cite{sommerville_software_2016}
 
 \subsubsection{Prototypová metóda}
-Prototypová metóda je charakterizovaná čo najrýchlejším vytvorením prototypu na získanie spätnej väzby od používateľov. Prototypová metóda obsahuje takisto viacero iterácií, kde spätná väzba z predchádzajúcej iterácie pomáha dotvárať požiadavky na ďalšiu iteráciu. Pravidelná spätná väzba prispieva k zlepšeniu komunikácie medzi vývojovým tímom a koncovými používateľmi. Medzi nevýhody patrí náročný odhad rozpočtu a dĺžky práce, s neznámym počtom iterácií vopred. Zároveň môžu používatelia nadobudnúť pocit, že sa jedná o hotový systém, aj keď v realite ide iba o prototyp.\cite{sdlc,rudd_prototyping_1996}
-
-\subsubsection{V-model}
-Metóda v tvare V je nadstavbou nad klasickou vodopádovou metódou. Oproti vodopádovej metóde obsahuje proces verifikácie a validácie ktorý je aktívny paralelne s hlavnými fázami vodopádovej metódy. Každá vývojová fáza má prislúchajúcu testovaciu fázu a až po skončení oboch sa prechádza do ďalšej fáze. Takto nastavený proces znižuje riziko vynechania nejakej veci pred pokračovaním vo vývoji.\cite{sdlc}
-
-\subsubsection{Metóda rýchlej aplikácie}
-Metóda rýchlej aplikácie je druh inkrementálnej metódy so zameraním sa na čo najrýchlejšie vytvorenie aplikácie. Často sú používané nástroje na tvorbu kódu a vlastný kód je držaný na minime. Zároveň sa zameriava na modularizáciu softvéru a paralelný vývoj nezávislých modulov, čo rapídne znižuje dobu vývoja. Táto metóda je vhodná pre väčšie tímy, kde je dostatok vývojárov na paralelný vývoj softvéru.\cite{sdlc}
+Prototypová metóda je charakterizovaná čo najrýchlejším vytvorením prototypu na získanie spätnej väzby od používateľov. Prototypová metóda obsahuje takisto viacero iterácií, kde spätná väzba z predchádzajúcej iterácie pomáha dotvárať požiadavky na ďalšiu iteráciu. Pravidelná spätná väzba prispieva k zlepšeniu komunikácie medzi vývojovým tímom a koncovými používateľmi. Medzi nevýhody patrí náročný odhad rozpočtu a dĺžky práce, s neznámym počtom iterácií vopred. Zároveň môžu používatelia nadobudnúť pocit, že sa jedná o hotový systém, aj keď v realite ide iba o prototyp.\cite{sommerville_software_2016,rudd_prototyping_1996}
 
 \subsubsection{Agilná metodológia}
 Agilná metodológia nie je jedna konkrétna metóda, ale rodina iteratívnych a inkrementálnych prístupov, ktoré vychádzajú zo spoločných hodnôt zhrnutých v Agile Manifeste. Tie uprednostňujú fungujúci softvér pred rozsiahlou dokumentáciou, spoluprácu so zákazníkom pred vyjednávaním o zmluve a reakciu na zmenu pred dodržiavaním plánu.\cite{agile_manifesto} Spôsob, akým sa tieto hodnoty premietnu do organizácie práce, si však každý prístup rieši po svojom.
 
-Najrozšírenejším z nich je Scrum. Ten rozdeľuje projekt na šprinty, teda časové úseky v dĺžke typicky jedného až štyroch týždňov, ktorým predchádza plánovanie šprintu a na konci ktorých je vyhodnotenie. V rámci šprintu sa tím každý deň stretáva na krátkom daily scrume na synchronizáciu vykonávanej práce.\cite{scrum_guide} Medzi ďalšie agilné prístupy patrí Kanban, ktorý prácu na šprinty nedelí a namiesto toho obmedzuje počet súbežne rozpracovaných úloh, prípadne extrémne programovanie so zameraním na postupy priamo pri písaní kódu. Agilné prístupy zdieľajú väčšinu výhod a nevýhod s ostatnými iteratívnymi metódami.\cite{sdlc}
+Najrozšírenejším z nich je Scrum. Ten rozdeľuje projekt na šprinty, teda časové úseky v dĺžke typicky jedného až štyroch týždňov, ktorým predchádza plánovanie šprintu a na konci ktorých je vyhodnotenie. V rámci šprintu sa tím každý deň stretáva na krátkom daily scrume na synchronizáciu vykonávanej práce.\cite{scrum_guide} Medzi ďalšie agilné prístupy patrí Kanban, ktorý prácu na šprinty nedelí a namiesto toho obmedzuje počet súbežne rozpracovaných úloh, prípadne extrémne programovanie so zameraním na postupy priamo pri písaní kódu. Agilné prístupy zdieľajú väčšinu výhod a nevýhod s ostatnými iteratívnymi metódami.\cite{sommerville_software_2016}
 
-\subsubsection{Zvolená metodika}
-Pre túto prácu som zvolil prototypovú metódu. Aplikácia vzniká pre organizáciu, ktorá nemá zadanie pripravené vopred, a jej budúci používatelia si vedia predstaviť, čo potrebujú, až keď to majú pred sebou. Postupné prototypy mi preto umožňujú spresňovať požiadavky priebežne namiesto toho, aby som ich musel určiť celé na začiatku. Táto metóda zároveň zapadá do návrhu zameraného na používateľa, ktorý popisujem v sekcii \ref{sec:ucd}, nakoľko obe stavajú na opakovanom predkladaní rozpracovaného riešenia používateľom a na zapracovaní ich spätnej väzby.
+\subsection{Zvolená metodika}
+Pre túto prácu som zvolil prototypovú metódu. Aplikácia vzniká pre organizáciu, ktorá nemá vopred pripravenú špecifikáciu požiadaviek, a jej budúci používatelia si vedia predstaviť, čo potrebujú, až keď to majú pred sebou. Postupné prototypy mi preto umožňujú spresňovať požiadavky priebežne namiesto toho, aby som ich musel určiť celé na začiatku. Táto metóda zároveň zapadá do návrhu zameraného na používateľa, ktorý popisujem v sekcii \ref{sec:ucd}, nakoľko obe stavajú na opakovanom predkladaní rozpracovaného riešenia používateľom a na zapracovaní ich spätnej väzby.
 
-Hlavnú nevýhodu prototypovej metódy, teda ťažko odhadnuteľný počet iterácií, v tomto prípade znižuje vopred daný rozsah práce. Agilné prístupy v užšom zmysle, teda so šprintami a každodennými stretnutiami tímu, pre jednočlenný tím zmysel nedávajú.
+Vodopádovú metódu som vylúčil, pretože predpokladá úplné požiadavky už na začiatku projektu. Iteratívna metóda je prototypovej blízka, no každá jej iterácia smeruje k funkčnému prírastku produktu, kým prototypová metóda kladie dôraz na overenie riešenia s používateľmi skôr, ako je dokončené.
+
+Hlavnú nevýhodu prototypovej metódy, teda ťažko odhadnuteľný počet iterácií, v tomto prípade obmedzuje zadanie diplomovej práce. To síce neurčuje podrobné požiadavky, no vymedzuje rozsah aj termín, do ktorého musí byť vývoj ukončený. Agilné prístupy v užšom zmysle, teda so šprintami a každodennými stretnutiami tímu, pre jednočlenný tím zmysel nedávajú.
 
 
 \subsection{Zber požiadaviek}
@@ -216,7 +210,7 @@ Dôležitou úlohou na začiatku projektu je získavanie a dokumentácia požiad
 \subsection{Kategorizácia požiadaviek}
 Po zozbieraní požiadaviek prichádza na rad ich rozdelenie do kategórií. Požiadavky sa dajú deliť podľa viacerých nezávislých hľadísk, takže jedna požiadavka spadá do viacerých kategorizácií naraz. Nasledujúce dve sa navzájom nevylučujú, ale dopĺňajú. Prvá hovorí, ako veľmi danú požiadavku potrebujeme, druhá, čoho sa týka.
 
-Podľa dôležitosti sa požiadavky delia kategorizáciou MoSCoW. Táto kategorizácia delí požiadavky na tie ktoré musia byť zapracované do softvéru, teda must have, tie ktoré by mali byť zapracované do systému, teda should have, tie ktoré by mohli byť vo výslednom softvéri, teda could have a do poslednej kategorizácie spadajú tie ktoré nebudú implementované do softvéru, teda won't have.\cite{clegg_case_1994,rashid_novel_2024}
+Podľa dôležitosti sa požiadavky delia kategorizáciou MoSCoW. Táto kategorizácia delí požiadavky na tie ktoré musia byť zapracované do softvéru, teda must have, tie ktoré by mali byť zapracované do systému, teda should have, tie ktoré by mohli byť vo výslednom softvéri, teda could have a do poslednej kategorizácie spadajú tie ktoré nebudú implementované do softvéru, teda won't have.\cite{clegg_case_1994}
 
 Podľa povahy, teda toho, akého druhu daná požiadavka je, sa používa kategorizácia FURPS. Tá rozdeľuje požiadavky na funkčné, požiadavky na použiteľnosť, spoľahlivosť, výkon a podporovateľnosť.
 \begin{description}
@@ -226,16 +220,16 @@ Podľa povahy, teda toho, akého druhu daná požiadavka je, sa používa katego
     \item[Požiadavky na výkon] obsahujú požiadavky na rýchlosť, efektivitu a čas odozvy.
     \item[Požiadavky na podporovateľnosť] môžu obsahovať udržiavateľnosť, konfigurovateľnosť, servisovateľnosť a rozšíriteľnosť systému.
 \end{description}
-\cite{grady_software_1987,puspita_analysis_2024}
+\cite{grady_software_1987,larman_applying_2004}
 
 Obe kategorizácie sa na požiadavku uplatňujú súčasne. Požiadavka na čas odozvy aplikácie je z pohľadu FURPS požiadavkou na výkon a z pohľadu MoSCoW jej zároveň priradím jednu z úrovní dôležitosti.
 
-\section{User centered design}\label{sec:ucd}
+\subsection{Návrh zameraný na používateľa}\label{sec:ucd}
 User centered design (ďalej len UCD) je definovaný ako prístup k systémovému dizajnu a vývoju, ktorého cieľom je spraviť interaktívne systémy viac použiteľné, sústredením sa na používanie systému používateľmi, aplikovaním ľudských faktorov a znalostí a techník použiteľnosti.\cite{swe_vocabulary} V praxi to znamená dizajnovať systém s použiteľnosťou systému na prvom mieste. Návrhové rozhodnutia sa teda odvíjajú od cieľov a schopností budúcich používateľov a nie od možností zvolených technológií.
 
 Samotná použiteľnosť je definovaná ako miera, do akej vedia určení používatelia využiť systém na dosiahnutie stanovených cieľov s účinnosťou, hospodárnosťou a spokojnosťou v definovanom kontexte použitia.\cite{iso_9241_11} To znamená, že použiteľnosť nie je vlastnosťou samotného rozhrania, ale závisí aj od používateľa, jeho úlohy a prostredia, v ktorom systém používa. Rovnaké rozhranie tak môže byť použiteľné pri príprave programu doma a nepoužiteľné na výprave v prírode.
 
-\subsection{Princípy návrhu zameraného na používateľa}
+\subsubsection{Princípy návrhu zameraného na používateľa}
 Norma ISO 9241-210 definuje UCD pomocou šiestich princípov, ktoré musí proces návrhu spĺňať:\cite{iso_9241_210}
 \begin{itemize}
 \item Návrh vychádza z porozumenia používateľom, ich úlohám a prostrediu, v ktorom systém používajú.
@@ -246,7 +240,7 @@ Norma ISO 9241-210 definuje UCD pomocou šiestich princípov, ktoré musí proce
 \item Návrhový tím zahŕňa viacero odborností a pohľadov.
 \end{itemize}
 
-\subsection{Iteratívny cyklus návrhu}
+\subsubsection{Iteratívny cyklus návrhu}
 Tieto princípy sa napĺňajú štyrmi aktivitami, ktorým predchádza naplánovanie celého procesu. Prvou aktivitou je pochopenie a špecifikovanie kontextu použitia. Zisťuje sa v nej, kto bude systém používať, na aké úlohy a za akých podmienok. Na jej výstupy nadväzuje špecifikovanie používateľských požiadaviek, ktoré sú vstupom pre tvorbu návrhových riešení. Poslednou aktivitou je hodnotenie návrhu voči požiadavkám, ktoré overuje, či vytvorené riešenie napĺňa potreby používateľov.\cite{iso_9241_210}
 
 Dôležitou vlastnosťou tohto procesu je jeho iteratívnosť, ako je ukázané na obrázku \ref{fig:ucd_cyklus}. Hodnotenie zvyčajne odhalí nedostatky, kvôli ktorým sa treba vrátiť k niektorej z predchádzajúcich aktivít. Nemusí pritom ísť len o úpravu návrhu. Výsledky testovania môžu viesť aj k prehodnoteniu požiadaviek, prípadne k zisteniu, že pôvodné pochopenie kontextu použitia nebolo úplné. Počet potrebných iterácií preto nie je možné určiť vopred a cyklus sa opakuje dovtedy, kým riešenie nespĺňa stanovené požiadavky.
@@ -258,14 +252,17 @@ Dôležitou vlastnosťou tohto procesu je jeho iteratívnosť, ako je ukázané 
     \label{fig:ucd_cyklus}
 \end{figure}
 
-\subsection{Uplatnenie UCD v tejto práci}
+\subsubsection{Uplatnenie UCD v tejto práci}
 UCD som si zvolil preto, lebo cieľová skupina aplikácie je vekovo aj skúsenostne veľmi rôznorodá. Rovnaké rozhranie musia zvládnuť jedenásťroční skauti aj dospelí vedúci. V oboch prípadoch ide o dobrovoľnícku činnosť, pri ktorej nikto nemá dôvod zdĺhavo sa učiť prácu s neprehľadným nástrojom.
 
 Jednotlivé aktivity cyklu sú v práci naplnené nasledovne. Kontextu použitia a používateľským požiadavkám sa venuje druhá kapitola, v ktorej je cieľová skupina opísaná pomocou persón a požiadavky sú kategorizované podľa dôležitosti. Tvorbe návrhových riešení sa venuje tretia kapitola prostredníctvom prototypov nízkej a vysokej vernosti. Hodnotenie návrhu prebieha v piatej kapitole, kde je riešenie overené používateľským testovaním.
 
 Nakoľko na práci pracujem sám, šiesty princíp, teda multidisciplinarita návrhového tímu, je naplnený len čiastočne. Čiastočne ho nahrádza zapojenie členov organizácie v role respondentov a účastníkov testovania naprieč všetkými vekovými kategóriami.
-\section{Tvorba použivateľského rozhrania}
-Tvorba používateľského rozhrania predstavuje dôležitú časť tvorby aplikácie, nakoľko používateľské rozhranie je prvok aplikácie s ktorým používatelia interagujú a tvorí ich názor na aplikáciu. Používateľské rozhranie môže mať viacero podôb od čisto textových rozhraní až po grafické rozhrania. Každé z nich má svoj vlastný prípad použitia kedy je najlepšou voľbou.\cite{devina_influence_2021} 
+\section{Návrh používateľského rozhrania a testovanie}
+Táto časť sa venuje postupom pri tvorbe používateľského rozhrania, od prototypovania a persón až po overenie výsledného riešenia testovaním.
+
+\subsection{Tvorba používateľského rozhrania}
+Tvorba používateľského rozhrania predstavuje dôležitú časť tvorby aplikácie, nakoľko používateľské rozhranie je prvok aplikácie, s ktorým používatelia interagujú a tvorí ich názor na aplikáciu. Používateľské rozhranie môže mať viacero podôb od čisto textových rozhraní až po grafické rozhrania. Každé z nich má svoj vlastný prípad použitia, keď je najlepšou voľbou.\cite{shneiderman_designing_2016} 
 
 Grafické používateľské rozhranie zvykne byť prívetivejšie k nováčikom, zatiaľ čo správne navrhnuté textové rozhranie môže byť pre svoju efektivitu preferovanejšie pokročilými používateľmi.
 
@@ -277,19 +274,19 @@ Grafické používateľské rozhranie zvykne byť prívetivejšie k nováčikom,
 %https://www.nngroup.com/articles/ui-elements-glossary/
 
 \subsection{Najlepšie praktiky pre tvorbu UI do prírody}
-Pri tvorbe UI pre aplikácie ktoré budú používané v prírode treba myslieť na prírodné faktory ktoré ovplyvňujú zážitok z používania mobilného zariadenia. Medzi hlavné rozdiely medzi používaním mobilného zariadenia v vnútorných a vonkajších priestoroch je rozdiel v intenzite slnečného žiarenia. Následkom toho treba zvážiť väčší font a väčší kontrast, aby bol obsah dobre viditeľný aj za zhoršenej viditeľnosti. Ďalším veľkým rozdielom je horší prístup k internetu v odľahlých miestach v prírode. Aplikácia ktorá potrebnuje pripojenie na internet na všetky svoje funkcie sa tak stáva nepoužiteľnou bez signálu, prípadne mobilných dát v prírode.\cite{best_practices_outdoors}
+Pri tvorbe UI pre aplikácie, ktoré budú používané v prírode, treba myslieť na prírodné faktory, ktoré ovplyvňujú zážitok z používania mobilného zariadenia. Hlavným rozdielom medzi používaním mobilného zariadenia vo vnútorných a vonkajších priestoroch je intenzita slnečného žiarenia. Následkom toho treba zvážiť väčší font a väčší kontrast, aby bol obsah dobre viditeľný aj za zhoršenej viditeľnosti. Ďalším veľkým rozdielom je horší prístup k internetu v odľahlých miestach v prírode. Aplikácia, ktorá potrebuje pripojenie na internet na všetky svoje funkcie sa tak stáva nepoužiteľnou bez signálu, prípadne bez mobilných dát v prírode.\cite{best_practices_outdoors}
 
 
 \subsection{Prototyp}
-Prototyp slúži na otestovanie použiteľnosti použivateľského rozhrania pred tým ako investujeme prostriedky do finálneho riešenia.
-Podľa vernosti s ktorou sa podobajú na finálny produkt rozlišujeme dve kategórie prototypov. Vernosť môže byť v rôznych oblastiach interaktivita, vizuály alebo obsah a príkazy.
+Prototyp slúži na otestovanie použiteľnosti používateľského rozhrania predtým, ako investujeme prostriedky do finálneho riešenia.
+Podľa vernosti, s ktorou sa podobajú na finálny produkt, rozlišujeme dve kategórie prototypov. Vernosť sa môže týkať rôznych oblastí, napríklad interaktivity, vizuálu alebo obsahu a príkazov.
 
 \begin{description}
     \item [Prototyp s nízkou vernosťou] {
         vyžaduje najmenšie prostriedky na vytvorenie a umožňuje jednoduché úpravy vďaka jeho jednoduchosti. Výhodou tohto prototypu je jednoduché predstavenie základnej štruktúry používateľského rozhrania. Na druhú stranu tento prototyp neposkytuje takmer žiadnu interaktivitu pre používateľa a všetky prechody sa dejú počas testovania manuálne. 
     }
     \item [Prototyp s vysokou vernosťou] {
-        poskytuje reálnejšie odozvy systému. Pri testovaní prototypu s vysokou vernosťou môže nastať nedorozumenie, keď sa môže výsledný systém zdať pripravený na použitie aj keď sa jedná len o prototyp, no zároveň používateľ, pod domnením toho že testuje už skutočný systém, sa môže správať prirodzenejšie a jeho výsledky sa dajú lepšie aplikovať. Pri vytváraní prototypu s vysokou vernosťou je potreba vyššie množstvo prostriedkov a záleží od komplexnosti systému či sa ho oplatí vytvárať.
+        poskytuje reálnejšie odozvy systému. Pri testovaní prototypu s vysokou vernosťou môže nastať nedorozumenie, keď sa môže výsledný systém zdať pripravený na použitie, aj keď ide len o prototyp. Zároveň sa však používateľ v domnení, že testuje už skutočný systém, môže správať prirodzenejšie a jeho výsledky sa dajú lepšie aplikovať. Vytvorenie prototypu s vysokou vernosťou si vyžaduje viac prostriedkov a od komplexnosti systému závisí, či sa ho oplatí vytvárať.
     }
 \end{description}
 % TODO
@@ -301,50 +298,38 @@ Podľa vernosti s ktorou sa podobajú na finálny produkt rozlišujeme dve kateg
 % Persońa je fiktívna osoba, obsahujúca realistický popis typického používateľa produktu. Persóna slúži na priblíženie vlastností, charaktoru a správania cieľového používateľa vývojárom a dizajnérom. 
 Persóny sú archetypy, ktoré popisujú rôzne ciele a pozorované vzorce správania používateľov. Každá persóna v sebe zapuzdruje kritické behaviorálne dáta spôsobom, ktorý je zrozumiteľný a zapamätateľný pre dizajnérov aj zainteresované strany. Využívajú formu príbehu, čím zapájajú sociálne a emocionálne aspekty, čo návrhárom pomáha vizualizovať optimálne správanie produktu alebo pochopiť, prečo je navrhovaný dizajn úspešný.
 
-Persóna je fiktívna postava s vlastnou osobnosťou, potrebami a názormi, pričom jej tvorba sa opiera o nasledujúce princípy:
+Persóna je fiktívna postava s vlastnou osobnosťou, potrebami a názormi, pričom jej tvorba sa opiera o nasledujúce princípy:\cite{cooper_about_face_2014,pruitt_personas_2003}
 \begin{itemize}
 \item Je vytvorená na základe dát zozbieraných počas rozhovorov s používateľmi alebo pomocou iných štatistických metód.
 \item Vzniká implementáciou spoločných vzorcov správania viacerých reálnych používateľov do jednej fiktívnej osoby.
 \item Dodáva inak abstraktným dátam ľudskú tvár, čo umožňuje tímu lepšie pochopiť potreby koncových používateľov.
 \end{itemize}
 
-V rámci metodiky návrhu sa odporúča rozlišovať tri základné varianty persón, ktoré určujú prioritu implementácie funkcií:
+Metodika návrhu podľa Pavlíčka\cite{usability_testing} odporúča rozlišovať tri základné varianty persón, ktoré určujú prioritu implementácie funkcií:
 
 \textbf{Persóna A (Typický používateľ):} Predstavuje primárneho používateľa, ktorý bude využívať všetky funkcionality systému. Používateľské rozhranie musí byť navrhnuté primárne pre ciele tejto osoby a z nich sa následne odvodzujú kľúčové prípady použitia.
 
 \textbf{Persóna B (Príležitostný používateľ):} Systém nie je primárne určený pre túto osobu, ale rozhranie by malo umožňovať naplnenie jej cieľov. Hoci tieto prípady použitia môžu byť pre používateľa časovo alebo energeticky náročnejšie, systém mu musí poskytnúť spôsob, ako ich dokončiť.
 
 \textbf{Persóna C (Negatívna persóna):} Niekedy nazývaná aj antipersóna. Ide o používateľa, ktorý systém nikdy nevyužíva. Do procesu návrhu sa zavádza kvôli kontrastu alebo na definovanie funkcionalít, ktoré by v systéme nemali byť prítomné. Pomáha tímu vyhnúť sa nesprávnemu smerovaniu pri návrhu UI.
-\cite{cooper_about_face_2014,pruitt_personas_2003,usability_testing}
+\cite{usability_testing}
 
 % https://www.nngroup.com/articles/personas-study-guide/
 
-\section{Multiplatformové frameworky}
-Mobilnú aplikáciu je možné vyvíjať natívne, teda pre každú platformu zvlášť v jazyku a nástrojoch, ktoré pre ňu určil jej výrobca. Pre Android je to Kotlin prípadne Java, pre iOS Swift. Takáto aplikácia má najlepší prístup k funkciám zariadenia a najlepší výkon, no rovnaká funkcionalita sa musí napísať dvakrát. Znamená to dve kódové základne, ktoré treba udržiavať zároveň, a pri rovnakom rozsahu aplikácie približne dvojnásobok práce.
-
-Multiplatformové frameworky riešia tento problém tým, že umožňujú napísať jeden spoločný kód a z neho zostaviť aplikáciu pre viacero platforiem. Podľa spôsobu, akým to dosahujú, sa delia na niekoľko prístupov:\cite{biorn_hansen_cross_platform_2018}
-\begin{description}
-    \item[Hybridné] aplikácie sú webové aplikácie zabalené do natívneho obalu a zobrazené vo vstavanom prehliadači. Vývoj je rýchly a dá sa pri ňom využiť znalosť webových technológií, no aplikácia sa nespráva ako natívna a prístup k funkciám zariadenia je obmedzený.
-    \item[Interpretované] frameworky spúšťajú spoločný kód nad vlastným behovým prostredím, ktoré z neho volá natívne prvky rozhrania. Aplikácia tak vyzerá ako natívna, no medzi kódom a systémom zostáva vrstva navyše. Takto funguje React Native.
-    \item[Prekladané] frameworky prekladajú spoločný kód priamo do natívneho kódu danej platformy. Patrí sem Flutter, ktorý si navyše celé používateľské rozhranie vykresľuje vlastným jadrom\cite{flutter_docs}, a Kotlin Multiplatform, ktorý zdieľa len aplikačnú logiku a rozhranie sa pre každú platformu píše zvlášť.
-\end{description}
-
-Porovnaniu týchto frameworkov z hľadiska výkonu sa venuje aj experimentálny výskum.\cite{chandran_cross_platform_2026} Pre túto prácu je však podstatnejšie, že multiplatformový prístup umožňuje pokryť obe platformy jednou kódovou základňou. Aplikáciu vyvíjam sám a cieľová skupina používa Android aj iOS, takže natívny vývoj pre obe platformy by pri rovnakom rozsahu nebol v mojich možnostiach. Konkrétny framework a dôvody jeho výberu uvádzam v rámci návrhu.
-
-\section{Testovanie aplikácie}
+\subsection{Testovanie aplikácie}
 Testovanie aplikácie sa zameriava na overenie splnenia požiadaviek kladených na aplikáciu. Počet možných vstupov a stavov systému je však príliš veľký na to, aby sa dal systém otestovať vyčerpávajúco. Cieľom testovania je preto odhaliť čo najviac chýb s rozumným množstvom vynaložených prostriedkov.\cite{whittaker_what_2000}
 
-Podľa druhu overovaného požiadavku rozlišujeme viacero druhov testovania. Medzi hlavné patrí testovanie funkcionality, výkonu\cite{pargaonkar_comprehensive_2023} a použiteľnosti. Z hľadiska veľkosti testovanej časti sa testy delia na jednotkové, integračné a systémové.\cite{swebok_v4}
+Podľa druhu overovanej požiadavky rozlišujeme viacero druhov testovania. Medzi hlavné patrí testovanie funkcionality, výkonu a použiteľnosti. Z hľadiska veľkosti testovanej časti sa testy delia na jednotkové, integračné a systémové.\cite{swebok_v4}
 
 
-\section{Testovanie použivateľského rozhrania}
-Testovanie použiteľnosti slúži na ohodnotenie kvality dizajnu používateľského rozhrania. Hlavné kvality ktoré sú hodnotené v rámci testovania sú do akej miery je produkt využívaný na cieľený zmysel, overenie zda reálny používatelia zvládajú použiť systém, sledovaním správania použivateľov odhaľuje chyby a miesta na zlepšenie. Cieľom je zlepšiť aplikáciu aby vyhovovala jej používateľom.
+\subsection{Testovanie používateľského rozhrania}
+Testovanie použiteľnosti slúži na ohodnotenie kvality dizajnu používateľského rozhrania. Testovanie hodnotí, do akej miery produkt slúži svojmu účelu, a overuje, či ho reálni používatelia zvládajú používať. Sledovaním správania používateľov zároveň odhaľuje chyby a miesta na zlepšenie. Cieľom je zlepšiť aplikáciu aby vyhovovala jej používateľom.
 
-Pred začiatkom testovania je potreba stanoviť si formu testovania. Forma testovania sa skladá z definície ktoré skupiny budú participovať v teste, čo je zmyslom testovania, pre koho je zamerané, aké technológie budú testované, či ide o prototyp alebo výslednú aplikáciu, kde sa bude testovanie fyzicky vykonávať.\cite{usability_testing}
+Pred začiatkom testovania je potrebné stanoviť jeho formu. Tá sa skladá z definície, ktoré skupiny budú participovať v teste, čo je zmyslom testovania, pre koho je zamerané, aké technológie budú testované, či ide o prototyp alebo výslednú aplikáciu, kde sa bude testovanie fyzicky vykonávať.\cite{usability_testing}
 
 
-\subsection{Testovanie použiteľnosti s mladistvými}
-Testovanie použiteľnosti s mladistvými sa odlišuje od bežného testovania nakoľko mentálny model mladistvého je odlišný od dospelej osoby. Tomuto mentálnemu modelu treba prispôsobiť aj následné testovanie.
+\subsubsection{Testovanie použiteľnosti s mladistvými}
+Testovanie použiteľnosti s mladistvými sa odlišuje od bežného testovania, nakoľko mentálny model mladistvého je odlišný od dospelej osoby. Tomuto mentálnemu modelu treba prispôsobiť aj následné testovanie.
 
 Aby sa nám podarilo dosiahnuť čo najlepšiu vierohodnosť testovania musí byť dĺžka testovania prispôsobená schopnostiam mladistvého. \cite{usability_children,kusnadi_review_2022}
 
@@ -354,19 +339,44 @@ Aby sa nám podarilo dosiahnuť čo najlepšiu vierohodnosť testovania musí by
 % https://www.nngroup.com/articles/childrens-websites-usability-issues/
 % https://www.nngroup.com/articles/kids-cognition/
 
-\section{Webové inžinierstvo}
-Softvér určený na spoluprácu členov družiny s radcom musí obsahovať aj komunikačné nástroje. Pri komunikácii je dobre oprieť sa o zaužívané praktiky v rámci webováho inžinierstva. Ďalšia časť sa venuje práve zaužívaným komunikačným architektúram a spôsobom a načŕta infraštruktúrne možnosti.
-% TODO - blend in from sw to web
+\section{Technológie}
+Táto časť popisuje technológie, z ktorých vychádza návrh aplikácie. Venuje sa spôsobom vývoja mobilných aplikácií, architektúram synchronizácie dát, rozhraniam na komunikáciu so serverom, autentizácii, cloudovým službám a získavaniu dát z webu.
+
+\subsection{Multiplatformové frameworky}
+Mobilnú aplikáciu je možné vyvíjať natívne, teda pre každú platformu zvlášť v jazyku a nástrojoch, ktoré pre ňu určil jej výrobca. Pre Android je to Kotlin prípadne Java, pre iOS Swift. Takáto aplikácia má najlepší prístup k funkciám zariadenia a najlepší výkon, no rovnaká funkcionalita sa musí napísať dvakrát. Znamená to dve kódové základne, ktoré treba udržiavať zároveň, a pri rovnakom rozsahu aplikácie približne dvojnásobok práce.
+
+Multiplatformové frameworky riešia tento problém tým, že umožňujú napísať jeden spoločný kód a z neho zostaviť aplikáciu pre viacero platforiem. Podľa spôsobu, akým to dosahujú, sa delia na niekoľko prístupov:\cite{biorn_hansen_cross_platform_2018}
+\begin{description}
+    \item[Hybridné] aplikácie sú webové aplikácie zabalené do natívneho obalu a zobrazené vo vstavanom prehliadači. Vývoj je rýchly a dá sa pri ňom využiť znalosť webových technológií, no aplikácia sa nespráva ako natívna a prístup k funkciám zariadenia je obmedzený.
+    \item[Interpretované] frameworky spúšťajú spoločný kód nad vlastným behovým prostredím, ktoré z neho volá natívne prvky rozhrania. Aplikácia tak vyzerá ako natívna, no medzi kódom a systémom zostáva vrstva navyše. Takto funguje React Native.
+    \item[Prekladané] frameworky prekladajú spoločný kód priamo do natívneho kódu danej platformy. Patrí sem Flutter, ktorý si navyše celé používateľské rozhranie vykresľuje vlastným jadrom\cite{flutter_docs}, a Kotlin Multiplatform, ktorý zdieľa len aplikačnú logiku a rozhranie sa pre každú platformu píše zvlášť.
+\end{description}
+
+Porovnaniu týchto frameworkov z hľadiska výkonu sa venuje aj experimentálny výskum.\cite{chandran_cross_platform_2026} Pre túto prácu je však podstatnejšie, že multiplatformový prístup umožňuje pokryť obe platformy jednou kódovou základňou. Aplikáciu vyvíjam sám a cieľová skupina používa Android aj iOS, takže natívny vývoj pre obe platformy by pri rovnakom rozsahu nebol v mojich možnostiach. Porovnaniu s progresívnymi webovými aplikáciami a dôvodom výberu konkrétneho frameworku sa venujem v rámci analýzy v sekcii \ref{sec:volba_klienta}.
+
+\subsection{Progresívne webové aplikácie}\label{sec:pwa}
+Progresívna webová aplikácia (PWA) je webová aplikácia, ktorá pomocou rozhraní moderných prehliadačov poskytuje používateľovi zážitok blízky natívnej aplikácii. Nejde o samostatnú technológiu, ale o súbor postupov a webových rozhraní. Aplikácia sa vyvíja bežnými webovými technológiami a je dostupná cez adresu URL. Zároveň sa dá nainštalovať na plochu zariadenia a spúšťať v samostatnom okne bez ovládacích prvkov prehliadača.\cite{mdn_pwa}
+
+Aby sa webová aplikácia mohla správať ako PWA, musí spĺňať tri technické predpoklady:
+\begin{description}
+    \item[HTTPS] Aplikácia musí byť doručovaná cez zabezpečené spojenie, nakoľko prehliadače povoľujú ďalšie rozhrania len v zabezpečenom kontexte.
+    \item[Manifest webovej aplikácie] je súbor vo formáte JSON, ktorý popisuje názov aplikácie, jej ikony, farby a spôsob zobrazenia. Na jeho základe vie prehliadač aplikáciu nainštalovať na plochu zariadenia.\cite{w3c_manifest}
+    \item[Service worker] je skript, ktorý beží v prehliadači na pozadí oddelene od samotnej stránky a funguje ako sprostredkovateľ medzi aplikáciou a sieťou. Dokáže ukladať odpovede servera do vyrovnávacej pamäte, vďaka čomu aplikácia funguje aj bez pripojenia na internet, a umožňuje prijímať push notifikácie.\cite{w3c_service_workers}
+\end{description}
+
+Hlavnou výhodou PWA je jej dostupnosť. Aplikácia nepotrebuje distribúciu cez obchody s aplikáciami, aktualizuje sa automaticky pri ďalšom načítaní a funguje na každom zariadení s moderným prehliadačom vrátane počítača. Jednou kódovou základňou tak pokryje Android, iOS aj desktop.\cite{mdn_pwa}
+
+Nevýhodou je, že aplikácia zostáva obmedzená možnosťami prehliadača. K funkciám zariadenia, ako je fotoaparát, notifikácie alebo práca na pozadí, pristupuje len cez webové rozhrania, ktorých podpora sa medzi prehliadačmi a platformami líši.\cite{biorn_hansen_cross_platform_2018} Najväčšie obmedzenia sú na systéme iOS, kde všetky prehliadače používajú jadro WebKit. Podpora niektorých rozhraní tam pribudla neskôr ako na Androide, napríklad push notifikácie sú dostupné až od roku 2023 a len pre aplikácie pridané na plochu.\cite{webkit_push} Používateľ navyše PWA nenájde v obchode s aplikáciami, kde mobilné aplikácie bežne hľadá, a pridanie aplikácie na plochu musí poznať a vykonať sám.
 
 \subsection{Synchronizácia dát}
-Synchronizáciu dát medzi klientami je možné dosiahnť viacerými spôsobmi pričom sa líšia topografickou štruktúrou ktorú využívajú na synchronizáciu ako aj kontrolou nad dátami. Medzi hlavné architektúry ktoré sa využívajú na komunikáciu a synchronizáciu dát patrí klient-server architektúra a peer-to-peer architektúra.\cite{van_steen_distributed_2023}
+Synchronizáciu dát medzi klientmi je možné dosiahnuť viacerými spôsobmi, ktoré sa líšia topologickou štruktúrou využívanou na synchronizáciu, ako aj kontrolou nad dátami. Medzi hlavné architektúry, ktoré sa využívajú na komunikáciu a synchronizáciu dát patrí klient-server architektúra a peer-to-peer architektúra.\cite{van_steen_distributed_2023}
 
 \subsubsection{Klient-server architektúra}
-Klient-server architektúra je sieťový model v ktorom dve hlavné entity, klienti a server, komunikujú medzi sebou za účeľom splenenie špecifickych úloh alebo zdieľania dát. Klient iniciuje požiadavku, čaká na odpoveď serveru a následne zobrazí dáta používateľovi. Server spracúva požiadavky, získa potrebné dáta a pošle ich klientovi. 
+Klient-server architektúra je sieťový model, v ktorom dve hlavné entity, klienti a server, komunikujú medzi sebou s cieľom splniť špecifické úlohy alebo zdieľať dáta. Klient iniciuje požiadavku, čaká na odpoveď servera a následne zobrazí dáta používateľovi. Server spracúva požiadavky, získa potrebné dáta a pošle ich klientovi. 
 
-Výhodou tejto architektúry je centralizovaná správa prostriedkov a dát. Táto výhoda sa zároveň stáva aj nevýhodou v podobe jediného bodu zlyhania. V prípade zlyhania serveru dochádza k nedostupnosti prostriedkov a dát.
+Výhodou tejto architektúry je centralizovaná správa prostriedkov a dát. Táto výhoda sa zároveň stáva aj nevýhodou v podobe jediného bodu zlyhania. V prípade zlyhania servera dochádza k nedostupnosti prostriedkov a dát.
 
-Architekúra môže byť rozšírená o ďalšie prvky medzi serverom a klientom v podobe middlewaru.
+Architektúra môže byť rozšírená o ďalšie prvky medzi serverom a klientom v podobe middlewaru.
 \cite{van_steen_distributed_2023,faiz_data_2016}
 %https://medium.com/nerd-for-tech/client-server-architecture-explained-with-examples-diagrams-and-real-world-applications-407e9e04e2d1
 
@@ -375,7 +385,7 @@ Architekúra môže byť rozšírená o ďalšie prvky medzi serverom a klientom
 %https://www.ebsco.com/research-starters/architecture/client-server-architecture
 
 \subsubsection{Peer-to-peer architektúra}
-Táto architektúra je vyznačovaná absenciou centrálneho prvku, ktorý by slúžil ako zdroj pravdy. Komunikácia prebieha priamo medzi klientami a je potreba využiť synchronizačný algoritmus, ktorý umožní vzájomnú výmenu dát. Výhodou je, že systém nemá jediný bod zlyhania a nevyžaduje prevádzku a správu servera. Na druhú stranu sa zložitosť presúva na klienta, ktorý musí riešiť vyhľadávanie ostatných uzlov a konflikty pri súbežných zmenách tých istých dát.\cite{p2p_survey} Problémom je aj dostupnosť dát, nakoľko uzol vie získať aktuálne údaje len vtedy, keď je dostupný aspoň jeden ďalší uzol, ktorý ich má.\cite{faiz_data_2016}
+Táto architektúra je vyznačovaná absenciou centrálneho prvku, ktorý by slúžil ako zdroj pravdy. Komunikácia prebieha priamo medzi klientami a je potrebné využiť synchronizačný algoritmus, ktorý umožní vzájomnú výmenu dát. Výhodou je, že systém nemá jediný bod zlyhania a nevyžaduje prevádzku a správu servera. Na druhú stranu sa zložitosť presúva na klienta, ktorý musí riešiť vyhľadávanie ostatných uzlov a konflikty pri súbežných zmenách tých istých dát.\cite{p2p_survey} Problémom je aj dostupnosť dát, nakoľko uzol vie získať aktuálne údaje len vtedy, keď je dostupný aspoň jeden ďalší uzol, ktorý ich má.\cite{faiz_data_2016}
 
 \subsection{API}
 % API, aplikačné programovacie rozhranie, je množina pravidiel a protokolov ktorá umožňuje aplikáciam vymieňať si dáta, vykonávať akcie, a interagovať dobre zdokumentovanými spôsobmi. 
@@ -408,7 +418,7 @@ Základné komponenty interakcie cez API:
 Voľba konkrétneho typu API závisí od požiadaviek na stavovosť, výkon a komplexnosť dátových štruktúr. Rozlišujeme nasledujúce hlavné prístupy:
 
 \begin{description}
-    \item[REST] predstavuje v súčasnosti najrozšírenejšiu architektúru pre webové služby. Jeho kľúčovou vlastnosťou je bezstavovosť (statelessness). To znamená, že každá požiadavka od klienta na server musí obsahovať všetky informácie potrebné na jej pochopenie a vybavenie (vrátane autentifikácie). Server neuchováva žiadne informácie o kontexte klienta medzi jednotlivými volaniami, čo zjednodušuje architektúru servera a zvyšuje škálovateľnosť systému.\cite{fielding_rest_2000}
+    \item[REST] predstavuje v súčasnosti najrozšírenejšiu architektúru pre webové služby. Jeho kľúčovou vlastnosťou je bezstavovosť (statelessness). To znamená, že každá požiadavka od klienta na server musí obsahovať všetky informácie potrebné na jej pochopenie a vybavenie (vrátane autentizácie). Server neuchováva žiadne informácie o kontexte klienta medzi jednotlivými volaniami, čo zjednodušuje architektúru servera a zvyšuje škálovateľnosť systému.\cite{fielding_rest_2000}
     
     \item[SOAP] je protokol zameraný na prístup k objektom a webovým službám prostredníctvom formátu XML. Na rozdiel od RESTu, ktorý je architektonickým štýlom, SOAP je striktne definovaný protokol. Správy majú tvar obálky s presne definovanou štruktúrou a jednotlivé operácie nie sú viazané na metódy protokolu HTTP, ale sú popísané v samostatnom popise služby. SOAP je zároveň nezávislý od prenosového protokolu, hoci sa najčastejšie implementuje nad HTTP. Je typický pre podnikové riešenia vyžadujúce formálnu štruktúru správ.\cite{soap12}
     
@@ -417,16 +427,18 @@ Voľba konkrétneho typu API závisí od požiadaviek na stavovosť, výkon a ko
     \item[gRPC] je rámec na volanie vzdialených procedúr, ktorý prenáša dáta binárne pomocou formátu Protocol Buffers. Rozhranie sa definuje v samostatnom súbore, z ktorého sa pre klienta aj server vygeneruje kód. Vďaka binárnemu formátu a prenosu nad protokolom HTTP/2 má nižšiu réžiu a kratší čas odozvy ako REST. Používa sa preto najmä na komunikáciu medzi službami na strane servera, menej už na komunikáciu s klientmi, nakoľko ho prehliadače priamo nepodporujú.\cite{grpc_docs}
 \end{description}
 
+Klientska aplikácia v tejto práci nevolá vlastné API, ale komunikuje so službami platformy Firebase prostredníctvom ich SDK. Tie však pod sebou stavajú práve na opísaných prístupoch. Firebase Authentication poskytuje svoje funkcie cez rozhranie REST a Cloud Firestore komunikuje so serverom cez gRPC, vďaka čomu dokáže udržiavať otvorené spojenie a doručovať zmeny dát v reálnom čase.\cite{firebase_auth,grpc_docs} Pochopenie týchto prístupov je preto potrebné aj pri riešení, ktoré ich priamo neprogramuje, napríklad pri odhade počtu požiadaviek alebo pri ladení správania bez pripojenia.
+
 \subsection{OAuth}
 OAuth je otvorený štandard na delegovanú autorizáciu. Umožňuje používateľovi povoliť aplikácii prístup k svojim údajom u inej služby bez toho, aby jej odovzdal svoje heslo. Namiesto hesla aplikácia dostane prístupový token, ktorý má obmedzenú platnosť a presne vymedzený rozsah oprávnení.
 
-Pre mobilné aplikácie sa odporúča takzvaný authorization code flow. Používateľ sa prihlasuje priamo na stránke poskytovateľa a aplikácia dostane najprv jednorazový kód, ktorý si až následne vymení za prístupový token. K heslu používateľa sa tak vôbec nedostane. Spolu s prístupovým tokenom sa vydáva aj obnovovací token, pomocou ktorého vie aplikácia získať nový prístupový token bez toho, aby sa používateľ musel prihlasovať znova.\cite{alahari_best_2023,weichbroth_mobile_2020}
+Pre mobilné aplikácie sa odporúča takzvaný authorization code flow. Používateľ sa prihlasuje priamo na stránke poskytovateľa a aplikácia dostane najprv jednorazový kód, ktorý si až následne vymení za prístupový token. K heslu používateľa sa tak vôbec nedostane. Spolu s prístupovým tokenom sa vydáva aj obnovovací token, pomocou ktorého vie aplikácia získať nový prístupový token bez toho, aby sa používateľ musel prihlasovať znova.\cite{rfc6749,rfc8252,weichbroth_mobile_2020}
 
 Samotný OAuth rieši len autorizáciu, teda udelenie prístupu k dátam. Na overenie totožnosti používateľa sa nad ním stavia nadstavba OpenID Connect, na ktorej fungujú aj bežné prihlasovania cez Google alebo Apple.\cite{fett_web_2017}
 
-Pre túto prácu je OAuth zaujímavý najmä preto, že umožňuje prihlásenie už existujúcim účtom. Používateľ si tak nemusí vytvárať a pamätať ďalšie heslo, čo je vzhľadom na vekové zloženie cieľovej skupiny výhoda. Konkrétnemu riešeniu prihlasovania sa venujem v rámci návrhu architektúry.
+Pre túto prácu je OAuth zaujímavý najmä preto, že umožňuje prihlásenie už existujúcim účtom. Používateľ si tak nemusí vytvárať a pamätať ďalšie heslo, čo je vzhľadom na vekové zloženie cieľovej skupiny výhoda. Služba Firebase Authentication, ktorú aplikácia využíva, prihlásenie cez poskytovateľov OAuth a OpenID Connect, napríklad Google alebo Apple, podporuje.\cite{firebase_auth} V prvej verzii aplikácie som sa však obmedzil na prihlásenie e-mailom a heslom a prihlásenie existujúcim účtom zaraďujem do budúceho vývoja.
 
-\subsection{Cloud computing}
+\subsection{Cloud computing}\label{sec:cloud}
 Cloud computing je model, ktorý umožňuje na požiadanie a cez sieť pristupovať k zdieľanej zásobe nastaviteľných výpočtových prostriedkov, teda k sieťam, serverom, úložisku aj hotovým aplikáciám. Tieto prostriedky je možné prideliť a opäť uvoľniť rýchlo a s minimálnou réžiou na strane poskytovateľa aj používateľa.\cite{nist_cloud,han_cloud_2011} Pre vývoj to znamená, že potrebný hardvér sa dá zaobstarať podľa aktuálnych potrieb softvérovej aplikácie a platí sa len za to, čo sa naozaj využije.
 
 \subsubsection{Typy služieb}
@@ -451,17 +463,17 @@ Backend ako služba (BaaS) predstavuje model cloudovej služby, v ktorom poskyto
 
 BaaS poskytuje prostredníctvom aplikačných rozhraní (API) a softvérových vývojových súprav (SDK) vopred nakonfigurované softvérové moduly pre kritické serverové funkcionality. Medzi štandardné komponenty BaaS platforiem patria:
 \begin{itemize}
-    \item Správa databáz: Abstraktná vrstva nad databázovým systémom umožňujúca ukladanie a dopytovanie dát bez nutnosti manuálnej konfigurácie schéma alebo servera.
-    \item Autentifikácia a autorizácia používateľov: Komplexné riešenie identity, správy relácií a zabezpečenia prístupu.
+    \item Správa databáz: Abstraktná vrstva nad databázovým systémom umožňujúca ukladanie a dopytovanie dát bez nutnosti manuálnej konfigurácie schémy alebo servera.
+    \item Autentizácia a autorizácia používateľov: Komplexné riešenie identity, správy relácií a zabezpečenia prístupu.
     \item Cloudové úložisko: Škálovateľný priestor pre ukladanie obsahu generovaného používateľmi.
     \item Push notifikácie a vzdialená aktualizácia: Mechanizmy pre asynchrónnu komunikáciu so zariadeniami, nevyhnutné najmä pre mobilné platformy.
     \item Hosting a výpočtová logika: Prevádzka klientskych aplikácií a prípadná integrácia vendor-špecifických služieb.
 \end{itemize}
-\cite{larcher_baasless_2024,jonas_berkeley_2019,baas}
+\cite{larcher_baasless_2024,jonas_berkeley_2019}
 
 \subsection{Webscraping}\label{webscraping}
 Web scraping je automatizovaný zber dát z webových stránok. V literatúre sa označuje aj ako web data extraction alebo web harvesting. Dáta sa pri ňom získavajú priamo z prezentačnej vrstvy webu, teda z dokumentov HTML. To znamená, že na ich získanie nie je potrebné rozhranie API na strane poskytovateľa. Web scraping je preto použiteľný aj vtedy, keď poskytovateľ žiadne rozhranie neponúka, prípadne keď je jeho použitie obmedzené kvótami alebo autorizáciou. Na druhú stranu je závislý od štruktúry stránky, ktorá sa môže kedykoľvek zmeniť.
-\cite{scraping}
+\cite{glez-pena_web_2014,mitchell_web_2024}
 
 V rámci svojej práce web scraping využívam na zber programovej ponuky SLSK. Organizácia ju zverejňuje len na svojich webových stránkach a v tlačených príručkách, takže iný spôsob automatizovaného získania týchto dát nie je k dispozícii.
 
@@ -472,10 +484,10 @@ Proces zberu dát sa delí na tri fázy:
     \item[Extrakcia] vyhľadá v prijatom dokumente konkrétne dátové prvky. Na ich lokalizáciu sa používajú dopyty XPath, selektory CSS alebo parsovacie knižnice.
     \item[Transformácia] prevedie získané údaje do štruktúrovaného formátu a uloží ich. Najčastejšie sa ukladajú do formátu CSV alebo JSON, prípadne do databázy SQL.
 \end{description}
-\cite{scraping, noauthor_web_nodate}
+\cite{glez-pena_web_2014,mitchell_web_2024}
 
 \subsubsection{Etické otázky ohľadom procesu webscraping}
-Pri automatizovanom zbere dát treba myslieť na záťaž, ktorú spôsobuje cieľovému serveru. Veľké množstvo požiadaviek odoslaných krátko po sebe môže server preťažiť a spôsobiť odopretie služby (DoS) ostatným používateľom. Z tohto dôvodu sa medzi jednotlivé požiadavky vkladá časové oneskorenie.
+Pri automatizovanom zbere dát treba myslieť na záťaž, ktorú spôsobuje cieľovému serveru. Veľké množstvo požiadaviek odoslaných krátko po sebe môže server preťažiť a spôsobiť odopretie služby (DoS) ostatným používateľom. Z tohto dôvodu sa počet požiadaviek obmedzuje, napríklad vkladaním časového oneskorenia medzi jednotlivé požiadavky alebo ich odosielaním postupne, bez súbežnosti.
 
-Prístupovú politiku pre automatizované nástroje definuje prevádzkovateľ servera v súbore robots.txt, ktorý popisuje štandard Robots Exclusion Standard. Súbor je umiestnený v koreňovom adresári stránky a vznikol v roku 1994 ako dohoda autorov webových robotov. Politika sa v ňom zapisuje pomocou poľa User-agent, ktoré určuje konkrétneho robota, a poľa Disallow, ktoré vymedzuje zakázané cesty. Dodržiavanie týchto pravidiel nie je technicky ani právne vynútiteľné, v praxi sa však považuje za etickú normu. Pri zbere dát z webových stránok SLSK som sa obsahom tohto súboru riadil.
-\cite{scraping}
+Prístupovú politiku pre automatizované nástroje definuje prevádzkovateľ servera v súbore robots.txt, ktorý popisuje štandard Robots Exclusion Standard. Súbor je umiestnený v koreňovom adresári stránky a vznikol v roku 1994 ako dohoda autorov webových robotov. Od roku 2022 je štandardizovaný ako RFC 9309. Politika sa v ňom zapisuje pomocou poľa User-agent, ktoré určuje konkrétneho robota, a poľa Disallow, ktoré vymedzuje zakázané cesty. Dodržiavanie týchto pravidiel nie je technicky ani právne vynútiteľné, v praxi sa však považuje za etickú normu. Pri zbere dát z webových stránok SLSK som sa obsahom tohto súboru riadil.
+\cite{noauthor_web_nodate,rfc9309,mitchell_web_2024}

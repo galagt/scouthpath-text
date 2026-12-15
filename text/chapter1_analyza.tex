@@ -1,12 +1,14 @@
 \chapter{Analýza}
 \begin{chapterabstract}
-    Táto kapitola opisuje aplikácie zaoberajúce sa podobnou tématikou v prostredí iných krajín a aktuálnej dostupnosti v prostredí SLSK. 
+    Táto kapitola analyzuje existujúce aplikácie s podobnou tematikou v zahraničí aj v prostredí SLSK. Na ich základe definuje prípady použitia, požiadavky a cieľovú skupinu aplikácie a volí typ klientskej aplikácie a spôsob prevádzky backendu.
 \end{chapterabstract}
 
 
 
 \section{Analýza podobných riešení}
-Celosvetovosť skautského hnutia dáva priestor na vznik viacerým organizáciam zaoberajúcich sa podobnou tématikou. Hľadanie už existujúcich riešení som realizoval vyhľadávaním na Google Play pre operačný systém android a na App Store pre iOS. Vyhľadávanie bolo pomocou kľúčových slov Scout Výsledkom  Jednou z najväčších organizácií v rámci hnutia je Boy Scouts of America. BSA obsahuje podobnú základnú ponuku ako SLSK v oblasti odboriek a najvyších programových ocenení. Na zobrazenie tejto ponuky existuje viacero aplikácií medzi inými Path to Eagle, ScoutChamp, TroopTrack, Campfire a Scouts App.
+Celosvetovosť skautského hnutia dáva priestor na vznik viacerých aplikácií zaoberajúcich sa podobnou tematikou. Existujúce riešenia som hľadal v obchodoch Google Play pre operačný systém Android a App Store pre iOS pomocou kľúčových slov Scout, Skaut a Scouting. Z výsledkov som vybral riešenia, ktoré pracujú s programom napredovania alebo so správou skautských jednotiek, a doplnil ich o systém TeePee, ktorý využíva Slovenský skauting.
+
+Väčšina nájdených riešení vznikla pre Boy Scouts of America, jednu z najväčších organizácií v rámci hnutia. BSA obsahuje podobnú základnú ponuku ako SLSK v oblasti odboriek a najvyšších programových ocenení. Na zobrazenie tejto ponuky existuje viacero aplikácií, medzi inými Path to Eagle, ScoutChamp, TroopTrack, Campfire a Scouts App.
 
 % https://play.google.com/store/apps/details?id=scoutsandguides.scouts_and_guides&hl=en
 % https://play.google.com/store/apps/details?id=com.newryscouts.scoutskills&hl=en
@@ -16,7 +18,7 @@ Celosvetovosť skautského hnutia dáva priestor na vznik viacerým organizácia
 % 
 
 \subsection{Path To Eagle}
-Path to Eagle je aplikácia na operačný systém iOS. Obsahom aplikácie je programová ponuka Scouting America. Aplikácia funguje čisto v offline prostredí a jediná možnosť na synchronizáciu postupu skautov je export progresu na jednom zariadení a import na druhom zariadení. Aplikácia umožňuje vytvorenie viacerých skautov a pre každého sledovať postup samostatne. Ku každému stupňnu napredovania v rámci programu Scoutig America poskytuje pre skauta checklist úloh ktoré musí splniť a umožňuje mu písať si k tomu vlastné poznámky. Ďalej aplikácia obsahuje zoznam odboriek ktoré môže skaut plniť. Ku každej odborke je následne dostupné pdf ktoré je výstrihom z knihy pre program Scouting America. Poslednou časťou sú kvízy ohľadom programu Scouting America, ktoré slúžia na overenie znalostí skauta ohľadom programu. 
+Path to Eagle je aplikácia na operačný systém iOS. Obsahom aplikácie je programová ponuka Scouting America. Aplikácia funguje čisto v offline prostredí a jediná možnosť na synchronizáciu postupu skautov je export progresu na jednom zariadení a import na druhom zariadení. Aplikácia umožňuje vytvorenie viacerých skautov a pre každého sledovať postup samostatne. Ku každému stupňu napredovania v rámci programu Scouting America poskytuje skautovi checklist úloh, ktoré musí splniť, a umožňuje mu písať si k nim vlastné poznámky. Ďalej aplikácia obsahuje zoznam odboriek, ktoré môže skaut plniť. Ku každej odborke je dostupné PDF, ktoré je výstrižkom z príručky programu Scouting America. Poslednou časťou sú kvízy, ktoré slúžia na overenie znalostí skauta o programe.
 
 \subsubsection{Výhody aplikácie}
 Medzi hlavné výhody aplikácie patrí intuitívne a minimalisticky spracovaný prehľad dostupných odboriek, ktorý používateľom výrazne uľahčuje orientáciu. Veľkým prínosom je taktiež plná offline dostupnosť programovej ponuky, vďaka čomu je aplikácia spoľahlivo použiteľná aj v podmienkach bez internetového pripojenia.
@@ -26,48 +28,85 @@ Napriek spomenutým výhodám má aplikácia niekoľko zásadných obmedzení. V
 \cite{path_to_eagle}
 
 \subsection{Scout Champ}
-Aplikácia Scout Champ má podobný charakter ako aplikácia Path To Eagle. Zhodné sú v cieľovom operačnom systéme a v obsahu programu ktoré ponúkajú. Okrem sledovania postupu jednotlivých členov však umožňuje aj zdieľanie progresu cez cloud. Progres však zdieľa spôsobo ktorým ho môže ktokoľvek s linkom prepísať bez žiadneho auditu alebo schvaľovania. Oproti aplikácii Path To Eagle sú odborky pretransformované taktiež do formy checklistu.
+Aplikácia Scout Champ má podobný charakter ako aplikácia Path To Eagle. Zhodné sú v cieľovom operačnom systéme a v obsahu programu, ktorý ponúkajú. Okrem sledovania postupu jednotlivých členov však umožňuje aj zdieľanie progresu cez cloud. Progres však zdieľa spôsobom, ktorým ho môže ktokoľvek s odkazom prepísať bez akéhokoľvek auditu alebo schvaľovania. Oproti aplikácii Path To Eagle sú odborky pretransformované taktiež do formy checklistu.
 
 \subsubsection{Výhody aplikácie}
 Medzi ďalšie kľúčové výhody patrí cloudová synchronizácia progresu. Samotné podmienky na získanie odboriek sú navyše spracované do podoby interaktívneho checklistu, čo výrazne zjednodušuje sledovanie plnenia úloh.
 
 \subsubsection{Nevýhody aplikácie}
-Zásadným obmedzením systému je chýbajúca podpora pre súčasné sledovanie pokroku viacerých členov družiny. Nastavenie zdieľania progresu navyše nepočítá s tým, že by aplikáciu v rovnakom čase aktívne používal skaut aj jeho radca. Čo sa týka samotnej náplne, aplikácia neobsahuje slovenský program SLSK. Celkovú cieľovú skupinu výrazne zužuje aj jej exkluzivita pre platformu iOS.
+Zásadným obmedzením systému je chýbajúca podpora pre súčasné sledovanie pokroku viacerých členov družiny. Nastavenie zdieľania progresu navyše nepočíta s tým, že by aplikáciu v rovnakom čase aktívne používal skaut aj jeho radca. Čo sa týka samotnej náplne, aplikácia neobsahuje slovenský program SLSK. Celkovú cieľovú skupinu výrazne zužuje aj jej exkluzivita pre platformu iOS.
 \cite{scout_champ}
 
 \subsection{TroopTrack}
-TroopTrack je informačný systém pre skautské zbory. Aplikácia obsahuje viacero oblastí využitia, ako sú sledovanie progresu jednotlivých členov, organizácia udalostí, správa majetku a komunikáciu. Na tieto účely existuje komplexná správa členov s používateľskými účtami od mladistvých skautov, cez rodičov až po vedúcich zboru. 
+TroopTrack je informačný systém pre skautské zbory. Aplikácia obsahuje viacero oblastí využitia, ako sú sledovanie progresu jednotlivých členov, organizácia udalostí, správa majetku a komunikáciu. Na tieto účely existuje komplexná správa členov s používateľskými účtami od mladistvých skautov, cez rodičov až po vedúcich zboru.
 \cite{trooptrack}
+
+\subsubsection{Výhody aplikácie}
+Hlavnou výhodou je komplexnosť systému, ktorý pokrýva program aj organizáciu zboru na jednom mieste. Rozlíšenie účtov skautov, rodičov a vedúcich umožňuje každej skupine pristupovať k údajom podľa jej roly.
+
+\subsubsection{Nevýhody aplikácie}
+Systém je určený pre celý zbor, takže jeho nasadenie predpokladá zapojenie celého zboru a priebežnú správu jeho štruktúry. Program SLSK neobsahuje.
 
 \subsection{Campfire}
 Campfire je informačný systém s primárnou podporou pre Scouting America. Systém obsahuje správu členov, organizáciu udalostí a komunikáciu na štýl emailu v rámci systému. Ďalej umožňuje ukladanie fotiek. 
 
-Sledovanie programu členov je umožnené na zborovej úrovni avšak neobsahuje program SLSK. 
+Sledovanie programu členov je umožnené na zborovej úrovni, avšak systém neobsahuje program SLSK.
 \cite{campfire}
 
-\subsection{Scouts App}
-Scouts App je webová aplikácia určená pre prehľadné organizovanie skautského zboru. Apikácia poskytuje organizovanie udalostí spolu s prihlasovaním sa členov na tieto udalosti. Ďallej obashuje progres členov v rámci programovej štruktúry BSA.
+\subsubsection{Výhody aplikácie}
+Výhodou je spojenie sledovania programu so správou členov, udalosťami a komunikáciou v jednom systéme.
 
-Aplikácia je rozdelená na dve časti, prvá je určená pre bežných používateľol ako sú skauti, rodičia a vedúci zboru. Druhá časť obsahuje administratávne nástroje pre administrátorov a umožňuje im správu zboru.
+\subsubsection{Nevýhody aplikácie}
+Sledovanie programu prebieha na úrovni zboru, nie družiny, a systém neobsahuje program SLSK.
+
+\subsection{Scouts App}
+Scouts App je webová aplikácia určená na prehľadné organizovanie skautského zboru. Aplikácia umožňuje organizovanie udalostí spolu s prihlasovaním členov na tieto udalosti. Ďalej obsahuje progres členov v rámci programovej štruktúry BSA.
+
+Aplikácia je rozdelená na dve časti. Prvá je určená pre bežných používateľov, ako sú skauti, rodičia a vedúci zboru. Druhá obsahuje administrátorské nástroje a umožňuje správu zboru.
 \cite{scouts_app}
 
+\subsubsection{Výhody aplikácie}
+Výhodou je oddelenie bežnej a administrátorskej časti, vďaka ktorému majú používatelia prístup iba k funkciám zodpovedajúcim ich role. Spojenie udalostí s progresom členov poskytuje vedúcim prehľad o zbore na jednom mieste.
+
+\subsubsection{Nevýhody aplikácie}
+Keďže ide o webovú aplikáciu, jej používanie je viazané na internetové pripojenie. Program SLSK neobsahuje a aplikácia je rovnako ako TroopTrack určená pre celý zbor.
+
 \subsection{TeePee}
-Tee-pee je webový inforamčný systém využívaný Slovenským skautingom. Systém je zameraný na neziskové organizácie, na organizáciu ich členskej základne.\cite{tee-pee}
+Tee-pee je webový informačný systém využívaný Slovenským skautingom. Systém je zameraný na neziskové organizácie, na organizáciu ich členskej základne.\cite{tee-pee}
 
 Hlavnou funkcionálnou náplňou Tee-pee je rozsiahla možnosť nastavení organizácie, online prihlášky a registrácia do organizácie, reporty dát, účty pre rodičov neplnoletých členov a organizáciu podujatí.\cite{tee-pee-funkcionality}
 
 Konfigurácia systému Tee-pee pre slovenský skauting obsahuje jednotlivé prvky SLSK na povrchnej úrovni, t.j. výčet všetkých častí avšak bez hlbšej granularity. Tento systém umožňuje mať prehľad kto má splnené ktoré odborky, výzvy alebo napredovanie avšak nezobrazuje progres v rámci nich.
 
-\subsubsection{Výhody}
+\subsubsection{Výhody aplikácie}
 Veľkou výhodou tohto systému je do istej miery obsiahnutá programová ponuka SLSK. Veľkou výhodou je taktiež veľká používateľská základňa z radov členov SLSK, ktorí aktívne využívajú Tee-pee pri ich dobrovoľníckych aktivitách. 
 
-\subsection{Nevýhody}
-Systém obsahuje program SLSK veľmi povrchne a neumožňuje sledovanie progresu v rámci jednotlivých častí progamu. Ďalšou nevýhodou je obmedzená dostupnosť systému ktorá je naviazaná na internetové pripojenie nakoľko sa jedná o webový systém.
+\subsubsection{Nevýhody aplikácie}
+Systém obsahuje program SLSK veľmi povrchne a neumožňuje sledovanie progresu v rámci jednotlivých častí programu. Ďalšou nevýhodou je obmedzená dostupnosť systému, ktorá je naviazaná na internetové pripojenie nakoľko sa jedná o webový systém.
 
 \subsection{Zhrnutie konkurencie}
-Na základe analýzy konkurencie som dospel k záveru že neexistuje žiadna aplikácia ktorá by obsahovala program SLSK okrem oficiálnych webových stránok slovenského skautingu. Aplikácie pracujú s rôznymi organizačnými zložkami v rámci skautingu, od aplikácií určených výhradne pre jednotlivcov, cez menšie skupiny až po celé zbory, avšak žiadna z nich nepodporuje skupiny s rôznymi úrovňami oprávnení.
+Porovnanie analyzovaných riešení podľa vlastností dôležitých pre túto prácu je v tabuľke \ref{tab:konkurencia}.
 
-Ohľadom dizajnu aplikácií, všetky analyzované aplikácie obsahovali čo najmenej textu na miestach kde to nebolo potrebné a snažili sa čo najviac využiť zaužívané obrázky z prostredia skautingu. Všetky analyzované aplikácie obsahovali nejakú formu vizualizácie progresu, či už v podobe grafov, alebo v podobe checklistov.
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{|l|*{6}{p{1.3cm}|}}
+        \hline
+        \textbf{Riešenie} & \textbf{\hspace{0pt}Plat\-forma} & \textbf{Program SLSK} & \textbf{Viac členov} & \textbf{\hspace{0pt}Synchro\-nizácia} & \textbf{Roly} & \textbf{Offline} \\ \hline
+        Path to Eagle & iOS & nie & áno & nie & nie & áno \\ \hline
+        Scout Champ & iOS & nie & nie & áno & nie & -- \\ \hline
+        TroopTrack & IS & nie & áno & áno & áno & -- \\ \hline
+        Campfire & IS & nie & áno & áno & -- & -- \\ \hline
+        Scouts App & web & nie & áno & áno & áno & -- \\ \hline
+        TeePee & web & povrchne & áno & áno & áno & nie \\ \hline
+    \end{tabular}
+    \caption{Porovnanie analyzovaných riešení (IS -- informačný systém, -- -- vlastnosť nebola zistená)}
+    \label{tab:konkurencia}
+\end{table}
+
+Na základe analýzy konkurencie som dospel k záveru, že okrem oficiálnych webových stránok Slovenského skautingu neexistuje aplikácia, ktorá by obsahovala program SLSK na úrovni jednotlivých úloh. TeePee obsahuje iba jeho povrchný výčet. Aplikácie pracujú s rôznymi organizačnými zložkami v rámci skautingu, od aplikácií určených výhradne pre jednotlivcov, cez menšie skupiny až po celé zbory. Systémy s rolami, ako TroopTrack alebo Scouts App, sú však určené pre celý zbor a predpokladajú jeho zapojenie a správu. Žiadne z riešení nespája program SLSK s rolami na úrovni družiny, v ktorej by radca schvaľoval úlohy splnené jej členmi.
+
+Z hľadiska dizajnu obsahovali všetky analyzované aplikácie čo najmenej textu na miestach, kde to nebolo potrebné, a snažili sa čo najviac využiť zaužívané obrázky z prostredia skautingu. Všetky analyzované aplikácie obsahovali nejakú formu vizualizácie progresu, či už v podobe grafov, alebo v podobe checklistov.
 
 \section{Prípady použitia}
 
@@ -78,6 +117,7 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
     \begin{itemize}
         \item Popis: Používateľ si vytvorí nový účet alebo sa prihlási existujúcimi prihlasovacími údajmi.
         \item Aktér: Skaut, Radca
+        \item Požiadavky: \ref{req:registration}, \ref{req:login}, \ref{req:forgotten-pass}
         \item Scenár:
         \begin{enumerate}
             \item Používateľ otvorí prihlasovací formulár.
@@ -91,6 +131,7 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
     \begin{itemize}
         \item Popis: Skaut sa pripojí do družiny pomocou jedinečného kódu alebo QR kódu.
         \item Aktér: Skaut
+        \item Požiadavky: \ref{req:join-group-member}, \ref{req:join-link}
         \item Scenár:
         \begin{enumerate}
             \item Používateľ otvorí sekciu pridania do družiny.
@@ -104,6 +145,7 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
     \begin{itemize}
         \item Popis: Používateľ si prezerá dostupné body programu a odborky, ktoré môže označiť na sledovanie alebo splnenie.
         \item Aktér: Skaut
+        \item Požiadavky: \ref{req:program}, \ref{req:start-program}, \ref{req:track-task}, \ref{req:guest}
         \item Scenár:
         \begin{enumerate}
             \item Používateľ otvorí zoznam programových bodov a odboriek.
@@ -117,6 +159,7 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
     \begin{itemize}
         \item Popis: Skaut označí úlohu za dokončenú a systém zaznamená postup. Ak je potrebné, žiada schválenie radcu.
         \item Aktér: Skaut
+        \item Požiadavky: \ref{req:track-task}, \ref{req:track-progress}, \ref{req:confirmation}
         \item Scenár:
         \begin{enumerate}
             \item Používateľ označí úlohu ako dokončenú.
@@ -130,6 +173,7 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
     \begin{itemize}
         \item Popis: Používateľ spravuje svoje členstvo vo viacerých družinách a prepína medzi nimi.
         \item Aktér: Skaut, Radca
+        \item Požiadavky: \ref{req:multi-group}
         \item Scenár:
         \begin{enumerate}
             \item Používateľ otvorí prehľad svojich družín.
@@ -143,6 +187,7 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
     \begin{itemize}
         \item Popis: Radca vytvorí novú družinu a získa kódy a QR kód na pridanie členov a ďalších radcov.
         \item Aktér: Radca
+        \item Požiadavky: \ref{req:join-group-member}, \ref{req:join-group-leader}, \ref{req:security}
         \item Scenár:
         \begin{enumerate}
             \item Radca vyberie možnosť vytvoriť družinu.
@@ -156,6 +201,7 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
     \begin{itemize}
         \item Popis: Radca zdieľa kód družiny spolu s QR kódom, aby sa skauti mohli jednoduchšie pridať.
         \item Aktér: Radca
+        \item Požiadavky: \ref{req:join-group-member}, \ref{req:join-link}
         \item Scenár:
         \begin{enumerate}
             \item Radca otvorí stránku s detailmi družiny.
@@ -169,6 +215,7 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
     \begin{itemize}
         \item Popis: Radca spravuje členov svojej družiny, kontroluje ich progres a schvaľuje dokončené úlohy.
         \item Aktér: Radca
+        \item Požiadavky: \ref{req:member-management}, \ref{req:confirmation}, \ref{req:leader-points}
         \item Scenár:
         \begin{enumerate}
             \item Radca otvorí zoznam členov družiny.
@@ -178,10 +225,11 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
         \end{enumerate}
     \end{itemize}
 
-    \item \textbf{UC-9 Zasielanie prehľadu progresu}
+    \item \textbf{UC-9 Export prehľadu progresu}
     \begin{itemize}
         \item Popis: Radca vygeneruje prehľad progresu svojej družiny a uloží ho do zariadenia.
         \item Aktér: Radca
+        \item Požiadavky: \ref{req:report}
         \item Scenár:
         \begin{enumerate}
             \item Radca otvorí prehľad progresu družiny.
@@ -195,6 +243,7 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
     \begin{itemize}
         \item Popis: Radca môže hromadne označiť úlohy ako splnené pre vybraných členov družiny.
         \item Aktér: Radca
+        \item Požiadavky: \ref{req:mass-completion}
         \item Scenár:
         \begin{enumerate}
             \item Radca vyberie skupinu členov alebo konkrétne úlohy.
@@ -207,6 +256,7 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
     \begin{itemize}
         \item Popis: Radca vytvorí virtuálneho člena družiny, ktorý umožní evidenciu progresu bez prístupu do aplikácie.
         \item Aktér: Radca
+        \item Požiadavky: \ref{req:virtual-member}
         \item Scenár:
         \begin{enumerate}
             \item Radca vyberie možnosť vytvoriť virtuálneho člena.
@@ -215,23 +265,16 @@ Prípady použitia popisujú hlavné interakcie medzi používateľmi aplikácie
             \item Radca môže sledovať progres virtuálneho člena.
         \end{enumerate}
     \end{itemize}
-
-    \item \textbf{UC-12 Správa programového obsahu}
-    \begin{itemize}
-        \item Popis: Programový vedúci spravuje obsah vzdelávacieho programu, ktorý je následne dostupný skautom a radcom.
-        \item Aktér: Programový vedúci
-        \item Scenár:
-        \begin{enumerate}
-            \item Programový vedúci otvorí administráciu programového obsahu.
-            \item Vytvorí, upraví alebo odstráni časť programu.
-            \item Systém aktualizuje dostupné body programu.
-            \item Skauti a radcovia vidia zmeny v ponuke programu.
-        \end{enumerate}
-    \end{itemize}
 \end{enumerate}
 
+Správu programového obsahu cez administráciu priamo v aplikácii som do prípadov použitia nezaradil. Obsah programu v prvej verzii spravuje autor aplikácie prostredníctvom repozitára obsahu (\ref{req:content-update}) a administrácia pre programových vedúcich SLSK zostáva súčasťou budúceho vývoja.
+
 \section{Zber požiadaviek}
-Zber požiadaviek bol realizovaný komunikáciou s ústredím Slovenského skautingu a zborovými vedúcimi.
+Zber požiadaviek prebiehal dvoma spôsobmi. Prvým bola písomná komunikácia s ústredím Slovenského skautingu. Na základe e-mailu, v ktorom som predstavil zámer aplikácie, mi ústredie zaslalo zoznam funkcií, ktoré by podľa neho mala aplikácia obsahovať. Tento zoznam reprezentuje pohľad organizácie, ktorá program vytvára a zodpovedá zaň.
+
+Druhým spôsobom boli neštruktúrované rozhovory so zborovým vedúcim, ktoré prebiehali osobne alebo formou videohovoru. Rozhovory dopĺňali pohľad ústredia o skúsenosti z každodennej práce s družinami, napríklad o to, ako radcovia v praxi evidujú plnenie úloh alebo ako často majú členovia družiny k dispozícii vlastný telefón. Z rozhovorov neexistuje zvukový ani písomný záznam, ich výsledky som priebežne premietal do zoznamu požiadaviek.
+
+Požiadavky z oboch zdrojov som následne zjednotil, kategorizoval podľa FURPS a priradil im prioritu podľa MoSCoW. Počas vývoja sa zoznam ďalej spresňoval na základe spätnej väzby z používateľského testovania, čo zodpovedá zvolenej prototypovej metóde.
 
 \subsection{Požiadavky}
 Zber požiadaviek zahŕňal funkčné aj nefunkčné aspekty systému. Nasledujúca sada požiadaviek reflektuje hlavné potreby používateľov aj očakávania z hľadiska spoľahlivosti, bezpečnosti a použiteľnosti.
@@ -241,7 +284,7 @@ Zber požiadaviek zahŕňal funkčné aj nefunkčné aspekty systému. Nasleduj�
 
 \newcommand{\requirement}[5]{
     \item \label{#1} \textbf{#2}\\
-    FURPS+: #3\\
+    FURPS: #3\\
     MoSCoW: #4\\
     #5
 }
@@ -252,23 +295,35 @@ Zber požiadaviek zahŕňal funkčné aj nefunkčné aspekty systému. Nasleduj�
     \requirement{req:forgotten-pass}{Obnovenie zabudnutého hesla}{Funkčný}{M}{Používateľ môže obnoviť zabudnuté heslo pomocou e-mailu.}
     \requirement{req:join-group-member}{Pripojenie do družiny ako člen}{Funkčný}{M}{Skaut sa môže pridať do družiny ako člen pomocou jedinečného kódu alebo QR kódu generovaného radcom.}
     \requirement{req:join-group-leader}{Pripojenie do družiny ako radca}{Funkčný}{M}{Radca sa môže pridať do družiny ako radca pomocou jedinečného kódu generovaného radcom, tento kód je schovateľný.}
-    \requirement{req:member-management}{Správa členov družiny}{Funkčný}{M}{Radca vidí zoznam členov svojej družiny, ich pokrok a môže prípadne odstrániť členov z družiny.}
+    \requirement{req:member-management}{Správa členov družiny}{Funkčný}{M}{Radca vidí zoznam členov svojej družiny a ich pokrok a môže členov z družiny odstrániť.}
     \requirement{req:program}{Prezeranie programovej ponuky}{Funkčný}{M}{Používateľ si môže prezrieť všetky dostupné programové úlohy a odborky v aktuálnom programe.}
-    \requirement{req:wishlist}{Wishlist programových bodov}{Funkčný}{C}{Používateľ si môže označiť body programu, ktoré chce sledovať alebo dokončiť neskôr.}
     \requirement{req:start-program}{Začatie programu / úlohy}{Funkčný}{M}{Používateľ môže spustiť vybranú úlohu alebo časť programu, čím sa začne jej sledovanie.}
     \requirement{req:track-task}{Sledovanie úlohy}{Funkčný}{M}{Sledované úlohy sa zobrazia v samostatnej sekcii, kde používateľ môže buď prestať sledovať úlohu, alebo ju označiť ako splnenú.}
     \requirement{req:track-progress}{Sledovanie progresu}{Funkčný}{M}{Aplikácia eviduje dokončené body programu a priebežný progres používateľa aj družiny.}
     \requirement{req:confirmation}{Schvaľovanie splnenia úloh}{Funkčný}{M}{Radca môže schváliť alebo zamietnuť dokončenie úlohy zaslané skautom.}
-    \requirement{req:report}{Report družiny}{Funkčný}{S}{Radca môže vygenerovať prehľad progresu družiny.}
-    \requirement{req:multi-group}{Účasť vo viacerých družinách}{Funkčný}{M}{Používateľ sa môže zaregistrovať do viacerých družin a spravovať svoje členstvo v každej z nich.}
-    \requirement{req:virtual-member}{Vytvorenie virtuálneho člena}{Funkčný}{M}{Používateľ môže vytvoriť virtuálneho člena družiny aby mohol sledovať progres daného člena.}
-    \requirement{req:notifications}{Notifikácie a upozornenia}{Použiteľnosť}{S}{Aplikácia upozorní skauta, ak sa pokúsi začať červený stupeň odborky bez dokončenia potrebného zeleného stupňa.}
-    \requirement{req:challenges}{Zobrazenie výziev a oznámení}{Použiteľnosť}{S}{Používateľ môže vidieť aktuálne výzvy, oznámenia alebo odporúčania pre ďalší postup v programe.}
+    \requirement{req:mass-completion}{Hromadné splnenie úloh}{Funkčný}{S}{Radca môže naraz označiť vybrané úlohy ako splnené pre viacerých vybraných členov družiny, napríklad keď úlohu plnila celá družina na stretnutí.}
+    \requirement{req:report}{Report družiny}{Funkčný}{S}{Radca môže vygenerovať prehľad progresu zvolených členov družiny vo zvolených úlohách a exportovať ho do tabuľky vo formáte XLSX.}
+    \requirement{req:multi-group}{Účasť vo viacerých družinách}{Funkčný}{M}{Používateľ sa môže zaregistrovať do viacerých družín a spravovať svoje členstvo v každej z nich.}
+    \requirement{req:virtual-member}{Vytvorenie virtuálneho člena}{Funkčný}{M}{Radca môže vytvoriť virtuálneho člena družiny, aby mohol sledovať progres člena, ktorý aplikáciu nepoužíva.}
+    \requirement{req:guest}{Hosťovský režim}{Funkčný}{S}{Programovú ponuku si môže prezrieť aj používateľ bez účtu. Sledovanie úloh a družinové funkcie sú dostupné až po prihlásení.}
+    \requirement{req:join-link}{Pridanie do družiny cez odkaz}{Funkčný}{S}{QR kód družiny obsahuje webový odkaz, ktorý po naskenovaní bežným fotoaparátom telefónu otvorí aplikáciu priamo na pridaní do družiny. Ak aplikácia nie je nainštalovaná, odkaz vedie na jej stiahnutie.}
+    \requirement{req:delete-account}{Zmazanie účtu}{Funkčný}{M}{Používateľ môže priamo v aplikácii zmazať svoj účet spolu so všetkými osobnými údajmi. Záznam o členstve v družine zostane radcovi zachovaný, no bez mena a e-mailu.}
+    \requirement{req:horizon}{Evidencia aktivít Rangerského horizontu}{Funkčný}{S}{Ranger si môže k jednotlivým kapitolám Rangerského horizontu zapisovať vykonané aktivity a zvoliť si voliteľnú tému časti.}
+    \requirement{req:leader-points}{Body udeľované radcom}{Funkčný}{S}{Pri úlohách, ktorých bodové ohodnotenie nie je pevne dané, určí počet bodov radca pri schválení úlohy.}
+    \requirement{req:content-update}{Aktualizácia programu bez novej verzie aplikácie}{Podporovateľnosť}{S}{Zmenu programovej ponuky je možné doručiť do aplikácie bez vydania novej verzie v obchode s aplikáciami. Aplikácia novší obsah stiahne na pozadí a pred použitím overí jeho úplnosť.}
+    \requirement{req:forced-update}{Vynútená aktualizácia aplikácie}{Podporovateľnosť}{S}{Správca môže určiť najstaršiu podporovanú verziu aplikácie. Staršia verzia zobrazí výzvu na aktualizáciu a ďalej sa nedá používať.}
+    \requirement{req:security}{Ochrana údajov družiny}{Spoľahlivosť}{M}{Údaje o členoch a ich progrese vidia iba členovia danej družiny. Kódy na pridanie do družiny nie je možné uhádnuť ani zistiť vypísaním databázy.}
+    \requirement{req:error-reporting}{Hlásenie chýb}{Podporovateľnosť}{S}{Chyby, ktoré nastanú u používateľov, sa zaznamenávajú do služby na hlásenie chýb, aby ich bolo možné opraviť aj bez spätnej väzby od používateľa.}
+    \requirement{req:notifications}{Upozornenie na chýbajúci zelený stupeň}{Použiteľnosť}{S}{Aplikácia upozorní skauta, ak sa pokúsi začať červený stupeň odborky bez dokončenia potrebného zeleného stupňa.}
+    \requirement{req:challenges}{Prehľad výziev}{Použiteľnosť}{S}{Používateľ si môže zobraziť výzvy dostupné pre jednotlivé vekové kategórie spolu s podmienkami ich splnenia.}
     \requirement{req:offline}{Offline dostupnosť údajov}{Spoľahlivosť}{S}{Aplikácia umožňuje prístup k posledným synchronizovaným dátam aj bez dostupného internetu.}
-    \requirement{req:synchronization}{Synchronizácia so serverom}{Spoľahlsivosť}{M}{Údaje používateľa sa synchronizujú s centrálnou databázou cez zabezpečené pripojenie.}
-    \requirement{req:speed}{Rýchlosť odozvy}{Výkon}{S}{Aplikácia poskytuje odpoveď na používateľské akcie do 2 sekúnd v bežných podmienkach.}
-    \requirement{req:cost}{Prevádzkové náklady}{Údržba}{S}{Aplikácia má nízke prevádzkové náklady na údržbu a správu.}
+    \requirement{req:synchronization}{Synchronizácia so serverom}{Spoľahlivosť}{M}{Údaje používateľa sa synchronizujú s centrálnou databázou cez zabezpečené pripojenie.}
+    \requirement{req:performance}{Zobrazenie programu bez čakania na sieť}{Výkon}{S}{Programová ponuka sa po spustení aplikácie zobrazí bez čakania na odpoveď servera, pretože je uložená priamo v zariadení. Pomalé ani chýbajúce pripojenie jej prehliadanie nespomalí.}
+    \requirement{req:cost}{Prevádzkové náklady}{Podporovateľnosť}{S}{Prevádzka backendu v počiatočnom období nevyžaduje pravidelné platby ani správu vlastného servera. Poplatky za vývojárske účty v obchodoch s aplikáciami a za doménu do tejto požiadavky nezahŕňam, pretože nesúvisia s prevádzkou backendu.}
+    \requirement{req:vlcia-stopa}{Program Vlčia stopa}{Funkčný}{C}{Aplikácia môže obsahovať aj program Vlčej stopy pre vekovú kategóriu 7 až 10 rokov. V prvej verzii aplikácie tento program zahrnutý nie je.}
 \end{requirements}
+
+Do kategórie \emph{won't have} som zaradil funkcie, ktoré aplikácia zámerne obsahovať nebude: program Janík a Grétka a Roverský svet z dôvodov uvedených v teoretickej časti, hierarchiu zborov a oddielov s centrálnym overovaním radcov (sekcia \ref{sec:druziny_vs_skauting}) a pridávanie členov do družiny podľa e-mailu, ktoré by sprístupnilo e-mailové adresy ostatných používateľov (sekcia \ref{sec:mockup_zmeny}).
 
 \newcommand{\persona}[7]{%
     \begin{tcolorbox}[
@@ -294,7 +349,7 @@ Zber požiadaviek zahŕňal funkčné aj nefunkčné aspekty systému. Nasleduj�
 }
 
 \section{Cieľová skupina aplikácie}
-Na základe rozhovorov so zákazníkom a na základe lepšiemu porozumeniu cieľového používateľa aplikácie som dospel ku definovaní nasledujúcich persón podľa časti \ref{persony}. 
+Na základe rozhovorov so zákazníkom a pre lepšie porozumenie cieľovému používateľovi aplikácie som definoval nasledujúce persóny podľa sekcie \ref{persony}.
 
 Persóny pre skautov
 
@@ -302,8 +357,8 @@ Persóny pre skautov
 {Peťo (skautská prezývka Monster)}
 {12}
 {Muž}
-{skauting, astrológia, futbal}
-{Peťa zobudú mama o 6:45, naraňajkuje sa a pripraví sa do školy, podľa toho ktorý je deň v týždni tak si zbalí aj veci na skauting alebo na futbal. Do školy chodí autobusom 4 zástavky, nakoľko si rád prispí. Po vyučovaní ide buď na skautský krúžok, alebo v dni keď má tréning tak sa zvykne prejsť na ihrisko ktoré je 500 metrov od školy. Po skončení poškolských aktivít sa prejde pešo domov, kde si zloží svoje veci. Keď má voľno tak sa zvykne stretnúť s kamrátmi a vyrazia do prírody, kde rád zostáva aj po zotmení aby mohol pozorovať hviezdy, z tohto dôvodu mu rodičia darovali telefón aby sa mohol ozvať a nebáli sa o neho.}
+{skauting, astronómia, futbal}
+{Peťa zobudú mama o 6:45, naraňajkuje sa a pripraví sa do školy, podľa toho ktorý je deň v týždni tak si zbalí aj veci na skauting alebo na futbal. Do školy chodí autobusom 4 zástavky, nakoľko si rád prispí. Po vyučovaní ide buď na skautský krúžok, alebo v dni keď má tréning tak sa zvykne prejsť na ihrisko ktoré je 500 metrov od školy. Po skončení poškolských aktivít sa prejde pešo domov, kde si zloží svoje veci. Keď má voľno tak sa zvykne stretnúť s kamarátmi a vyrazia do prírody, kde rád zostáva aj po zotmení aby mohol pozorovať hviezdy, z tohto dôvodu mu rodičia darovali telefón aby sa mohol ozvať a nebáli sa o neho.}
 {Peťo chodí na základnú školu, v prvom ročníku sa prihlásil na futbal. Časom zistil že ho láka príroda a najmä hviezdy. V druhom ročníku si všimol na nástenke plagát na pridanie sa do skautského zboru. Už na prvej schôdzke spoznal super ľudí medzi ktorými sa cítil príjemne. Potom prišli prvé výlety a prvý letný tábor.}
 
 \persona{Persóna B}
@@ -348,33 +403,54 @@ Persóny pre radcov/vedúcich
 {Peter študuje informatiku a miluje dáta, grafy a štruktúru. Každú minútu svojho dňa má naplánovanú v kalendári. Po škole analyzuje efektivitu svojich aktivít. Keď príde na skautské stretnutie, vyžaduje od všetkých stopercentnú dochádzku a zápisy. Chcel by, aby aplikácia sledovala presný čas strávený na schôdzkach, automaticky posielala upozornenia rodičom, keď dieťa tri týždne nesplní žiadnu úlohu, a generovala zložité reporty.}
 {Peter pomáha s administratívou v zbore. Má pocit, že skauting je príliš chaotický a chcel by ho premeniť na fungujúcu korporáciu s jasnými KPI (ukazovateľmi výkonu). Nerozumie tomu, že pre deti je to hlavne hra a dobrodružstvo, a preto tlačí na funkcie aplikácie, ktoré by decká len zbytočne demotivovali a stresovali.}
 
-\section{Potreby backendu}
-Na základe požiadavkov vyplývajú nasledujúce funkcionality ktoré sú vyžadované od prípadného backendu. Medzi ne patrí potreba autentizácia a autorizácie používateľov, synchornizácia dát používateľov cez centrálnu databázu.
+\section{Voľba typu klientskej aplikácie}\label{sec:volba_klienta}
+Zadanie práce počíta s vytvorením progresívnej webovej aplikácie. Pred návrhom som preto overil, či tento typ klienta vyhovuje požiadavkám a cieľovej skupine, alebo je vhodnejšie iné riešenie.
 
-Backend musí podporovať škálovateľnosť, aby zvládal nápor až do 10 000 potencoiálnych používateľov, čo je cieľ SLSK do roku 2030 \cite{noauthor_vyrocna_nodate}. Zároveň musí poskytovat vysokú dostupnosť, aby používatelia mohli kedykoľvek pristupovat k svojim dátam a synchronizovat ich.
+Prvým dôvodom je dostupnosť aplikácie pre cieľovú skupinu. Skauti aj radcovia používajú pri skautskej činnosti takmer výlučne mobilné telefóny a aplikácie si vyhľadávajú a inštalujú z obchodov Google Play a App Store. PWA sa v obchode nenachádza a jej pridanie na plochu cez prehliadač je krok, ktorý väčšina používateľov, najmä tých mladších, nepozná (sekcia \ref{sec:pwa}). Aplikácia nainštalovaná z obchodu je tak pre cieľovú skupinu lepšie dostupná ako webová stránka, ktorú si treba pamätať alebo uložiť.
 
-\section{Ne-cloudové riešenie}
-Klasické umiestnenie backendu na vlastný server vyžaduje vysokú počiatočnú investíciu, takáto investícia je nevhodná pre dobrovoľnícku neziskovú organizáciu. Zároveň by neumožňovala rýchlu odozvu na počet aktívnych používateľov.
+Druhým dôvodom je požiadavka na jednoduché pridanie do družiny \ref{req:join-group-member}. Pridanie pomocou QR kódu vyžaduje spoľahlivý prístup k fotoaparátu zariadenia. Natívna aplikácia k nemu pristupuje priamo cez rozhrania operačného systému, zatiaľ čo PWA je odkázaná na podporu v konkrétnom prehliadači. Natívna aplikácia zároveň umožňuje, aby sa odkaz z QR kódu naskenovaného bežným fotoaparátom telefónu otvoril priamo v aplikácii. Pri PWA to nie je podporované na všetkých platformách a na iOS sa takýto odkaz otvorí v prehliadači.
 
+Z týchto dôvodov som sa rozhodol pre framework Flutter. Ten z jednej kódovej základne zostaví natívne aplikácie pre Android aj iOS, ktoré lepšie využívajú prostriedky zariadenia, napríklad fotoaparát. Z rovnakého kódu zároveň dokáže zostaviť aj webovú aplikáciu, ktorú je možné nasadiť ako PWA.\cite{flutter_docs} Voľba Flutteru tak možnosť PWA nevylučuje, ale ponecháva ju ako doplnkový spôsob distribúcie, napríklad pre používateľov na počítači.
 
-\section{Cloudové riešenie backendu}
-Umiestnenie backendu pre aplikáciu do cloudu by umožnilo adekvátnejšie využívanie prostriedkov na potreby backendu. 
-% TODO
-% \subsection{IaaS riešenia}
+\section{Potreby backendu}\label{sec:potreby_backendu}
+Z požiadaviek vyplývajú funkcie, ktoré musí poskytovať serverová časť systému. Ide o autentizáciu používateľov (\ref{req:registration} až \ref{req:forgotten-pass}), autorizáciu prístupu k údajom podľa role v družine (\ref{req:security}), centrálne uloženie a synchronizáciu progresu medzi zariadeniami skauta a radcu (\ref{req:synchronization}) a prácu s poslednými známymi údajmi bez pripojenia (\ref{req:offline}).
 
+Slovenský skauting má približne 9 000 členov s cieľom dosiahnuť 10 000 členov do roku 2030.\cite{noauthor_vyrocna_nodate} Tento počet je preto horným odhadom počtu používateľov. Väčšinu z nich budú tvoriť skauti, ktorí aplikáciu otvárajú nepravidelne, najmä okolo družinových stretnutí. Záťaž preto nebude rovnomerná, ale sústredená do niekoľkých dní v týždni.
 
-% \subsubsection{AWS}
+Druhým obmedzením je prostredie, v ktorom bude systém prevádzkovaný. Organizácia je dobrovoľnícka a nezisková, a systém preto nesmie vyžadovať pravidelné platby ani človeka, ktorý by sa staral o server (\ref{req:cost}).
 
-% \subsubsection{OCI}
+\section{Možnosti prevádzky backendu}
+\subsection{Vlastný server}
+Prevádzka backendu na vlastnom alebo prenajatom serveri dáva najväčšiu kontrolu nad dátami aj logikou. Samotná cena prenájmu malého virtuálneho servera nie je vysoká. Podstatnejšie sú však náklady na jeho správu: inštalácia bezpečnostných aktualizácií, zálohovanie databázy, monitorovanie dostupnosti, správa certifikátov a riešenie výpadkov. Tieto činnosti by musel dlhodobo vykonávať dobrovoľník, čo je pre systém určený neziskovej organizácii najväčšie riziko. Okrem servera by bolo potrebné vytvoriť aj vlastné API, autentizáciu a synchronizáciu dát s klientom vrátane práce bez pripojenia.
 
-% \subsubsection{}
+\subsection{Cloudové modely}
+Pri modeli IaaS (sekcia \ref{sec:cloud}) zostáva správa operačného systému na prevádzkovateľovi aplikácie, takže sa problém správy servera nerieši, iba presúva. Model PaaS odbremení od správy operačného systému, no stále je potrebné naprogramovať a prevádzkovať vlastnú serverovú aplikáciu. Najmenšie nároky na prevádzku má model BaaS, pri ktorom poskytovateľ dodáva autentizáciu, databázu aj klientske knižnice a prevádzkovateľ aplikácie definuje iba štruktúru dát a pravidlá prístupu.
 
-% \subsection{PaaS riešenia}
+\subsection{Porovnanie BaaS platforiem}
+Pre mobilnú aplikáciu vo Flutteri prichádzajú do úvahy najmä dve platformy s bezplatnou úrovňou, Firebase a Supabase. Ich porovnanie z hľadiska požiadaviek tejto práce je v tabuľke \ref{tab:baas}.
 
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|p{3.2cm}|p{4.6cm}|p{4.6cm}|}
+        \hline
+        & \textbf{Firebase} & \textbf{Supabase} \\ \hline
+        Databáza & dokumentová (Cloud Firestore) & relačná (PostgreSQL) \\ \hline
+        Práca bez pripojenia & lokálna cache a zápisy bez pripojenia sú súčasťou SDK & nie je súčasťou SDK, musí sa riešiť v aplikácii \\ \hline
+        Zmeny v reálnom čase & listenery nad dokumentom aj dotazom & odber zmien tabuľky \\ \hline
+        Autorizácia & bezpečnostné pravidlá nad dokumentmi & Row Level Security nad riadkami \\ \hline
+        Bezplatná úroveň & denné limity počtu operácií & limit veľkosti databázy, neaktívny projekt sa pozastaví \\ \hline
+        Serverová logika & Cloud Functions len v platenom pláne & Edge Functions aj v bezplatnej úrovni \\ \hline
+    \end{tabular}
+    \caption{Porovnanie platforiem Firebase a Supabase\cite{firebase_pricing,supabase_pricing,firestore_offline}}
+    \label{tab:baas}
+\end{table}
 
+Rozhodujúca je požiadavka na prácu bez pripojenia (\ref{req:offline}). Skauti aplikáciu používajú aj na výpravách a táboroch, kde signál často chýba. Firestore SDK ukladá prečítané dokumenty do lokálnej cache a zápisy vykonané bez pripojenia odošle po jeho obnovení.\cite{firestore_offline} Pri relačnom riešení by túto vrstvu bolo potrebné naprogramovať a otestovať samostatne. Druhým rozhodujúcim faktorom je, že bezplatný projekt na Supabase sa po určitom čase bez aktivity pozastaví,\cite{supabase_pricing} čo pri aplikácii používanej sezónne, napríklad cez letné prázdniny, nie je prijateľné.
 
-% \subsection{BaaS riešenia}
+\subsection{Limity bezplatného plánu Firebase}
+Bezplatný plán Spark obmedzuje Cloud Firestore na 50 000 čítaní, 20 000 zápisov a 20 000 mazaní dokumentov denne a na 1 GiB uložených dát.\cite{firebase_pricing} Rozhodujúci je limit čítaní, pretože Firestore účtuje každý prečítaný dokument, a nie množstvo prenesených dát.
 
-% \subsection{FireBase}
+Pri návrhu dátového modelu (kapitola Návrh) je progres jedného používateľa v jednej družine uložený v jedinom dokumente. Bežné otvorenie aplikácie skautom tak znamená rádovo jednotky čítaní: dokument progresu, členstvá, dokument družiny a konfiguráciu aplikácie. Bezpečnostné pravidlá navyše pri každom prístupe k údajom družiny čítajú dokument členstva, čím sa počet čítaní približne zdvojnásobí. Pri odhade do desiatich čítaní na jedno otvorenie aplikácie postačuje denný limit na niekoľko tisíc otvorení denne. To pokryje počiatočné nasadenie v rámci niekoľkých zborov, no nie celú organizáciu. Pri raste počtu používateľov bude potrebné prejsť na platený plán Blaze, ktorý účtuje skutočný počet operácií. Dôležité je, že tento prechod nevyžaduje žiadnu zmenu v aplikácii.
 
-% \subsubsection{}
+\subsection{Zhrnutie}
+Na základe porovnania som zvolil platformu Firebase, konkrétne služby Firebase Authentication a Cloud Firestore. Vedome tým prijímam dve obmedzenia. Prvým je závislosť od jedného poskytovateľa, keďže štruktúra dát aj bezpečnostné pravidlá sú špecifické pre Firestore. Druhým je absencia serverovej logiky v bezplatnom pláne, takže všetky zápisy vykonáva klient a ich správnosť musia strážiť bezpečnostné pravidlá. Dôsledkom tohto obmedzenia sa venujem v návrhu zabezpečenia.

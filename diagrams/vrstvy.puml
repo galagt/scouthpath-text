@@ -1,0 +1,67 @@
+@startuml vrstvy
+' Vrstvená architektúra klientskej aplikácie ScoutPath:
+' prezentačná, servisná a dátová vrstva.
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam dpi 300
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+}
+skinparam database {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+}
+skinparam cloud {
+  BackgroundColor #FFFBE6
+  BorderColor #333333
+}
+
+top to bottom direction
+
+package "Prezentačná vrstva" as P {
+  rectangle "Obrazovky\n(screens)" as Screens
+  rectangle "Znovupoužiteľné\nwidgety (widgets)" as Widgets
+  rectangle "Stav aplikácie\n(GroupProvider, ThemeProvider)" as Providers
+}
+
+package "Servisná vrstva" as S {
+  rectangle "AuthService\nUserService" as Auth
+  rectangle "GroupService\nMembershipService" as Group
+  rectangle "UserProgressService\nTaskRepository" as Progress
+  rectangle "ContentUpdateService\nAppUpdateService" as Content
+  rectangle "AccountDeletionService\nDeepLinkService" as Other
+}
+
+package "Dátová vrstva" as D {
+  cloud "Firebase Authentication" as FAuth
+  database "Cloud Firestore\n(+ lokálna cache)" as FS
+  database "Balíky obsahu programu\n(pribalené + stiahnuté)" as Store
+  database "SharedPreferences" as Prefs
+  cloud "Repozitár obsahu\n(GitHub)" as Repo
+}
+
+Screens --> Providers
+Screens --> Widgets
+Providers --> Group
+Providers --> Auth
+Screens --> Progress
+Screens --> Content
+
+Auth --> FAuth
+Auth --> FS
+Group --> FS
+Progress --> FS
+Progress --> Store
+Content --> FS
+Content --> Store
+Content --> Repo
+Other --> FS
+Providers ..> Prefs : aktívna družina
+@enduml

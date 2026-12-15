@@ -103,10 +103,28 @@
 %%%%%%%%%%%%%%%%%%%%%%
 \usepackage{dirtree}
 \usepackage{lipsum,tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 \usepackage[style=iso-numeric]{biblatex}
 \addbibresource{text/Diplomka.bib}
 \usepackage{xurl}
 \usepackage{listings} % typesetting of sources
+\lstdefinelanguage{Dart}{
+    morekeywords={abstract,as,async,await,break,case,catch,class,const,continue,default,else,enum,extends,final,finally,for,if,implements,import,in,is,late,new,null,on,return,static,super,switch,this,throw,true,false,try,var,void,while,with,yield,required,get,set,factory,Future,Stream},
+    sensitive=true,
+    morecomment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]',
+    morestring=[b]"
+}
+\lstdefinelanguage{FirestoreRules}{
+    morekeywords={rules_version,service,match,allow,if,function,return,let,get,list,create,update,delete,read,write,true,false,null,request,resource,exists,existsAfter,getAfter},
+    sensitive=true,
+    morecomment=[l]{//},
+    morestring=[b]',
+    morestring=[b]"
+}
+\lstset{columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false,tabsize=2,frame=single,numbers=left,numberstyle=\tiny,xleftmargin=1.5em}
 %\usepackage{minted}
 \usepackage{csquotes}
 \usepackage{enumitem}

@@ -1,323 +1,326 @@
 \chapter{Testovanie}
-
+\begin{chapterabstract}
+Táto kapitola popisuje overenie aplikácie z dvoch strán. Používateľské testovanie overuje použiteľnosť a prebiehalo v troch fázach, od LoFi prototypu po iteratívne testovanie nasadenej aplikácie. Automatizované testovanie overuje správnosť na úrovni jednotiek, bezpečnostných pravidiel aj celých používateľských scenárov. Záver kapitoly zhŕňa, ako boli overené jednotlivé požiadavky.
+\end{chapterabstract}
 
 \section{Používateľské testovanie}
-Používateľské testovanie som realizoval v troch fázach. Prvou bolo testovanie Lo-Fi prototypu, a následne dve fázy testovania Hi-Fi prototypu. 
+Používateľské testovanie prebiehalo v troch fázach. Prvou bolo testovanie LoFi prototypu, ktoré sa zameriavalo na logické členenie aplikácie a navigáciu. Druhou bolo skupinové testovanie vyvíjanej aplikácie so skautmi a radcami. V tretej fáze som prešiel na iteratívne testovanie s menším počtom testerov, pri ktorom nájdené chyby opravujem priebežne medzi jednotlivými sedeniami.
+
+\subsection{Priebeh testovania}
+Každé sedenie malo rovnakú štruktúru. Tester najprv vyplnil vstupný dotazník, potom plnil testovacie scenáre na zariadení a na záver vyplnil dotazník spätnej väzby. Pred začiatkom bol oboznámený s cieľom testovania a so skutočnosťou, že neúspech pri plnení scenára nie je jeho chybou, ale chybou aplikácie. Počas plnenia scenárov som testera pozoroval a zapisoval si miesta, kde zaváhal alebo postupoval inak, ako som očakával.
+
+Keďže väčšinu testerov tvorili maloletí, výsledky v práci uvádzam anonymizovane a testeri sú označení iba poradovým číslom T1 až T7.
 
 \subsection{Dotazník pred testovaním}
-Na zaradenie testovacích subjektov do jednotlivých vekových kategórií a typu používateľa som použil dotazník, ktorý obsahoval otázky týkajúce sa veku, skúseností s technológiami, záujmu o skauting a aktívnu participáciu v rámci skautingu. Tento dotazník mi pomohol získať základné informácie o testovacích subjektoch a zabezpečiť, že testovanie bude reprezentatívne pre cieľovú skupinu aplikácie.
-
+Vstupný dotazník slúžil na zaradenie testera do vekovej kategórie a na určenie, či bude plniť aj scenáre radcu. Obsahoval nasledujúce otázky:
 \begin{enumerate}
-    \item Meno a priezvisko
     \item Vek
-    \item Skúsenosti s technológiami (počet rokov používania smartfónu, používanie aplikácií, atď.)
-    \item Záujem o skauting (člen skautskej organizácie)
-    \item Aktívna participácia v rámci skautingu (plnenie programu, radcovanie)
+    \item Skúsenosti s technológiami (počet rokov používania smartfónu, používanie aplikácií a pod.)
+    \item Záujem o skauting (členstvo v skautskej organizácii)
+    \item Aktívna účasť v rámci skautingu (plnenie programu, radcovanie)
 \end{enumerate}
 
 \subsection{Dotazník po testovaní}
-Na získanie spätnej väzby od testovacích subjektov som použil dotazník, ktorý obsahoval otázky týkajúce sa používateľského zážitku, navigácie a celkového dojmu z aplikácie. 
-
+Na získanie spätnej väzby som použil dotazník s otázkami na celkový dojem a navigáciu:
 \begin{enumerate}
-    \item Ako by ste ohodnotili celkový zážitok z používania aplikace?
-    \item Bolo pre vás jednoduché navigovat mezi jednotlivými obrazovkami?
-    \item Aké prvky používateľského rozhrania se vám páčili a ktoré nie?
+    \item Ako by ste ohodnotili celkový zážitok z používania aplikácie?
+    \item Bolo pre vás jednoduché navigovať medzi jednotlivými obrazovkami?
+    \item Ktoré prvky používateľského rozhrania sa vám páčili a ktoré nie?
     \item Máte nejaké návrhy na zlepšenie aplikácie?
 \end{enumerate}
 
-\subsection{Testovanie Lo-Fi prototypu}
-Testovanie prebiehalo s jedným testovacím subjektom a zameriavalo sa na logické členenie aplikácie a navigáciu. Testovací subjekt bol požiadaný, aby vykonal sériu úloh, ktoré zahrňovali navigáciu medzi rôznymi obrazovkami aplikácie a interakciu s jednotlivými prvkami používateľského rozhrania.
+\subsection{Testovacie scenáre}
+Scenáre vychádzajú z prípadov použitia z analýzy. Každý tester plnil scenáre člena a tester, ktorý už radcuje alebo s radcovaním začína, aj scenáre radcu.
 
-\subsection{Testovanie Hi-Fi prototypu}
-Testovanie prebiehalo v dvoch fázach, pričom v každej fáze sa zúčastnilo 5 testovacích subjektov. Testovacie subjekty boli požiadané, aby vykonali sériu úloh, ktoré zahrňovali bežné používanie aplikácie, ako je prehliadanie obsahu, plnenie úloh, pridávanie sa do družiny a sledovanie pokroku členov družiny. Počas testovania som pozoroval interakciu testovacích subjektov s aplikáciou a zaznamenával som ich spätnú väzbu, ktorú som následne analyzoval a použil na vylepšenie aplikácie.
-
-\subsection{Testovací scénar}
-
-
-Testovací scénar pre radcov:
+Testovací scenár pre radcov:
 \begin{enumerate}
-    \item Vytvorte si účet a založte novú družinu. 
+    \item Vytvorte si účet a založte novú družinu.
     \item Zobrazte kód družiny na pridanie členov.
     \item Zobrazte zoznam členov družiny.
-    \item Na schôdzke ste s všetkými členmi sružiny splnili úlohu Identita z Prvého skauta. Splňte túto úlohu členom družiny v aplikácii.
-    \item Blíži sa koniec roka a chcete zistiť komu sa podarilo splniť úlohu Tik-tak z Prvého skauta. Zobrazte progres všetkých členov družiny v tejto úlohe.
-    \item Člen vašej družiny Breza nemá smartphone, ale chcete evidovat jeho progres. Vytvorte virtuálneho člena družiny s prezývkou Breza. (Pridané do druhej fázy testovania)
+    \item Na schôdzke ste so všetkými členmi družiny splnili úlohu Identita z Prvého skauta. Splňte túto úlohu členom družiny v aplikácii.
+    \item Blíži sa koniec roka a chcete zistiť, komu sa podarilo splniť úlohu Tik-tak z Prvého skauta. Zobrazte progres všetkých členov družiny v tejto úlohe.
+    \item Člen vašej družiny Breza nemá smartfón, no chcete evidovať jeho progres. Vytvorte virtuálneho člena družiny s prezývkou Breza. (Pridané v tretej fáze testovania.)
 \end{enumerate}
 
-Testovací scénar pro členov:
+Testovací scenár pre členov:
 \begin{enumerate}
-    \item Vytvorte si účet a přidejte se do družiny pomocou kódu družiny.
-    \item Chcete zistiť aké úlohy sú potrebné na získanie zeleného stupňa odborky táborník. Pridajte si ich medzi sledované.
-    \item Označte úlohy na splnenie zeleného stupňa odborky táborník za splnené.
-    \item Označte úlohu Spoza hraníc z Prvého skauta za splnenú a požiadajte vedúceho družiny o schválenie úlohy.
-    \item Popri vašom programe sa chcete venovat aj radcovaniu. Založte si vlastnú družinu.
+    \item Vytvorte si účet a pridajte sa do družiny pomocou kódu družiny.
+    \item Chcete zistiť, aké úlohy sú potrebné na získanie zeleného stupňa odborky Táborník. Pridajte si ich medzi sledované.
+    \item Označte úlohy na splnenie zeleného stupňa odborky Táborník za splnené.
+    \item Označte úlohu Spoza hraníc z Prvého skauta za splnenú a požiadajte radcu družiny o schválenie úlohy.
+    \item Popri programe sa chcete venovať aj radcovaniu. Založte si vlastnú družinu.
 \end{enumerate}
 
-\section{Prvá fáza používateľského testovania}
-Prvú fázu používateľského testovania som realizoval za účasti 6 dobrovoľníkov z radu skautov naprieč vekovým rozsahom 11 až 18 rokov. Testovanie sa uskutočnilo v priestoroch zborovej klubovne skautského zboru 96. Malokarpatský zbor - Bratislava Rača nakoľko sa jednalo o prostredie v ktorom sa skauti bežne zdržiavali pri skautských schôdzkach. Pred testovaním boli testeri oboznámeny s ideou testavania a so skutočnosťou že zlyhanie pri plnení scénara nie je ich chyba ale chyba aplikácie.
+\subsection{Hodnotenie scenárov}
+Výsledok každého scenára som hodnotil jednou z troch úrovní:
+\begin{description}
+    \item[Úspešne] Scenár prebehol tak, ako som ho zamýšľal. Tester sa k výsledku dostal očakávanou cestou.
+    \item[Čiastočne] Výsledok scenára bol dosiahnutý, no tester sa k nemu dopracoval inou ako zamýšľanou cestou, ktorá predstavovala výraznú okľuku.
+    \item[Neúspešne] Tester vôbec nevedel, ako ďalej pokračovať, a scenár nesplnil.
+\end{description}
 
-\subsection*{Tester 1: Kristián}
-\subsubsection*{Dotazník pred testovaním}
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Vek:} 12
-    \item \textbf{Skúsenosti s technologiámi (počet rokov používania smartphonu):} 6
-    \item \textbf{Záujem o skauting (člen skautskej organizácie):} Pravidelná účasť na zborových podujatiach
-    \item \textbf{Aktívna participácia v rámci skautingu:} Program, začiatky radcovania
-\end{itemize}
+\section{Testovanie LoFi prototypu}
+Testovanie LoFi prototypu prebiehalo s jedným testerom a zameriavalo sa na logické členenie aplikácie a navigáciu. Tester mal za úlohu prechádzať medzi obrazovkami prototypu a ukázať, kde by hľadal jednotlivé funkcie. Výsledky slúžili ako vstup do tvorby HiFi prototypu.
 
-\subsubsection*{Splnenie scénarov}
-\begin{table}[h!]
+\section{Prvá fáza testovania aplikácie}
+Prvú fázu som realizoval so šiestimi dobrovoľníkmi z radov skautov vo veku 12 až 18 rokov. Testovanie prebehlo v priestoroch klubovne jedného zo skautských zborov v Bratislave, pretože ide o prostredie, v ktorom sa skauti bežne stretávajú. Profil testerov je v tabuľke \ref{tab:testeri1}.
+
+\begin{table}[htbp]
     \centering
-    \begin{tabular}{|l|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
+    \begin{tabular}{|c|c|c|l|}
         \hline
-        Scénar & 1 & 2 & 3 & 4 & 5 \\ \hline
-        Splnenie - člen & Úspešne & Čiastočne & Čiastočne & Čiastočne & Čiastočne \\ \hline
-        Splnenie - radca & Úspešne & Úspešne & Úspešne & Úspešne & Neúspešne \\ \hline
+        \textbf{Tester} & \textbf{Vek} & \textbf{Roky so smartfónom} & \textbf{Aktívna účasť} \\ \hline
+        T1 & 12 & 6 & program, začiatky radcovania \\ \hline
+        T2 & 13 & 4 & program \\ \hline
+        T3 & 18 & 9 & program, radcovanie \\ \hline
+        T4 & 17 & 9 & program, radcovanie \\ \hline
+        T5 & 16 & 5 & program, radcovanie \\ \hline
+        T6 & 16 & 7 & program, radcovanie \\ \hline
     \end{tabular}
-    \caption{Tester 1 - splnenie scénarov}
+    \caption{Profil testerov prvej fázy}
+    \label{tab:testeri1}
 \end{table}
 
-\subsubsection*{Dotazník po testovaní}
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Ako by ste ohodnotili celkový zážitok z používania aplikácie?}
-    \begin{itemize}
-        \item 10
-    \end{itemize}
-    \item \textbf{Bolo pre vás jednoduché navigovať medzi jednotlivými obrazovkami?}
-    \begin{itemize}
-        \item stredne
-    \end{itemize}
-    \item \textbf{Aké prvky používateľského rozhrania se vám páčili a ktoré nie?} kategórie
-    \item \textbf{Máte nejaké návrhy na zlepšenie aplikácie?} splnene ulohy by si mal rovno roztiahnute
-\end{enumerate}
+Všetci testeri uviedli pravidelnú účasť na zborových podujatiach. Výsledky scenárov sú v tabuľkách \ref{tab:scenare_clen} a \ref{tab:scenare_radca}, kde Ú znamená úspešne, Č čiastočne a N neúspešne.
 
-\subsection*{Tester 2: Alex}
-\subsubsection*{Dotazník pred testovaním}
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Vek:} 13
-    \item \textbf{Skúsenosti s technológiami (počet rokov používania smartfónu):} 4
-    \item \textbf{Záujem o skauting (člen skautskej organizácie):} Pravidelná účasť na zborových podujatiach
-    \item \textbf{Aktívna participácia v rámci skautingu:} Program
-\end{itemize}
-
-\subsubsection*{Splnenie scénarov}
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \begin{tabular}{|l|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
+    \begin{tabular}{|l|c|c|c|c|c|c|c|}
         \hline
-        Scénar & 1 & 2 & 3 & 4 & 5 \\ \hline
-        Splnenie - člen & Úspešne & Úspešne & Úspešne & Úspešne & Čiastočne \\ \hline
-        Splnenie - radca & Úspešne & Úspešne & Úspešne & Čiastočne & Neúspešne \\ \hline
+        \textbf{Scenár člena} & \textbf{T1} & \textbf{T2} & \textbf{T3} & \textbf{T4} & \textbf{T5} & \textbf{T6} & \textbf{Úspešne} \\ \hline
+        1 Účet a pridanie do družiny & Ú & Ú & Ú & Ú & Ú & Ú & 6/6 \\ \hline
+        2 Sledovanie odborky & Č & Ú & Ú & Ú & Ú & Ú & 5/6 \\ \hline
+        3 Splnenie úloh odborky & Č & Ú & Ú & Ú & Ú & Ú & 5/6 \\ \hline
+        4 Žiadosť o schválenie & Č & Ú & Č & Ú & Ú & Č & 3/6 \\ \hline
+        5 Založenie vlastnej družiny & Č & Č & Č & Č & Č & Č & 0/6 \\ \hline
     \end{tabular}
-    \caption{Tester 2 - splnenie scénarov}
+    \caption{Výsledky scenárov člena v prvej fáze}
+    \label{tab:scenare_clen}
 \end{table}
 
-\subsubsection*{Dotazník po testovaní}
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Ako by ste ohodnotili celkový zážitok z používania aplikácie?}
-    \begin{itemize}
-        \item 8
-    \end{itemize}
-    \item \textbf{Bolo pre vás jednoduché navigovať medzi jednotlivými obrazovkami?}
-    \begin{itemize}
-        \item ano
-    \end{itemize}
-    \item \textbf{Aké prvky používateľského rozhrania sa vám páčili a ktoré nie?} odborky a ulohy
-    \item \textbf{Máte nejaké návrhy na zlepšenie aplikácie?} tlacitka nie su jasne (or podobne)
-\end{enumerate}
-
-\subsection*{Tester 3: Tadeáš}
-\subsubsection*{Dotazník pred testovaním}
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Vek:} 18
-    \item \textbf{Skúsenosti s technológiami (počet rokov používania smartfónu):} 9
-    \item \textbf{Záujem o skauting (člen skautskej organizácie):} Pravidelná účasť na zborových podujatiach
-    \item \textbf{Aktívna participácia v rámci skautingu:} Program, radcovanie
-\end{itemize}
-
-\subsubsection*{Splnenie scénarov}
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \begin{tabular}{|l|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
+    \begin{tabular}{|l|c|c|c|c|c|c|c|}
         \hline
-        Scénar & 1 & 2 & 3 & 4 & 5 \\ \hline
-        Splnenie - člen & Úspešne & Úspešne & Úspešne & Čiastočne & Čiastočne \\ \hline
-        Splnenie - radca & Úspešne & Úspešne & Úspešne & Úspešne & Neúspešne \\ \hline
+        \textbf{Scenár radcu} & \textbf{T1} & \textbf{T2} & \textbf{T3} & \textbf{T4} & \textbf{T5} & \textbf{T6} & \textbf{Úspešne} \\ \hline
+        1 Účet a založenie družiny & Ú & Ú & Ú & Ú & Ú & Ú & 6/6 \\ \hline
+        2 Kód družiny & Ú & Ú & Ú & Ú & Ú & Ú & 6/6 \\ \hline
+        3 Zoznam členov & Ú & Ú & Ú & Ú & Ú & Č & 5/6 \\ \hline
+        4 Splnenie úlohy členom & Ú & Č & Ú & Ú & Ú & Ú & 5/6 \\ \hline
+        5 Progres družiny v úlohe & N & N & N & Ú & Č & Č & 1/6 \\ \hline
     \end{tabular}
-    \caption{Tester 3 - splnenie scénarov}
+    \caption{Výsledky scenárov radcu v prvej fáze}
+    \label{tab:scenare_radca}
 \end{table}
 
-\subsubsection*{Dotazník po testovaní}
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Ako by ste ohodnotili celkový zážitok z používania aplikácie?}
-    \begin{itemize}
-        \item 7
-    \end{itemize}
-    \item \textbf{Bolo pre vás jednoduché navigovať medzi jednotlivými obrazovkami?}
-    \begin{itemize}
-        \item nie
-    \end{itemize}
-    \item \textbf{Aké prvky používateľského rozhrania sa vám páčili a ktoré nie?} vyzvy a odborky
-    \item \textbf{Máte nejaké návrhy na zlepšenie aplikácie?} tutorial
-\end{enumerate}
+Odpovede z dotazníka po testovaní sú v tabuľke \ref{tab:dotaznik1}. Celkový zážitok testeri hodnotili na stupnici do 10. Voľné odpovede uvádzam s doplnenou diakritikou, inak v podobe, v akej ich testeri napísali.
 
-\subsection*{Tester 4: Fabián}
-\subsubsection*{Dotazník pred testovaním}
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Vek:} 17
-    \item \textbf{Skúsenosti s technológiami (počet rokov používania smartfónu):} 9
-    \item \textbf{Záujem o skauting (člen skautskej organizácie):} Pravidelná účasť na zborových podujatiach
-    \item \textbf{Aktívna participácia v rámci skautingu:} Program, radcovanie
-\end{itemize}
-
-\subsubsection*{Splnenie scénarov}
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \begin{tabular}{|l|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
+    \small
+    \begin{tabular}{|c|c|c|p{3.6cm}|p{3.6cm}|}
         \hline
-        Scénar & 1 & 2 & 3 & 4 & 5 \\ \hline
-        Splnenie - člen & Úspešne & Úspešne & Úspešne & Úspešne & Čiastočne \\ \hline
-        Splnenie - radca & Úspešne & Úspešne & Úspešne & Úspešne & Úspešne \\ \hline
+        \textbf{Tester} & \textbf{Zážitok} & \textbf{Navigácia} & \textbf{Čo sa páčilo a čo nie} & \textbf{Návrhy na zlepšenie} \\ \hline
+        T1 & 10 & stredne & kategórie & splnené úlohy by mali byť rovno rozbalené \\ \hline
+        T2 & 8 & áno & odborky a úlohy, nie napredovanie & tlačidlá nie sú výrazné a splývajú s textom \\ \hline
+        T3 & 7 & nie & výzvy a odborky; nedá sa vrátiť naspäť & tutoriál \\ \hline
+        T4 & 8 & áno & prezeranie programu a sledovanie progresu & zlepšiť, čo sú tlačidlá \\ \hline
+        T5 & 9 & áno & program je prehľadný, netreba mať knižku & kliknutie; potiahnutie zavadzia, nekonzistentnosť \\ \hline
+        T6 & 9 & stredne & zobrazenie progresu; gestá boli nejasné & jasnejšie, tutoriál \\ \hline
     \end{tabular}
-    \caption{Tester 4 - splnenie scénarov}
+    \caption{Odpovede z dotazníka po testovaní v prvej fáze}
+    \label{tab:dotaznik1}
 \end{table}
 
-\subsubsection*{Dotazník po testovaní}
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Ako by ste ohodnotili celkový zážitok z používania aplikácie?}
-    \begin{itemize}
-        \item 8
-    \end{itemize}
-    \item \textbf{Bolo pre vás jednoduché navigovať medzi jednotlivými obrazovkami?}
-    \begin{itemize}
-        \item ano
-    \end{itemize}
-    \item \textbf{Aké prvky používateľského rozhrania sa vám páčili a ktoré nie?} prezeranie profilu
-    \item \textbf{Máte nejaké návrhy na zlepšenie aplikácie?} zlepsit co su tlacitka
-\end{enumerate}
+\subsection{Vyhodnotenie prvej fázy}
+Prehliadanie programu a základné scenáre zvládli takmer všetci testeri. Testeri oceňovali najmä prehľadnosť programu a to, že pri jeho plnení nepotrebujú tlačenú príručku. Výsledky však zároveň ukázali tri slabé miesta.
 
-\subsection*{Tester 5: Filip}
-\subsubsection*{Dotazník pred testovaním}
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Vek:} 16
-    \item \textbf{Skúsenosti s technológiami (počet rokov používania smartfónu):} 5
-    \item \textbf{Záujem o skauting (člen skautskej organizácie):} Pravidelná účasť na zborových podujatiach
-    \item \textbf{Aktívna participácia v rámci skautingu:} Program, radcovanie
-\end{itemize}
+Najslabším bol piaty scenár radcu, teda zobrazenie progresu celej družiny vo vybranej úlohe, ktorý úspešne splnil iba jeden zo šiestich testerov. Tabuľka progresu bola po otvorení prázdna a radca si musel sám zvoliť členov aj úlohy, ktoré chce sledovať. Pridanie predvolene zvolených hodnôt alebo výrazného tlačidla pri prázdnej tabuľke by znížilo mentálnu záťaž a zlepšilo viditeľnosť stavu systému.
 
-\subsubsection*{Splnenie scénarov}
-\begin{table}[h!]
+Druhým slabým miestom bol piaty scenár člena, teda založenie vlastnej družiny popri členstve v inej družine. Výsledok dosiahli všetci testeri, no žiadny z nich očakávanou cestou, pretože možnosť založiť ďalšiu družinu nebola z obrazovky družiny zrejmá.
+
+Tretím slabým miestom boli ovládacie prvky. Tlačidlá s ikonami boli málo výrazné a splývali s textom, čo uviedli traja testeri. Akcie vykonávané gestom potiahnutia boli nejasné a niektorým testerom prekážali. Pridanie ďalších tlačidiel by zmenšilo využiteľný priestor na obrazovke, preto by vhodnejším riešením bol jednorazový návod pri prvom spustení aplikácie, ktorý navrhli aj dvaja testeri. Tento návod zatiaľ implementovaný nie je a zostáva súčasťou budúceho vývoja.
+
+Po testovaní na kontrolovanom zariadení si testeri mohli aplikáciu nainštalovať na vlastné zariadenia. Rôzne veľkosti displejov odhalili chýbajúce posúvanie obsahu na niektorých obrazovkách pri menších displejoch.
+
+\section{Druhá fáza testovania aplikácie}
+Po prvej fáze som zmenil prístup. Namiesto jedného veľkého skupinového testovania pokračujem iteratívne s menším počtom testerov. Chyby nájdené pri jednom sedení opravím a ďalší tester už testuje opravenú verziu, takže sa rovnaká chyba neodhaľuje opakovane. Zároveň som do testovania zapojil dospelých vedúcich, ktorí v prvej fáze chýbali. V tejto fáze pribudol aj šiesty scenár radcu s virtuálnym členom.
+
+Prvou testerkou druhej fázy (T7) bola dospelá vedúca vo veku 25 rokov s približne dvanásťročnou skúsenosťou so smartfónom. V minulosti bola v skautingu aktívna často, v súčasnosti výnimočne, a venuje sa plneniu programu aj radcovaniu.
+
+Testerka splnila úspešne všetky scenáre člena aj radcu okrem štvrtého scenára radcu, ktorý splnila čiastočne. Príčinou bolo nepozorné prečítanie zadania scenára, nie ovládanie aplikácie. Celkový zážitok ohodnotila známkou 7 a navigáciu medzi obrazovkami ako stredne jednoduchú. Pozitívne hodnotila sociálny aspekt aplikácie a jej motivačný charakter. Navrhla presmerovanie z obrazovky Moja družina do nastavení aktívnej družiny, nápovedu v aplikácii a vysvetľujúci dialóg na obrazovke Moje úlohy.
+
+Keďže ide o skúsenú používateľku aj radkyňu, odhalila viacero problémov, ktoré mladším testerom unikli. Zoskupil som ich do kategórií v tabuľke \ref{tab:problemy2}.
+
+\begin{table}[htbp]
     \centering
-    \begin{tabular}{|l|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
+    \begin{tabular}{|p{3cm}|p{9.6cm}|}
         \hline
-        Scénar & 1 & 2 & 3 & 4 & 5 \\ \hline
-        Splnenie - člen & Úspešne & Úspešne & Úspešne & Úspešne & Čiastočne \\ \hline
-        Splnenie - radca & Úspešne & Úspešne & Úspešne & Úspešne & Čiastočne \\ \hline
+        \textbf{Oblasť} & \textbf{Zistený problém} \\ \hline
+        Navigácia & orientácia v jednotlivých blokoch programu, vyhľadávanie a filtre \\ \hline
+        Tlačidlá a ikony & tlačidlá nevyzerajú ako tlačidlá; aktívna družina nevyzerá ako tlačidlo; tlačidlá v profile nie sú pochopiteľné; ikona kompasu nenaznačuje sledovanie úlohy (vhodnejšie by bolo oko alebo lupa) \\ \hline
+        Spätná väzba & chýba odozva pri pridaní členov a pri splnení úloh; nie je zrejmé, ktoré úlohy sú už splnené \\ \hline
+        Družinová časť & je neintuitívna; úlohy nevyjadrujú progres družiny; po pridaní členov sa prehľad úloh neaktualizuje \\ \hline
+        Ostatné & nedostatočný kontrast; nejasné gesto na splnenie a zrušenie splnenia úlohy \\ \hline
     \end{tabular}
-    \caption{Tester 5 - splnenie scénarov}
+    \caption{Problémy zistené v druhej fáze testovania}
+    \label{tab:problemy2}
 \end{table}
 
-\subsubsection*{Dotazník po testovaní}
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Ako by ste ohodnotili celkový zážitok z používania aplikácie?}
-    \begin{itemize}
-        \item 9
-    \end{itemize}
-    \item \textbf{Bolo pre vás jednoduché navigovať medzi jednotlivými obrazovkami?}
-    \begin{itemize}
-        \item ano
-    \end{itemize}
-    \item \textbf{Aké prvky používateľského rozhrania sa vám páčili a ktoré nie?} program je prehladny
-    \item \textbf{Máte nejaké návrhy na zlepšenie aplikácie?} kliknutie, potvrdzovanie
-\end{enumerate}
-
-\subsection*{Tester 6: Zina}
-\subsubsection*{Dotazník pred testovaním}
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Vek:} 16
-    \item \textbf{Skúsenosti s technológiami (počet rokov používania smartfónu):} 7
-    \item \textbf{Záujem o skauting (člen skautskej organizácie):} Pravidelná účasť na zborových podujatiach
-    \item \textbf{Aktívna participácia v rámci skautingu:} Program, radcovanie
-\end{itemize}
-
-\subsubsection*{Splnenie scénarov}
-\begin{table}[h!]
-    \centering
-    \begin{tabular}{|l|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|p{1.5cm}|}
-        \hline
-        Scénar & 1 & 2 & 3 & 4 & 5 \\ \hline
-        Splnenie - člen & Úspešne & Úspešne & Úspešne & Čiastočne & Čiastočne \\ \hline
-        Splnenie - radca & Úspešne & Úspešne & Čiastočne & Úspešne & Čiastočne \\ \hline
-    \end{tabular}
-    \caption{Tester 6 - splnenie scénarov}
-\end{table}
-
-\subsubsection*{Dotazník po testovaní}
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{Ako by ste ohodnotili celkový zážitok z používania aplikácie?}
-    \begin{itemize}
-        \item 9
-    \end{itemize}
-    \item \textbf{Bolo pre vás jednoduché navigovať medzi jednotlivými obrazovkami?}
-    \begin{itemize}
-        \item stredne
-    \end{itemize}
-    \item \textbf{Aké prvky používateľského rozhrania sa vám páčili a ktoré nie?} zobrazenie profilu
-    \item \textbf{Máte nejaké návrhy na zlepšenie aplikácie?} jasnejsie, tutorial
-\end{enumerate}
-
-\subsection{Problémy odhalené počas prvej fáze testovania}
-Pri testovaní sa objavovali niektoré chyby pravidelne. Medzi hlavné patrí zlá rozličnosť pri akčných prvkoch. Tlačítka ktoré obsahovali ikony boli neprehľadné a splávali s textom, využitie vertikálneho škálovania tlačítiek by mohol napomôcť k vyriešeniu tohto problému. Ďalšou problematickou oblasťou boli nejasné akčné prvky v podobe gest, pridanie tlačítka by obmedzilo využitie priestoru na obrazovke, lepšou alternatívou by bolo pridanie jednorázového návodu na použitie pri prvom spustení aplikácie.
-
-Po uskutočnení testovania na kontrolovanom zariadení bolo umožnené participantom staihnúť si aplikáciu na vlastné zariadenie. Rôzne veľkosti zariadení participantov identifikovali problém s chýbajúcim scrollovaním na niektorých obrazovkách pri menších veľkostiach displejov. 
-
-Poslednou mätúcou časťou bola komplikovanosť družinovej časti z pohľadu radcu keď východzie nastavenie zobrazenia bolo prázdne a bolo na používateľovi aby zvolil sledované prvky. Pridaním počiatočných sledovaných hodnôt alebo veľkého tlačítka pri prázdnej tabuľke by odľahčilo mentálnu záťaž a lepšie zviditelnilo systémovy status.
-
-\subsection{Problémy odhalené počas druhej fáze testovania}
-Zabudnuté heslo.
-
-
+Niektoré zistenia potvrdzujú problémy z prvej fázy, najmä nevýrazné tlačidlá a nejasné gestá. Nové sú hlavne problémy so spätnou väzbou a s družinovou časťou, ktoré mladší testeri nemohli odhaliť, pretože družinu nevedú. Chýbajúcu odozvu pri splnení úlohy som už opravil: po splnení úlohy sa zobrazí krátke oznámenie v spodnej časti obrazovky (snackbar). Opravy ďalších problémov a ďalšie sedenia druhej fázy prebiehajú priebežne.
 
 \section{Automatizované testovanie}
-Automatované testovanie som rozložil do dvoch častí podľa veľkosti testovanej časti a tým pádom aj času potrebného na ich vykonanie. Obe časti som realizoval na CI/CD pipeline GitHub Actions, ktoré sa spúštali pri každom pull requeste.
+Automatizované testy som rozdelil podľa veľkosti testovanej časti do troch úrovní: jednotkové a widget testy, testy bezpečnostných pravidiel a systémové testy celých scenárov. Jednotkové, widget a systémové testy sa spúšťajú automaticky pri každom pull requeste.
 
-\subsection{Unit testy}
-Na vytvorenie unit testov som využil knižnicu flutter\_test ktorá je súčasťou Flutter frameworku. Unit testami som testoval najmä logiku aplikácie a nižšie vrstvy aplikácie. Bez úspešného prechodu unit testami som ďalšie testovanie ani nespúšťal.
+\subsection{Statická analýza}
+Prvým krokom pipeline je statická analýza nástrojom \texttt{flutter analyze}, ktorý kontroluje kód podľa sady pravidiel \texttt{flutter\_lints}. Zachytí napríklad nepoužívané importy, chýbajúce ošetrenie hodnoty \texttt{null} alebo použitie zastaraných rozhraní ešte pred spustením testov.
 
-\subsection{Koncové testovanie}
-Na otestovanie koncových scenárov som využil framework Maestro ktorý umožňuje automatizované testovanie na oboch cieľových platformách Android a iOS. Testovanie som realizoval na emulátoroch, aby som zabezpečil regresiu počas vývoja. 
+\subsection{Jednotkové a widget testy}
+Jednotkové a widget testy som písal pomocou knižnice \texttt{flutter\_test}, ktorá je súčasťou Flutteru. Jednotkové testy overujú logiku bez používateľského rozhrania. Widget testy vykreslia obrazovku alebo jej časť vo virtuálnom prostredí a overujú, čo sa zobrazí a ako obrazovka reaguje na akcie používateľa. Ich počty podľa testovanej oblasti sú v tabuľke \ref{tab:unit_testy}.
 
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Oblasť} & \textbf{Jednotkové testy} & \textbf{Widget testy} \\ \hline
+        Doménové modely & 45 & -- \\ \hline
+        Služby & 68 & -- \\ \hline
+        Obsah programu a jeho aktualizácia & 54 & -- \\ \hline
+        Poskytovatelia stavu & 12 & -- \\ \hline
+        Téma a farby & 16 & -- \\ \hline
+        Obrazovky & 9 & 55 \\ \hline
+        Widgety & 1 & 33 \\ \hline
+        Ostatné (nastavenia zostavenia) & 3 & -- \\ \hline
+        \textbf{Spolu} & \textbf{208} & \textbf{88} \\ \hline
+    \end{tabular}
+    \caption{Počet jednotkových a widget testov podľa oblasti}
+    \label{tab:unit_testy}
+\end{table}
 
-% \section{Testovacie scenáre pre radcov}
+Aby bolo možné testovať aj kód, ktorý pracuje s Firebase, časovačmi alebo sieťou, má aplikácia v kóde testovacie vstupné body. Poskytovatelia stavu prijímajú svoje závislosti ako voliteľné parametre a v teste dostanú jednoduché náhrady. Sťahovanie obsahu programu dostane namiesto skutočného HTTP klienta podvrhnutý klient, ktorý vráti pripravené odpovede. Vďaka tomu je možné otestovať aj poškodený manifest alebo stav, keď GitHub ešte vracia starú verziu obsahu. Testy, ktoré závisia od času, bežia pomocou knižnice \texttt{fake\_async}, ktorá umožňuje posúvať virtuálny čas bez čakania. Výpis \ref{list:test_sharedstream} ukazuje test zdieľaného listenera z výpisu \ref{list:sharedstream}. Test overuje, že zlyhaný listener sa po sekunde znova otvorí a obrazovka opäť dostáva nové hodnoty.
 
-% \subsection{Testovací scénar 1: Vytvorenie účtu a vytvorenie družiny}
-% Vytvorte si účet a založte novú družinu. 
+\begin{lstlisting}[language=Dart,caption={Test obnovy zdieľaného listenera po chybe},label=list:test_sharedstream]
+test('a listener that fails is reopened while screens still watch', () {
+  fakeAsync((async) {
+    final List<StreamController<int>> sources = [];
+    final shared = SharedStream<int>(() {
+      final controller = StreamController<int>();
+      sources.add(controller);
+      return controller.stream;
+    });
+    final List<int> seen = [];
+    final subscription = shared.stream.listen(seen.add);
 
-% \subsection{Testovací scénar 2: Pridanie členov do družiny}
-% Zobrazte kód družiny na pridanie členov.
+    sources.last.add(1);
+    async.flushMicrotasks();
+    sources.last.close();            // the listener dies
+    async.flushMicrotasks();
 
-% \subsection{Testovací scénar 3: Zobrazenie členov družiny}
-% Zobrazte zoznam členov družiny.
+    async.elapse(const Duration(seconds: 1));
+    expect(sources, hasLength(2));   // ... and is reopened
 
-% \subsection{Testovací scénar 4: Splnenie úlohy členom družiny}
-% Na schôdzke ste s všetkými členmi sružiny splnili úlohu Identita z Prvého skauta. Splňte túto úlohu členom družiny v aplikácii.
+    sources.last.add(2);
+    async.flushMicrotasks();
+    expect(seen, [1, 2]);            // writes reach the screen again
+    subscription.cancel();
+  });
+});
+\end{lstlisting}
 
-% \subsection{Testovací scénar 5: Zobrazenie progresu členov družiny}
-% Blíži sa koniec roka a chcete zistiť komu sa podarilo splniť úlohu Tik-tak z Prvého skauta. Zobrazte progres všetkých členov družiny v tejto úlohe.
+\subsection{Testy bezpečnostných pravidiel}
+Keďže bezpečnostné pravidlá sú jedinou ochranou údajov (sekcia \ref{sec:navrh_zabezpecenia}), majú vlastnú sadu 59 testov. Testy bežia nad lokálnym emulátorom Firestore pomocou knižnice \texttt{@firebase/rules-unit-testing}, ktorá umožňuje vykonať operáciu v mene zvoleného používateľa a overiť, či ju pravidlá povolia alebo odmietnu. Testy pokrývajú vytvorenie družiny, pridanie do družiny kódom, správu členstiev, zápis a čítanie progresu, konfiguráciu aplikácie a zmazanie účtu. Výpis \ref{list:test_rules} ukazuje dva z nich: kód pre skautov nesmie nikomu udeliť rolu radcu, kód pre radcov áno.
 
-% \section{Testovacie scénare pre členov}
+\begin{lstlisting}[caption={Testy bezpečnostných pravidiel pri pridaní do družiny},label=list:test_rules]
+test('a scout code cannot make a leader', async () => {
+  await seedGroup();
+  await assertFails(
+    setDoc(doc(db('scout'), 'memberships', 'g1_scout'),
+           membership('g1', 'scout', 'leader', { joinCode: 'Sg1' })));
+});
 
-% \subsection{Testovací scénar 1: Vytvorenie účtu a přidanie sa do družiny}
-% Vytvorte si účet a přidejte se do družiny pomocou kódu družiny.
+test('a leader code makes a leader', async () => {
+  await seedGroup();
+  await assertSucceeds(
+    setDoc(doc(db('second'), 'memberships', 'g1_second'),
+           membership('g1', 'second', 'leader', { joinCode: 'Lg1' })));
+});
+\end{lstlisting}
 
-% \subsection{Testovací scénar 2: Prezeranie programu a sledovanie úloh}
-% Chcete zistiť aké úlohy sú potrebné na získanie zeleného stupňa odborky táborník. Pridajte si ich medzi sledované.
+Testy pravidiel sa zatiaľ spúšťajú ručne, v pipeline zaradené nie sú. Ich zaradenie do priebežnej integrácie je súčasťou budúceho vývoja.
 
-% \subsection{Testovací scénar 3: Splnenie úlohy}
-% Označte úlohy na splnenie zeleného stupňa odborky táborník za splnené.
+\subsection{Systémové testy}
+Celé používateľské scenáre overujú systémové testy v nástroji Maestro\cite{maestro_docs}. Maestro ovláda skutočnú zostavenú aplikáciu na emulátore Androidu alebo simulátore iOS rovnako ako používateľ: ťuká na prvky podľa ich textu, vypĺňa polia a overuje, čo je zobrazené. Opakujúce sa kroky, napríklad registrácia, prihlásenie alebo založenie družiny, sú vyčlenené do znovupoužiteľných podtokov. Väčšina tokov priamo automatizuje scenáre z používateľského testovania, takže každá zmena aplikácie sa overí na rovnakých scenároch, aké plnili testeri. Zoznam tokov je v tabuľke \ref{tab:maestro}.
 
-% \subsection{Testovací scénar 4: Splnenie úlohy so schválením vedúceho družiny}
-% Označte úlohu Spoza hraníc z Prvého skauta za splnenú a požiadajte vedúceho družiny o schválenie úlohy.
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|p{11.5cm}|}
+        \hline
+        \textbf{Tok} & \textbf{Overované správanie} \\ \hline
+        01 & registrácia, odhlásenie a opätovné prihlásenie \\ \hline
+        02 & obrazovka obnovy zabudnutého hesla \\ \hline
+        03 & hosťovský režim a prehliadanie všetkých častí programu \\ \hline
+        04 & scenáre radcu 1--3 a 6: založenie družiny, kód, členovia, virtuálny člen \\ \hline
+        05 & scenáre radcu 4--5: hromadné splnenie a tabuľka progresu družiny \\ \hline
+        06 & scenáre člena 1--4: pridanie kódom, sledovanie odborky, žiadosť o schválenie a schválenie radcom \\ \hline
+        07 & scenár člena 5: druhá družina a prepnutie aktívnej družiny \\ \hline
+        08 & vyhľadávanie a filtre v programe \\ \hline
+        09 & progres člena pri prvom zobrazení radcom \\ \hline
+        10 & tabuľka úloh družiny a výzva Rangerského horizontu udelená celej družine \\ \hline
+    \end{tabular}
+    \caption{Systémové testy v nástroji Maestro}
+    \label{tab:maestro}
+\end{table}
 
-% \subsection{Testovací scénar 5: Začatie radcovania}
-% Popri vašom programe sa chcete venovat aj radcovaniu. Založte si vlastnú družinu.
+Systémové testy bežia v pipeline na emulátore Androidu aj na simulátore iOS. Ich obmedzením je, že pracujú so skutočným projektom Firebase. Každý beh vytvára nové testovacie účty a družiny, ktoré v produkčnej databáze zostávajú. Oddelenie testovacieho prostredia, napríklad nasmerovaním testovacích zostavení na emulátor alebo na samostatný projekt Firebase, je súčasťou budúceho vývoja.
+
+\subsection{Priebežná integrácia}
+Testy sú zaradené do pipeline v službe GitHub Actions, ktorá sa spúšťa pri každom pull requeste a pred každým vydaním. Pipeline postupuje od najrýchlejších testov k najpomalším:
+\begin{enumerate}
+    \item statická analýza a jednotkové a widget testy na systémoch Linux a macOS,
+    \item zostavenie aplikácie pre Android a spustenie systémových testov na emulátore,
+    \item zostavenie aplikácie pre iOS a spustenie systémových testov na simulátore.
+\end{enumerate}
+Zostavenie a systémové testy sa spustia iba vtedy, ak prejde prvý krok.
+
+\section{Overenie požiadaviek}
+Tabuľka \ref{tab:overenie} uvádza, ako bola overená každá požiadavka z analýzy. Väčšina funkčných požiadaviek je overená systémovým testom aj používateľským testovaním. Požiadavky, ktoré systémové testy nepokrývajú, sú overené jednotkovými testami, testami pravidiel alebo ručne.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{|l|p{3.8cm}|p{5.6cm}|}
+        \hline
+        \textbf{Požiadavka} & \textbf{Názov} & \textbf{Spôsob overenia} \\ \hline
+        \ref{req:registration}, \ref{req:login} & Registrácia, prihlásenie & Maestro 01, používateľské testovanie \\ \hline
+        \ref{req:forgotten-pass} & Obnovenie hesla & Maestro 02 \\ \hline
+        \ref{req:join-group-member} & Pripojenie ako člen & Maestro 06, testy pravidiel, používateľské testovanie \\ \hline
+        \ref{req:join-group-leader} & Pripojenie ako radca & testy pravidiel \\ \hline
+        \ref{req:member-management} & Správa členov & Maestro 04, widget testy \\ \hline
+        \ref{req:program} & Prezeranie programu & Maestro 03 a 08, používateľské testovanie \\ \hline
+        \ref{req:start-program}, \ref{req:track-task} & Sledovanie úloh & Maestro 06, používateľské testovanie \\ \hline
+        \ref{req:track-progress} & Sledovanie progresu & Maestro 05 a 09, jednotkové testy \\ \hline
+        \ref{req:confirmation} & Schvaľovanie úloh & Maestro 06, testy pravidiel \\ \hline
+        \ref{req:mass-completion} & Hromadné splnenie & Maestro 05 a 10, testy pravidiel \\ \hline
+        \ref{req:report} & Report družiny & Maestro 05 (tabuľka), export ručne \\ \hline
+        \ref{req:multi-group} & Viac družín & Maestro 07 \\ \hline
+        \ref{req:virtual-member} & Virtuálny člen & Maestro 04, používateľské testovanie \\ \hline
+        \ref{req:guest} & Hosťovský režim & Maestro 03 \\ \hline
+        \ref{req:join-link} & Pridanie cez odkaz & jednotkové testy, ručne na zariadení \\ \hline
+        \ref{req:delete-account} & Zmazanie účtu & widget testy, testy pravidiel \\ \hline
+        \ref{req:horizon} & Rangerský horizont & Maestro 10, jednotkové testy \\ \hline
+        \ref{req:leader-points} & Body od radcu & jednotkové testy \\ \hline
+        \ref{req:content-update} & Aktualizácia obsahu & jednotkové testy \\ \hline
+        \ref{req:forced-update} & Vynútená aktualizácia & jednotkové a widget testy \\ \hline
+        \ref{req:security} & Ochrana údajov & testy pravidiel \\ \hline
+        \ref{req:error-reporting} & Hlásenie chýb & jednotkové testy \\ \hline
+        \ref{req:notifications} & Upozornenie na červený stupeň & widget testy \\ \hline
+        \ref{req:challenges} & Výzvy & Maestro 03 \\ \hline
+        \ref{req:offline} & Práca bez pripojenia & ručne na zariadení \\ \hline
+        \ref{req:performance} & Program bez čakania na sieť & ručne na zariadení bez pripojenia \\ \hline
+        \ref{req:synchronization} & Synchronizácia & Maestro 06 (dva účty sa striedajú) \\ \hline
+        \ref{req:cost} & Prevádzkové náklady & prevádzka v bezplatnom pláne (kapitola Nasadenie) \\ \hline
+        \ref{req:vlcia-stopa} & Vlčia stopa & neimplementované (Could) \\ \hline
+    \end{tabular}
+    \caption{Spôsob overenia požiadaviek}
+    \label{tab:overenie}
+\end{table}
