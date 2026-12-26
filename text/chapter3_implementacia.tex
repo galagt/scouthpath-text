@@ -1,27 +1,27 @@
 \chapter{Implementácia}
 \begin{chapterabstract}
-Táto kapitola popisuje implementáciu aplikácie podľa návrhu. Po vývojovom prostredí a získavaní dát sa venuje štruktúre projektu a postupne každej z troch vrstiev aplikácie. Samostatné sekcie sú venované bezpečnostným pravidlám databázy, aktualizácii obsahu programu, pridávaniu do družiny cez odkaz, zmazaniu účtu a hláseniu chýb. Výpisy kódu sú skrátené na podstatné časti.
+V tejto kapitole opisujem implementáciu aplikácie podľa návrhu z predchádzajúcej kapitoly. Najprv sa venujem vývojovému prostrediu a získavaniu dát, následne štruktúre projektu a postupne každej z troch vrstiev aplikácie. Samostatné sekcie sú venované bezpečnostným pravidlám databázy, aktualizácii obsahu programu, pridávaniu do družiny cez odkaz, zmazaniu účtu, hláseniu chýb a kusovníku softvéru s kontrolou zraniteľností. Výpisy kódu sú skrátené len na podstatné časti.
 \end{chapterabstract}
 
 \section{Vývojové prostredie}
 Na vývoj aplikácie som využil Visual Studio Code, ktorý poskytuje širokú škálu rozšírení a nástrojov pre vývoj v jazyku Dart a frameworku Flutter. Na správu závislostí a zostavovanie projektu som použil nástroj Flutter CLI, ktorý je súčasťou Flutter SDK.
 
-Na vývoj pre operačný systém iOS som využil aj prostredie Xcode na nastavenie zostavenia aplikácie. Xcode zároveň obsahuje simulátory operačného systému iOS, ktoré som využil počas vývoja.
+Pri vývoji pre operačný systém iOS som okrem toho využil prostredie Xcode, v ktorom som nastavil zostavenie aplikácie. Xcode zároveň obsahuje simulátory operačného systému iOS, ktoré som využil počas vývoja.
 
 \section{Verzovací systém a priebežná integrácia}
 Na správu zdrojového kódu som využil verzovací systém Git a repozitár na platforme GitHub. Hlavnú vetvu som uzamkol pre priame zmeny a všetky funkcie a opravy chýb som vyvíjal v samostatných vetvách, ktoré sa do hlavnej vetvy dostali iba cez pull request.
 
-Každý pull request spúšťa pipeline v službe GitHub Actions. Tá najprv vykoná statickú analýzu kódu a jednotkové testy, a až po ich úspechu zostaví aplikáciu pre Android aj iOS a spustí nad ňou automatizované testy používateľských scenárov. Zostavenie pre iOS vyžaduje systém macOS, preto ho vykonáva vlastný počítač Mac nastavený ako self-hosted runner. Rovnaká pipeline sa spúšťa aj pred vydaním novej verzie do obchodov. Verziu aplikácie zvyšuje pomocný skript, ktorý overí, že hlavná vetva je bez lokálnych zmien, zostaví obe platformy a až po úspešnom zostavení vytvorí v repozitári značku s číslom verzie. Verzia, ktorá sa nedá zostaviť, tak nikdy nie je označená ako vydaná.
+Každý pull request spúšťa pipeline v službe GitHub Actions. Tá najprv vykoná statickú analýzu kódu a jednotkové testy a až po ich úspechu zostaví aplikáciu pre Android aj iOS a spustí nad ňou automatizované testy používateľských scenárov. Zostavenie pre iOS vyžaduje systém macOS, preto ho vykonáva vlastný počítač Mac nastavený ako self-hosted runner. Rovnaká pipeline sa spúšťa aj pred vydaním novej verzie do obchodov. Verziu aplikácie zvyšuje pomocný skript, ktorý overí, že hlavná vetva je bez lokálnych zmien, zostaví obe platformy a až po úspešnom zostavení vytvorí v repozitári značku s číslom verzie. Verzia, ktorá sa nedá zostaviť, tak nikdy nie je označená ako vydaná.
 
 \section{Získavanie dát}
-Programová ponuka Slovenského skautingu je zverejnená na dvoch miestach. Odborky, výzvy a najvyššie programové ocenenia sú opísané na webových stránkach organizácie, kým stupne napredovania sú dostupné iba v tlačených príručkách. Každý z týchto zdrojov si vyžiadal iný postup.
+Programová ponuka Slovenského skautingu je zverejnená na dvoch miestach. Odborky, výzvy a najvyššie programové ocenenia sú opísané na webových stránkach organizácie, no stupne napredovania sú dostupné iba v tlačených príručkách. Každý z týchto zdrojov si preto vyžiadal iný postup.
 
 \subsection{Odborky a výzvy}
-Na získanie odboriek a výziev zo stránok SLSK som zvolil webscraping (sekcia \ref{webscraping}). Skripty som napísal v jazyku Python s knižnicou \texttt{requests} na sťahovanie stránok a knižnicou \texttt{BeautifulSoup} na ich parsovanie. Postup zodpovedal trom fázam webscrapingu.
+Na získanie odboriek a výziev zo stránok SLSK som zvolil webscraping (sekcia \ref{webscraping}). Skripty som napísal v jazyku Python s knižnicou \texttt{requests} na sťahovanie stránok a knižnicou \texttt{BeautifulSoup} na ich parsovanie. Postup zodpovedal trom fázam webscrapingu, ktoré som opísal v teoretickej časti.
 
 Pri \emph{získavaní} skript stiahol prehľadovú stránku odboriek a vybral z nej odkazy na detail jednotlivých odboriek. Odkazy na odborky sa dali spoľahlivo rozpoznať podľa toho, že obsahujú náhľad odznaku s rozmermi 200 × 200 pixelov, čo vyjadruje CSS selektor vo výpise \ref{list:scraper}. Následne stiahol stránku detailu každej odborky.
 
-Pri \emph{extrakcii} skript na stránke detailu vyhľadal nadpisy „Zelený stupeň“ a „Červený stupeň“. Za každým nadpisom nasleduje obrázok odznaku daného stupňa a číslovaný zoznam úloh. Obrázok sa stiahol a uložil pod názvom odvodeným z názvu odborky a farby stupňa, položky zoznamu sa stali úlohami.
+Pri \emph{extrakcii} skript na stránke detailu vyhľadal nadpisy „Zelený stupeň“ a „Červený stupeň“. Za každým nadpisom nasleduje obrázok odznaku daného stupňa a číslovaný zoznam úloh. Obrázok sa stiahol a uložil pod názvom, ktorý sa odvodil z názvu odborky a farby stupňa, a z položiek zoznamu sa stali úlohy.
 
 \begin{lstlisting}[language=Python,caption={Extrakcia odborky zo stránky SLSK (skrátené)},label=list:scraper]
 LEVEL_MAP = {
@@ -51,9 +51,9 @@ for link in detail_links:
 
 Výzvy mali voľnejšiu štruktúru. Na prehľadovej stránke sú rozdelené nadpismi podľa vekových kategórií, takže skript pri prechode stránkou sledoval, pod ktorým nadpisom sa práve nachádza. Na stránke detailu výzvy nie sú podmienky v číslovanom zozname, ale v samostatných odsekoch pod nadpisom „Podmienky splnenia“. Extrakciu som preto musel upraviť tak, aby brala všetky odseky v rámci daného bloku stránky. Rovnakým postupom ako odborky som získal aj najvyššie programové ocenenia. Voľné programové moduly nemali takmer žiadnu spoločnú štruktúru, a preto som ich pri získavaní dát vynechal.
 
-Pri \emph{transformácii} som dáta uložil do súborov JSON. V prvej verzii skripty zapisovali výsledok do tabuľky XLSX, ktorú som potom samostatným skriptom prevádzal na JSON. Tabuľka sa hodila na ručnú kontrolu, no medzikrok sa ukázal ako zbytočný, a preto som ho neskôr nahradil priamym zápisom do JSON. Výsledkom bolo 109 odboriek s 1~692 úlohami pre skautov a rangerov, 14 roverských odboriek a 24 výziev.
+Pri \emph{transformácii} som dáta uložil do súborov JSON. V prvej verzii skripty zapisovali výsledok do tabuľky XLSX, ktorú som potom samostatným skriptom prevádzal na JSON. Tabuľka sa síce hodila na ručnú kontrolu, no medzikrok sa ukázal ako zbytočný, a preto som ho neskôr nahradil priamym zápisom do JSON. Výsledkom bolo 109 odboriek s 1~692 úlohami pre skautov a rangerov, 14 roverských odboriek a 24 výziev.
 
-Požiadavky na server SLSK sa odosielali postupne, vždy až po spracovaní predchádzajúcej stránky. Skript neodosielal požiadavky súbežne, takže server v každom okamihu spracúval najviac jednu z nich. Zber prebehol jednorazovo pri vytváraní obsahu a pri ďalších úpravách sa už pracovalo s uloženými súbormi.
+Požiadavky na server SLSK sa odosielali postupne, vždy až po spracovaní predchádzajúcej stránky. Skript neodosielal požiadavky súbežne, takže server v každom okamihu spracúval najviac jednu z nich. Zber prebehol jednorazovo pri vytváraní obsahu a pri ďalších úpravách som už pracoval s uloženými súbormi.
 
 Pred zberom som skontroloval súbor robots.txt webu SLSK. Pre všetkých robotov okrem vymenovaných platí \texttt{Allow: /}, teda prístup ku všetkým stránkam je povolený. Prístup úplne zakazuje iba robotom, ktoré zbierajú dáta na trénovanie modelov umelej inteligencie, a doplnkové pole \texttt{Content-Signal} vyjadruje rovnaký zákaz trénovania modelov aj pre ostatných robotov. Získané dáta som použil iba na zobrazenie programu v aplikácii, nie na trénovanie modelov, takže zber bol v súlade s pravidlami webu. Všetok použitý obsah programu SLSK, teda texty úloh a obrázky odznakov, je verejne dostupný na webe organizácie a v jej verejne zverejnených tabuľkách a príručkách.
 
@@ -62,14 +62,14 @@ Stupne napredovania nie sú na webe zverejnené v podobe, z ktorej by ich bolo m
 
 Tabuľka obsahuje iba úlohy, nie pravidlá ich plnenia. Pravidlá, teda koľko bodov je potrebných na splnenie kategórie, ktoré úlohy sú povinné a kedy sa odomyká výzva, som doplnil z tlačených príručiek.\cite{prvy_skaut,nezname_cesty,posledny_vrchol}
 
-Rovnakým postupom som spracoval Rangerský horizont. Úlohy pochádzajú z tabuľky\cite{tabulka_horizont} a pravidlá z príručky.\cite{rangersky_horizont} Výnimkou bola voliteľná kapitola, ktorej pravidlá boli v príručke nejednoznačné. Ich význam som si preto overil e-mailom priamo na ústredí Slovenského skautingu a implementoval ho podľa jeho odpovede.
+Rovnakým postupom som spracoval Rangerský horizont. Úlohy pochádzajú z tabuľky\cite{tabulka_horizont} a pravidlá z príručky.\cite{rangersky_horizont} Výnimkou bola voliteľná kapitola, ktorej pravidlá boli v príručke nejednoznačné. Ich význam som si preto overil e-mailom priamo na ústredí Slovenského skautingu a implementoval som ich podľa jeho odpovede.
 
 \subsection{Identifikátory a úprava dát}
-Progres používateľov sa na úlohy odkazuje identifikátorom (sekcia \ref{sec:datovy_model}). Každý prvok programu preto potreboval stabilný identifikátor, ktorý sa pri neskorších úpravách obsahu nezmení. Identifikátory prideľujú pomocné skripty rekurzívne podľa pozície prvku v hierarchii, napríklad \texttt{PATH1-PART2-CHAP3-TASK1} pre prvú úlohu tretej kapitoly druhej kategórie Prvého skauta. Pri odborkách a oceneniach sa prefix úrovne odvodzuje z názvu zoznamu, v ktorom prvok leží. Ďalší skript previedol úlohy uložené ako obyčajné reťazce na objekty s popisom, aby mali všetky úlohy rovnaký tvar bez ohľadu na zdroj.
+Progres používateľov sa na úlohy odkazuje identifikátorom (sekcia \ref{sec:datovy_model}). Každý prvok programu preto potreboval stabilný identifikátor, ktorý sa pri neskorších úpravách obsahu nezmení. Na tento účel som si napísal pomocné skripty. Tie prideľujú identifikátory rekurzívne podľa pozície prvku v hierarchii, napríklad \texttt{PATH1-PART2-CHAP3-TASK1} pre prvú úlohu tretej kapitoly druhej kategórie Prvého skauta. Pri odborkách a oceneniach sa prefix úrovne odvodzuje z názvu zoznamu, v ktorom prvok leží. Ďalší skript previedol úlohy uložené ako obyčajné reťazce na objekty s popisom, aby mali všetky úlohy rovnaký tvar bez ohľadu na zdroj.
 
 Po pridelení sa identifikátory už nemenia. Nová úloha dostane nový identifikátor a zrušená úloha svoj identifikátor nikomu neuvoľní, aby sa progres používateľov nikdy nepriradil k inej úlohe.
 
-V prvej verzii aplikácie som program nahrával do kolekcie v databáze Firestore. Program má však tisíce úloh, takže jeho zobrazenie by stálo veľké množstvo čítaní dokumentov, a program by navyše nebol dostupný bez pripojenia. Preto som ho presunul do súborov pribalených k aplikácii a neskôr do verejného repozitára obsahu (sekcia \ref{sec:impl_obsah}).
+V prvej verzii aplikácie som program nahrával do kolekcie v databáze Firestore. Program má však tisíce úloh, takže jeho zobrazenie by stálo veľké množstvo čítaní dokumentov a navyše by nebol dostupný bez pripojenia. Preto som ho presunul do súborov pribalených k aplikácii a neskôr do verejného repozitára obsahu (sekcia \ref{sec:impl_obsah}).
 
 \section{Štruktúra projektu}
 Zdrojový kód aplikácie je rozdelený do priečinkov, ktoré zodpovedajú vrstvám z návrhu (sekcia \ref{sec:vrstvy}):
@@ -87,7 +87,7 @@ Zdrojový kód aplikácie je rozdelený do priečinkov, ktoré zodpovedajú vrst
     .2 models/\DTcomment{doménové objekty zdieľané vrstvami}.
 }
 
-Doménové modely, napríklad úloha, odborka alebo progres, nepatria žiadnej vrstve. Sú to obyčajné triedy bez závislosti na Flutteri aj na databáze, ktoré si vrstvy medzi sebou odovzdávajú.
+Doménové modely, napríklad úloha, odborka alebo progres, nepatria žiadnej vrstve. Ide o obyčajné triedy, ktoré nezávisia od Flutteru ani od databázy a ktoré si vrstvy medzi sebou odovzdávajú.
 
 \section{Prezentačná vrstva}
 Flutter skladá používateľské rozhranie zo stromu widgetov. Koreň aplikácie vo výpise \ref{list:main} registruje dva poskytovateľe stavu knižnice Provider. \texttt{GroupProvider} drží zoznam družín používateľa a aktuálne zvolenú družinu, \texttt{ThemeProvider} zvolenú farebnú tému. Obrazovky si stav čítajú z poskytovateľov a pri jeho zmene sa automaticky prekreslia.
@@ -121,10 +121,10 @@ return MultiProvider(
 Widget \texttt{Wrapper} sleduje stav prihlásenia ako stream. Podľa neho zobrazí domovskú obrazovku prihláseného používateľa, domovskú obrazovku hosťa alebo úvodnú obrazovku s prihlásením. Odhlásenie, prihlásenie aj zmazanie účtu na inom zariadení sa tak prejavia okamžite bez ďalšej logiky v obrazovkách.
 
 \subsection{Testovateľnosť prezentačnej vrstvy}
-Aby bolo možné prezentačnú vrstvu testovať bez databázy, prijímajú poskytovatelia stavu aj obrazovky závislosti cez voliteľné parametre konštruktora. Ak parameter chýba, použije sa skutočná služba, v teste ho nahradí jednoduchá náhrada. \texttt{GroupProvider} napríklad prijíma funkcie na odber stavu prihlásenia, načítanie družiny či pridanie do družiny podľa kódu. Služby sa navyše vytvárajú až pri prvom použití, takže provider s dodanými náhradami sa Firebase vôbec nedotkne.
+Aby bolo možné prezentačnú vrstvu testovať bez databázy, prijímajú poskytovatelia stavu aj obrazovky závislosti cez voliteľné parametre konštruktora. Pokiaľ parameter chýba, použije sa skutočná služba, no v teste ho nahradí jednoduchá náhrada. \texttt{GroupProvider} napríklad prijíma funkcie na odber stavu prihlásenia, načítanie družiny či pridanie do družiny podľa kódu. Služby sa navyše vytvárajú až pri prvom použití, takže provider s dodanými náhradami sa Firebase vôbec nedotkne.
 
 \subsection{Témy}
-Na zjednotenie vzhľadu som využil triedu \texttt{ThemeData}, ktorá centrálne definuje farby a štýly ovládacích prvkov. Aplikácia má svetlú a tmavú tému. Výpis \ref{list:tema} ukazuje časť svetlej témy. Farby nie sú v obrazovkách zapísané priamo, ale vždy sa berú z témy, takže zmena farby na jednom mieste sa prejaví v celej aplikácii.
+Na zjednotenie vzhľadu aplikácie som využil triedu \texttt{ThemeData}, ktorá centrálne definuje farby a štýly ovládacích prvkov. Aplikácia má svetlú a tmavú tému. Výpis \ref{list:tema} ukazuje časť svetlej témy. Farby nie sú v obrazovkách zapísané priamo, ale vždy sa berú z témy, takže zmena farby na jednom mieste sa prejaví v celej aplikácii.
 
 \begin{lstlisting}[language=Dart,caption={Časť svetlej témy aplikácie},label=list:tema]
 static ThemeData get theme => ThemeData(
@@ -149,7 +149,7 @@ static ThemeData get theme => ThemeData(
 \end{lstlisting}
 
 \section{Servisná vrstva}
-Servisná vrstva sa skladá zo služieb, z ktorých každá zodpovedá za jednu oblasť. Tabuľka \ref{tab:sluzby} uvádza najdôležitejšie z nich.
+Servisná vrstva sa skladá zo služieb, z ktorých každá zodpovedá za jednu oblasť. Najdôležitejšie z nich som zhrnul v tabuľke \ref{tab:sluzby}.
 
 \begin{table}[htbp]
     \centering
@@ -176,7 +176,7 @@ Komunikácia s databázou je asynchrónna. Dart na ňu poskytuje dva typy: \text
 \subsection{Zdieľanie listenerov}
 Každé otvorenie listenera nad dokumentom alebo dotazom sa vo Firestore účtuje ako nové čítanie všetkých jeho dokumentov. V prvých verziách si každá obrazovka otvárala vlastný listener, a tak sa rovnaké dáta čítali opakovane, napríklad pri každom prepnutí záložky. Pomocná trieda \texttt{SharedStream} (výpis \ref{list:sharedstream}) preto drží jediný listener pre každý dokument či dotaz. Novým odberateľom pošle poslednú známu hodnotu, a keď odíde posledný odberateľ, listener ešte dve minúty ponechá otvorený, aby sa pri prechode medzi obrazovkami zbytočne nezatváral a neotváral.
 
-Druhou úlohou triedy je obnova po chybe. Listener, ktorý zlyhá, napríklad keď pravidlá dočasne odmietnu prístup k ešte nevytvorenému dokumentu, sa vo Firestore uzavrie. Obrazovky by tak navždy zostali pri poslednej hodnote, preto ho \texttt{SharedStream} znova otvorí s exponenciálne rastúcim odstupom.
+Ďalšou úlohou tejto triedy je obnova po chybe. Listener, ktorý zlyhá, napríklad keď pravidlá dočasne odmietnu prístup k ešte nevytvorenému dokumentu, sa vo Firestore uzavrie. Obrazovky by tak navždy zostali pri poslednej hodnote, preto ho \texttt{SharedStream} znova otvorí s exponenciálne rastúcim odstupom.
 
 \begin{lstlisting}[language=Dart,caption={Zdieľaný listener s obnovou po chybe},label=list:sharedstream]
 void _attach() {
@@ -256,7 +256,7 @@ Hromadné splnenie úloh radcom (\ref{req:mass-completion}) zapisuje do dokument
 \subsection{Vytvorenie družiny}
 Vytvorenie družiny zapisuje štyri dokumenty: družinu, členstvo zakladateľa s rolou radcu a dva kódy. Bezpečnostné pravidlá povolia vytvoriť kódy iba radcovi a radcom sa zakladateľ stane iba v tom istom zápise, v ktorom vzniká družina. Všetky štyri dokumenty preto musia vzniknúť naraz v jednej atomickej dávke (výpis \ref{list:creategroup}).
 
-Kódy sa vopred nekontrolujú na kolíziu s existujúcimi kódmi, pretože by to stálo dve čítania navyše pri každom vytvorení družiny. Kódy sú v pravidlách nemenné, takže dávka s už existujúcim kódom je ako celok odmietnutá a vytvorenie sa zopakuje s novými kódmi. Pri $36^8$ možných kódoch k tomu v praxi takmer nedochádza. Chybu \texttt{permission-denied} však pravidlá vrátia aj z iných dôvodov, napríklad pri zmazanom účte. Aplikácia tieto príčiny od kolízie kódu nerozlišuje, počet pokusov je však obmedzený na tri, takže pri inej príčine sa chyba po troch pokusoch vráti volajúcemu.
+Kódy vopred nekontrolujem na kolíziu s existujúcimi kódmi, pretože by to pri každom vytvorení družiny stálo dve čítania navyše. Kódy sú v pravidlách nemenné, takže dávka s už existujúcim kódom je ako celok odmietnutá a vytvorenie sa zopakuje s novými kódmi. Pri $36^8$ možných kódoch k tomu v praxi takmer nedochádza. Chybu \texttt{permission-denied} však pravidlá vrátia aj z iných dôvodov, napríklad pri zmazanom účte. Aplikácia tieto príčiny od kolízie kódu nerozlišuje, počet pokusov je však obmedzený na tri, takže pri inej príčine sa chyba po troch pokusoch vráti volajúcemu.
 
 \begin{lstlisting}[language=Dart,caption={Vytvorenie družiny v jednej atomickej dávke},label=list:creategroup]
 for (int attempt = 1; ; attempt++) {
@@ -297,7 +297,7 @@ Dátovú vrstvu tvoria úložiská z návrhu a ich klientske knižnice. Štrukt�
 Firestore SDK na mobilných platformách predvolene ukladá prečítané dokumenty do lokálnej cache a zápisy vykonané bez pripojenia odošle po jeho obnovení.\cite{firestore_offline} Aplikácia na to nepotrebuje vlastnú logiku, no musí s tým počítať. Napríklad prázdny výsledok z cache neznamená, že dokument neexistuje, a služby preto rozlišujú, či odpoveď prišla zo servera alebo z cache. Prvú hodnotu progresu navyše zobrazia okamžite ako „ešte nenačítané“, aby obrazovka pri pomalom pripojení nečakala na sieť, no zároveň ju nezobrazila ako progres používateľa, ktorý nič nesplnil.
 
 \subsection{Obsah programu}\label{sec:impl_obsah}
-Obsah programu tvorí päť súborov JSON: odborky, výzvy, najvyššie programové ocenenia, Skautský chodník a Rangerský horizont, spolu s obrázkami odznakov. Pri štarte aplikácia načíta najnovší platný obsah z disku. Ak je k dispozícii stiahnutý balík novší ako obsah pribalený k aplikácii, použije sa on, inak pribalený obsah. Na sieť sa pri štarte nečaká.
+Obsah programu tvorí päť súborov JSON: odborky, výzvy, najvyššie programové ocenenia, Skautský chodník a Rangerský horizont, spolu s obrázkami odznakov. Pri štarte aplikácia načíta najnovší platný obsah z disku. Pokiaľ je k dispozícii stiahnutý balík, ktorý je novší ako obsah pribalený k aplikácii, použije sa on, inak sa použije pribalený obsah. Na sieť sa pri štarte nečaká.
 
 Kontrolu novej verzie vykonáva \texttt{ContentUpdater} na pozadí (výpis \ref{list:contentupdater}). Verziu obsahu ohlasuje dokument \texttt{config/app}, súbory sa sťahujú z verejného repozitára na GitHube. Každý stiahnutý súbor sa porovná s veľkosťou a kontrolným súčtom SHA-256 v manifeste. GitHub poskytuje súbory cez cache, takže krátko po zverejnení môže vrátiť starší manifest alebo zmes starých a nových súborov. Takýto stav sa nepovažuje za chybu obsahu, ale za „ešte neaktualizované“, a sťahovanie sa zopakuje neskôr. Naopak obsah, ktorý zodpovedá manifestu, no neprejde validáciou, sa zapamätá ako zamietnutý a znova sa nesťahuje.
 
@@ -325,7 +325,7 @@ Overený balík sa ukladá tak, aby ho pád aplikácie počas zápisu nemohol po
 Nastavenia viazané na zariadenie, teda zvolená farebná téma, aktívna družina a informácia o tom, že používateľ pokračoval ako hosť, sú uložené v \texttt{SharedPreferences}. Pri odhlásení sa mažú iba nastavenia patriace k prihláseniu, zvolená téma zostáva zachovaná.
 
 \section{Bezpečnostné pravidlá}
-Bezpečnostné pravidlá implementujú zásady z návrhu zabezpečenia (sekcia \ref{sec:navrh_zabezpecenia}). Výpis \ref{list:rules} ukazuje pravidlo, ktorým sa používateľ sám pridáva do družiny. Identifikátor členstva musí byť zložený z identifikátora družiny a identifikátora prihláseného používateľa, nové členstvo musí byť aktívne a kód uvedený v dokumente musí udeľovať presne požadovanú rolu. Funkcia \texttt{isDeleted} zároveň odmietne zápis z účtu, ktorý bol zmazaný.
+Pri bezpečnostných pravidlách som vychádzal zo zásad z návrhu zabezpečenia (sekcia \ref{sec:navrh_zabezpecenia}). Výpis \ref{list:rules} ukazuje pravidlo, ktorým sa používateľ sám pridáva do družiny. Identifikátor členstva musí byť zložený z identifikátora družiny a identifikátora prihláseného používateľa, nové členstvo musí byť aktívne a kód uvedený v dokumente musí udeľovať presne požadovanú rolu. Funkcia \texttt{isDeleted} zároveň odmietne zápis z účtu, ktorý bol zmazaný.
 
 \begin{lstlisting}[language=FirestoreRules,caption={Pravidlo pre pridanie sa do družiny pomocou kódu},label=list:rules]
 match /memberships/{membershipId} {
@@ -361,7 +361,7 @@ Zakladateľ družiny nemá žiadny kód, preto pre neho platí samostatné pravi
 Každé volanie \texttt{get} alebo \texttt{exists} v pravidlách sa účtuje ako jedno čítanie. Pravidlá preto prístup k vlastnému progresu rozpoznávajú najprv podľa identifikátora dokumentu, čo nestojí nič, a členstvo čítajú až pri prístupe k údajom iného používateľa.
 
 \section{Pridanie do družiny cez odkaz}
-QR kód na pridanie do družiny neobsahuje samotný kód, ale odkaz v tvare \texttt{https://scoutpath.sk/join/<KÓD>} (\ref{req:join-link}). Doména poskytuje overovacie súbory pre Android App Links a iOS Universal Links, vďaka ktorým operačný systém otvorí odkaz priamo v aplikácii. Ak aplikácia nainštalovaná nie je, webová stránka na tejto adrese ponúkne jej stiahnutie.
+QR kód na pridanie do družiny neobsahuje samotný kód, ale odkaz v tvare \texttt{https://scoutpath.sk/join/<KÓD>} (\ref{req:join-link}). Doména poskytuje overovacie súbory pre Android App Links a iOS Universal Links, vďaka ktorým operačný systém otvorí odkaz priamo v aplikácii. Pokiaľ aplikácia nainštalovaná nie je, webová stránka na tejto adrese ponúkne jej stiahnutie.
 
 Odkaz prijíma \texttt{DeepLinkService} pomocou knižnice \texttt{app\_links}. Odkaz môže prísť ešte pred prihlásením, preto služba kód iba uloží a pridanie do družiny ponúkne až obrazovka prihláseného používateľa. Spracovanie odkazu je vo výpise \ref{list:joinlink}. Prijíma iba odkazy na vlastnú doménu so správnou cestou a kódom v očakávanom tvare. Pri skenovaní v aplikácii akceptuje aj samotný kód, aby fungovali aj QR kódy vytlačené pred zavedením odkazov.
 
@@ -415,9 +415,9 @@ Future<void> _redactMemberships(String userId) async {
 }
 \end{lstlisting}
 
-Poradie krokov je zámerné. Prvým krokom je zápis záznamu o zmazanom účte. Zmazanie účtu v autentizačnej službe totiž nezneplatní tokeny, ktoré už boli vydané, a iné zariadenie prihlásené na rovnaký účet by mohlo ešte približne hodinu zapisovať. Bez tohto záznamu by mohlo práve zmazané dokumenty znovu vytvoriť a nikto by ich už nemohol odstrániť. Bezpečnostné pravidlá preto pri každom vytváraní dokumentu kontrolujú, či pre daný účet takýto záznam neexistuje.
+Poradie krokov som zvolil zámerne. Prvým krokom je zápis záznamu o zmazanom účte. Zmazanie účtu v autentizačnej službe totiž nezneplatní tokeny, ktoré už boli vydané, a iné zariadenie prihlásené na rovnaký účet by mohlo ešte približne hodinu zapisovať. Bez tohto záznamu by mohlo práve zmazané dokumenty znovu vytvoriť a nikto by ich už nemohol odstrániť. Bezpečnostné pravidlá preto pri každom vytváraní dokumentu kontrolujú, či pre daný účet takýto záznam neexistuje.
 
-Ak niektorý krok zlyhá, služba vyhodí výnimku a účet v autentizačnej službe sa nezmaže. Používateľ sa tak môže znova prihlásiť a zmazanie zopakovať. Keby sa účet zmazal napriek chybe, zostali by v databáze údaje, ku ktorým sa už nikto nedostane. Úplne atomické zmazanie by vyžadovalo serverovú funkciu, ktorá je dostupná až v platenom pláne.
+Pokiaľ niektorý krok zlyhá, služba vyhodí výnimku a účet v autentizačnej službe sa nezmaže. Používateľ sa tak môže znova prihlásiť a zmazanie zopakovať. Keby sa účet zmazal napriek chybe, zostali by v databáze údaje, ku ktorým sa už nikto nedostane. Úplne atomické zmazanie by vyžadovalo serverovú funkciu, ktorá je dostupná až v platenom pláne.
 
 Widget \texttt{DeletedAccountWatcher} odhlási ostatné zariadenia prihlásené na zmazaný účet. Sleduje existenciu profilu používateľa a pri jeho zmazaní ukončí reláciu.
 
@@ -433,7 +433,51 @@ Export tabuľky progresu (\ref{req:report}) vytvára súbor vo formáte XLSX pom
 \section{Internacionalizácia}
 Pri implementácii som zvažoval podporu viacerých jazykov. Program SLSK, ktorý tvorí väčšinu obsahu aplikácie, je však dostupný iba v slovenskom jazyku a neexistuje jeho oficiálna verzia v inom jazyku. Z tohto dôvodu som aplikáciu implementoval iba v slovenčine.
 
+\section{Kusovník softvéru a kontrola zraniteľností}\label{sec:impl_sbom}
+Aplikácia využíva veľké množstvo knižníc, z ktorých väčšinu som do projektu priamo nepridal. Dostali sa do nej ako tranzitívne závislosti balíčkov Flutter a Firebase. Aby som mal prehľad o tom, z čoho sa aplikácia skladá, a mohol včas reagovať na zverejnené zraniteľnosti (sekcia \ref{sec:supply_chain}), rozhodol som sa pre aplikáciu generovať SBOM a pravidelne ho kontrolovať.
+
+\subsection{Generovanie SBOM}
+Závislosti aplikácie pochádzajú zo štyroch ekosystémov. Balíčky jazyka Dart sú zapísané v súbore \texttt{pubspec.lock}, natívne knižnice pre iOS v súboroch nástrojov Swift Package Manager a CocoaPods a natívne knižnice pre Android rieši nástroj Gradle. Keďže každý z nich zapisuje závislosti inak, napísal som skript v jazyku Python, ktorý všetky štyri zdroje spojí do jedného dokumentu vo formáte CycloneDX 1.5.
+
+Prvé tri zdroje sú uložené priamo v repozitári. Knižnice pre Android však v repozitári nie sú, pretože ich Gradle vyhodnocuje až pri zostavení aplikácie. Skript preto spracuje výpis príkazu \texttt{gradlew :app:dependencies} pre konfiguráciu \texttt{releaseRuntimeClasspath}, teda iba knižnice, ktoré sa skutočne dostanú do verzie pre vydanie. Pokiaľ tento výpis chýba, skript knižnice pre Android vynechá a v metadátach SBOM to výslovne uvedie, aby dokument nepôsobil ako úplný.
+
+Každý komponent je v SBOM zapísaný názvom, verziou a identifikátorom purl (výpis \ref{list:sbom_component}). Výstup skriptu je zároveň deterministický. Sériové číslo dokumentu je odvodené z jeho obsahu, takže dva behy nad rovnakým stavom repozitára vytvoria zhodný súbor. Aktuálny SBOM aplikácie vo verzii 1.4.1 obsahuje 345 komponentov, z toho 181 knižníc pre Android, 150 balíčkov jazyka Dart, 13 balíčkov Swift Package Manager a jeden balíček CocoaPods.
+
+\begin{lstlisting}[caption={Komponent v SBOM vo formáte CycloneDX},label=list:sbom_component]
+{
+  "type": "library",
+  "bom-ref": "pkg:maven/com.google.guava/guava@33.7.2-android",
+  "name": "guava",
+  "group": "com.google.guava",
+  "version": "33.7.2-android",
+  "purl": "pkg:maven/com.google.guava/guava@33.7.2-android"
+}
+\end{lstlisting}
+
+\subsection{Kontrola zraniteľností}
+Vygenerovaný SBOM následne kontrolujem nástrojom OSV-Scanner, ktorý každý komponent vyhľadá v databáze OSV.dev. Verzia nástroja je pevne určená a pri inštalácii sa overuje kontrolný súčet stiahnutého súboru. OSV-Scanner skončí s chybou pri akomkoľvek náleze, preto o výsledku kontroly rozhoduje ďalší skript. Ten kontrolu označí za neúspešnú iba vtedy, keď nájde zraniteľnosť s vysokou alebo kritickou závažnosťou, teda so skóre CVSS aspoň 7,0, pre ktorú už zároveň existuje opravená verzia. Ostatné zraniteľnosti, teda tie so strednou alebo nízkou závažnosťou alebo bez dostupnej opravy, sa vo výsledku zobrazia, no kontrolu nezastavia. Kontrola, ktorá by zlyhávala aj na problémoch, s ktorými sa v danej chvíli nedá nič urobiť, by sa totiž rýchlo začala ignorovať.
+
+Ostatným obmedzením je ekosystém CocoaPods, ktorého balíčky OSV-Scanner nekontroluje. V súčasnosti ide len o lokálny balíček samotného Flutteru, no pokiaľ by do projektu pribudol ďalší, bol by v SBOM síce uvedený, ale nekontrolovaný.
+
+\subsection{Spúšťanie kontroly a aktualizácie závislostí}
+Generovanie SBOM a kontrola zraniteľností bežia v samostatnom workflowe v GitHub Actions. Ten sa spúšťa každý týždeň, ručne a pri vydaní novej verzie aplikácie, kedy sa SBOM zároveň priloží k vydaniu danej verzie v repozitári. Pri pull requestoch sa zámerne nespúšťa. Nová zraniteľnosť sa totiž v projekte objaví vtedy, keď pribudne do databázy, a nie pri zmene kódu. Okrem toho je jediný počítač Mac, na ktorom pipeline beží, už vyťažený zostavovaním aplikácie a systémovými testami. Vydanie aplikácie na výsledok kontroly nečaká, takže neúspešná kontrola je viditeľná, no vydanie nezablokuje.
+
+Na samotné aktualizácie závislostí využívam službu Dependabot, ktorá každý týždeň vytvára pull requesty s novými verziami balíčkov jazyka Dart, pluginov nástroja Gradle a akcií GitHub Actions. Súvisiace aktualizácie sú zoskupené, napríklad všetky balíčky Firebase sa aktualizujú naraz, aby počet otvorených pull requestov zostal malý. Takéto pull requesty prechádzajú rovnakou pipeline ako ostatné zmeny.
+
+\subsection{Nájdená zraniteľnosť}
+Pri prvých behoch kontroly bola nájdená zraniteľnosť GHSA-xxph-c9ww-hj94 (CVE-2026-102554) v knižnici Guava vo verzii 32.1.3-android. Ide o zraniteľnosť pri deserializácii, ktorá umožňuje vyvolať nekontrolovanú alokáciu pamäte a tým pád aplikácie. Databáza ju označuje vysokou závažnosťou a opravená je vo verzii 33.7.2-android. \cite{ghsa_guava} Knižnicu Guava aplikácia priamo nepoužíva. Dostala sa do nej cez reťazec \texttt{cloud\_firestore}, \texttt{firebase-firestore} a gRPC, ktorý vyžaduje práve zraniteľnú verziu. Keďže používaná verzia Firebase opravenú verziu ešte neprinášala, vynútil som ju obmedzením v konfigurácii zostavenia pre Android (výpis \ref{list:guava}). Po tejto úprave posledná kontrola nenašla žiadnu známu zraniteľnosť.
+
+\begin{lstlisting}[caption={Vynútenie opravenej verzie knižnice Guava},label=list:guava]
+dependencies {
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-android") {
+            because("GHSA-xxph-c9ww-hj94 is fixed in 33.7.2-android")
+        }
+    }
+}
+\end{lstlisting}
+
 \section{Využitie nástrojov umelej inteligencie}
 Počas implementácie som využíval nástroje umelej inteligencie na generovanie opakujúceho sa kódu a na hľadanie a opravu chýb. Pri generovaní opakujúceho sa kódu si nástroje poradili s vysokou úspešnosťou, no vygenerovaný kód bolo vždy potrebné upraviť, aby spĺňal požiadavky projektu. Pri oprave chýb boli výsledky na začiatku vývoja výrazne horšie. Nástroje často generovali nefunkčný alebo neefektívny kód a pri analýze kódu nedokázali identifikovať príčinu problému.
 
-Implementácia prebiehala dlhšiu dobu, počas ktorej došlo k výraznému posunu v oblasti umelej inteligencie. V závere implementácie som nástroje umelej inteligencie využíval na generovanie kódu aj opravu chýb s výrazne lepšími výsledkami.
+Implementácia prebiehala dlhšiu dobu, počas ktorej sa oblasť umelej inteligencie výrazne posunula. V závere implementácie som nástroje umelej inteligencie využíval na generovanie kódu aj opravu chýb s výrazne lepšími výsledkami.

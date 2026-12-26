@@ -1,13 +1,13 @@
 \chapter{Testovanie}
 \begin{chapterabstract}
-Táto kapitola popisuje overenie aplikácie z dvoch strán. Používateľské testovanie overuje použiteľnosť a prebiehalo v troch fázach, od LoFi prototypu po iteratívne testovanie nasadenej aplikácie. Automatizované testovanie overuje správnosť na úrovni jednotiek, bezpečnostných pravidiel aj celých používateľských scenárov. Záver kapitoly zhŕňa, ako boli overené jednotlivé požiadavky.
+Táto kapitola sa venuje testovaniu aplikácie, ktoré slúži na overenie jej kvality. Aplikáciu som overoval z dvoch strán. Používateľským testovaním som overoval použiteľnosť a prebiehalo v troch fázach, od LoFi prototypu až po iteratívne testovanie nasadenej aplikácie. Automatizovaným testovaním som overoval správnosť na úrovni jednotiek, bezpečnostných pravidiel aj celých používateľských scenárov. Na záver kapitoly zhŕňam, ako boli overené jednotlivé požiadavky.
 \end{chapterabstract}
 
 \section{Používateľské testovanie}
 Používateľské testovanie prebiehalo v troch fázach. Prvou bolo testovanie LoFi prototypu, ktoré sa zameriavalo na logické členenie aplikácie a navigáciu. Druhou bolo skupinové testovanie vyvíjanej aplikácie so skautmi a radcami. V tretej fáze som prešiel na iteratívne testovanie s menším počtom testerov, pri ktorom nájdené chyby opravujem priebežne medzi jednotlivými sedeniami.
 
 \subsection{Priebeh testovania}
-Každé sedenie malo rovnakú štruktúru. Tester najprv vyplnil vstupný dotazník, potom plnil testovacie scenáre na zariadení a na záver vyplnil dotazník spätnej väzby. Pred začiatkom bol oboznámený s cieľom testovania a so skutočnosťou, že neúspech pri plnení scenára nie je jeho chybou, ale chybou aplikácie. Počas plnenia scenárov som testera pozoroval a zapisoval si miesta, kde zaváhal alebo postupoval inak, ako som očakával.
+Každé sedenie malo rovnakú štruktúru. Tester najprv vyplnil vstupný dotazník, potom plnil testovacie scenáre na zariadení a na záver vyplnil dotazník spätnej väzby. Pred začiatkom som ho oboznámil s cieľom testovania a s tým, že neúspech pri plnení scenára nie je jeho chybou, ale chybou aplikácie. Počas plnenia scenárov som testera pozoroval a zapisoval si miesta, kde zaváhal alebo postupoval inak, ako som očakával.
 
 Keďže väčšinu testerov tvorili maloletí, výsledky v práci uvádzam anonymizovane a testeri sú označení iba poradovým číslom T1 až T7.
 
@@ -30,7 +30,7 @@ Na získanie spätnej väzby som použil dotazník s otázkami na celkový dojem
 \end{enumerate}
 
 \subsection{Testovacie scenáre}
-Scenáre vychádzajú z prípadov použitia z analýzy. Každý tester plnil scenáre člena a tester, ktorý už radcuje alebo s radcovaním začína, aj scenáre radcu.
+Testovacie scenáre vychádzajú z prípadov použitia z analýzy. Každý tester plnil scenáre člena a tester, ktorý už radcuje alebo s radcovaním začína, plnil aj scenáre radcu.
 
 Testovací scenár pre radcov:
 \begin{enumerate}
@@ -60,10 +60,10 @@ Výsledok každého scenára som hodnotil jednou z troch úrovní:
 \end{description}
 
 \section{Testovanie LoFi prototypu}
-Testovanie LoFi prototypu prebiehalo s jedným testerom a zameriavalo sa na logické členenie aplikácie a navigáciu. Tester mal za úlohu prechádzať medzi obrazovkami prototypu a ukázať, kde by hľadal jednotlivé funkcie. Výsledky slúžili ako vstup do tvorby HiFi prototypu.
+Testovanie LoFi prototypu prebiehalo s jedným testerom a zameriaval som sa pri ňom na logické členenie aplikácie a navigáciu. Tester mal za úlohu prechádzať medzi obrazovkami prototypu a ukázať, kde by hľadal jednotlivé funkcie. Výsledky slúžili ako vstup do tvorby HiFi prototypu.
 
 \section{Prvá fáza testovania aplikácie}
-Prvú fázu som realizoval so šiestimi dobrovoľníkmi z radov skautov vo veku 12 až 18 rokov. Testovanie malo kvalitatívny charakter, ktorého cieľom je odhaliť problémy použiteľnosti, nie ich štatisticky merať. Počet testerov som preto volil tak, aby každý ďalší tester ešte prinášal nové zistenia. Podľa Pavlíčka päť účastníkov odhalí približne 75~\% chýb používateľského rozhrania a ďalšie zvyšovanie ich počtu už neprináša podstatne lepší výsledok, pretože ďalší testeri prevažne opakujú už nájdené problémy. Autori z vlastnej praxe odporúčajú osem účastníkov, čo zároveň vytvára rezervu pre prípad, že niektorý z nich test nedokončí.\cite{usability_testing} Šiesti testeri sa tak pohybujú v rozmedzí, v ktorom testovanie ešte odhaľuje nové problémy, kým ďalší testeri by už prevažne opakovali nájdené zistenia. Zodpovedá tomu aj priebeh prvej fázy, v ktorej sa hlavné problémy, napríklad nevýrazné tlačidlá alebo nejasné gestá, opakovali u viacerých testerov. Testovanie prebehlo v priestoroch klubovne jedného zo skautských zborov v Bratislave, pretože ide o prostredie, v ktorom sa skauti bežne stretávajú. Profil testerov je v tabuľke \ref{tab:testeri1}.
+Prvú fázu som realizoval so šiestimi dobrovoľníkmi z radov skautov vo veku 12 až 18 rokov. Testovanie malo kvalitatívny charakter, čo znamená, že jeho cieľom bolo odhaliť problémy použiteľnosti, nie ich štatisticky merať. Počet testerov som preto volil tak, aby každý ďalší tester ešte prinášal nové zistenia. Podľa Pavlíčka päť účastníkov odhalí približne 75~\% chýb používateľského rozhrania a ďalšie zvyšovanie ich počtu už neprináša podstatne lepší výsledok, pretože ďalší testeri prevažne opakujú už nájdené problémy. Autori z vlastnej praxe odporúčajú osem účastníkov, čo zároveň vytvára rezervu pre prípad, že niektorý z nich test nedokončí.\cite{usability_testing} Šiesti testeri sa tak pohybujú v rozmedzí, v ktorom testovanie ešte odhaľuje nové problémy, kým ďalší testeri by už prevažne opakovali nájdené zistenia. Zodpovedá tomu aj priebeh prvej fázy, v ktorej sa hlavné problémy, napríklad nevýrazné tlačidlá alebo nejasné gestá, opakovali u viacerých testerov. Testovanie prebehlo v priestoroch klubovne jedného zo skautských zborov v Bratislave, pretože práve v takom prostredí sa skauti bežne stretávajú. Profil testerov je v tabuľke \ref{tab:testeri1}.
 
 \begin{table}[htbp]
     \centering
@@ -133,24 +133,24 @@ Odpovede z dotazníka po testovaní sú v tabuľke \ref{tab:dotaznik1}. Celkový
 \end{table}
 
 \subsection{Vyhodnotenie prvej fázy}
-Prehliadanie programu a základné scenáre zvládli takmer všetci testeri. Testeri oceňovali najmä prehľadnosť programu a to, že pri jeho plnení nepotrebujú tlačenú príručku. Výsledky však zároveň ukázali tri slabé miesta.
+Prehliadanie programu a základné scenáre zvládli takmer všetci testeri a aplikácia bola hodnotená všeobecne kladne. Testeri oceňovali najmä prehľadnosť programu a to, že pri jeho plnení nepotrebujú tlačenú príručku. Počas testovania však vyšli najavo tri slabé miesta.
 
-Najslabším bol piaty scenár radcu, teda zobrazenie progresu celej družiny vo vybranej úlohe, ktorý úspešne splnil iba jeden zo šiestich testerov. Tabuľka progresu bola po otvorení prázdna a radca si musel sám zvoliť členov aj úlohy, ktoré chce sledovať. Pridanie predvolene zvolených hodnôt alebo výrazného tlačidla pri prázdnej tabuľke by znížilo mentálnu záťaž a zlepšilo viditeľnosť stavu systému.
+Najslabším bol piaty scenár radcu, teda zobrazenie progresu celej družiny vo vybranej úlohe, ktorý úspešne splnil iba jeden zo šiestich testerov. Príčinou bolo, že tabuľka progresu bola po otvorení prázdna a radca si musel sám zvoliť členov aj úlohy, ktoré chce sledovať. Pridanie predvolene zvolených hodnôt alebo výrazného tlačidla pri prázdnej tabuľke by znížilo mentálnu záťaž a zlepšilo viditeľnosť stavu systému.
 
 Druhým slabým miestom bol piaty scenár člena, teda založenie vlastnej družiny popri členstve v inej družine. Výsledok dosiahli všetci testeri, no žiadny z nich očakávanou cestou, pretože možnosť založiť ďalšiu družinu nebola z obrazovky družiny zrejmá.
 
-Tretím slabým miestom boli ovládacie prvky. Tlačidlá s ikonami boli málo výrazné a splývali s textom, čo uviedli traja testeri. Akcie vykonávané gestom potiahnutia boli nejasné a niektorým testerom prekážali. Pridanie ďalších tlačidiel by zmenšilo využiteľný priestor na obrazovke, preto by vhodnejším riešením bol jednorazový návod pri prvom spustení aplikácie, ktorý navrhli aj dvaja testeri. Tento návod zatiaľ implementovaný nie je a zostáva súčasťou budúceho vývoja.
+Ostatným slabým miestom boli ovládacie prvky. Tlačidlá s ikonami boli málo výrazné a splývali s textom, čo uviedli traja testeri. Akcie vykonávané gestom potiahnutia boli nejasné a niektorým testerom prekážali. Pridanie ďalších tlačidiel by zmenšilo využiteľný priestor na obrazovke, preto by vhodnejším riešením bol jednorazový návod pri prvom spustení aplikácie, ktorý navrhli aj dvaja testeri. Tento návod zatiaľ implementovaný nie je a zostáva súčasťou budúceho vývoja.
 
 Po testovaní na kontrolovanom zariadení si testeri mohli aplikáciu nainštalovať na vlastné zariadenia. Rôzne veľkosti displejov odhalili chýbajúce posúvanie obsahu na niektorých obrazovkách pri menších displejoch.
 
 \section{Druhá fáza testovania aplikácie}
-Po prvej fáze som zmenil prístup. Namiesto jedného veľkého skupinového testovania pokračujem iteratívne s menším počtom testerov. Chyby nájdené pri jednom sedení opravím a ďalší tester už testuje opravenú verziu, takže sa rovnaká chyba neodhaľuje opakovane. Zároveň som do testovania zapojil dospelých vedúcich, ktorí v prvej fáze chýbali. V tejto fáze pribudol aj šiesty scenár radcu s virtuálnym členom.
+Na základe skúseností z prvej fázy som zmenil prístup k testovaniu. Namiesto jedného veľkého skupinového testovania pokračujem iteratívne s menším počtom testerov. Chyby nájdené pri jednom sedení opravím a ďalší tester už testuje opravenú verziu, takže sa rovnaká chyba neodhaľuje opakovane. Zároveň som do testovania zapojil dospelých vedúcich, ktorí v prvej fáze chýbali. Okrem toho v tejto fáze pribudol aj šiesty scenár radcu s virtuálnym členom.
 
 Prvou testerkou druhej fázy (T7) bola dospelá vedúca vo veku 25 rokov s približne dvanásťročnou skúsenosťou so smartfónom. V minulosti bola v skautingu aktívna často, v súčasnosti výnimočne, a venuje sa plneniu programu aj radcovaniu.
 
 Testerka splnila úspešne všetky scenáre člena aj radcu okrem štvrtého scenára radcu, ktorý splnila čiastočne. Príčinou bolo nepozorné prečítanie zadania scenára, nie ovládanie aplikácie. Celkový zážitok ohodnotila známkou 7 a navigáciu medzi obrazovkami ako stredne jednoduchú. Pozitívne hodnotila sociálny aspekt aplikácie a jej motivačný charakter. Navrhla presmerovanie z obrazovky Moja družina do nastavení aktívnej družiny, nápovedu v aplikácii a vysvetľujúci dialóg na obrazovke Moje úlohy.
 
-Keďže ide o skúsenú používateľku aj radkyňu, odhalila viacero problémov, ktoré mladším testerom unikli. Zoskupil som ich do kategórií v tabuľke \ref{tab:problemy2}.
+Keďže ide o skúsenú používateľku aj radkyňu, odhalila viacero problémov, ktoré mladším testerom unikli. Tieto problémy som zoskupil do kategórií v tabuľke \ref{tab:problemy2}.
 
 \begin{table}[htbp]
     \centering
@@ -170,10 +170,10 @@ Keďže ide o skúsenú používateľku aj radkyňu, odhalila viacero problémov
 Niektoré zistenia potvrdzujú problémy z prvej fázy, najmä nevýrazné tlačidlá a nejasné gestá. Nové sú hlavne problémy so spätnou väzbou a s družinovou časťou, ktoré mladší testeri nemohli odhaliť, pretože družinu nevedú. Chýbajúcu odozvu pri splnení úlohy som už opravil: po splnení úlohy sa zobrazí krátke oznámenie v spodnej časti obrazovky (snackbar). Opravy ďalších problémov a ďalšie sedenia druhej fázy prebiehajú priebežne.
 
 \section{Automatizované testovanie}
-Automatizované testy som rozdelil podľa veľkosti testovanej časti do troch úrovní: jednotkové a widget testy, testy bezpečnostných pravidiel a systémové testy celých scenárov. Jednotkové, widget a systémové testy sa spúšťajú automaticky pri každom pull requeste.
+Okrem používateľského testovania som počas vývoja písal aj automatizované testy. Rozdelil som ich podľa veľkosti testovanej časti do troch úrovní: jednotkové a widget testy, testy bezpečnostných pravidiel a systémové testy celých scenárov. Jednotkové, widget a systémové testy sa spúšťajú automaticky pri každom pull requeste.
 
 \subsection{Statická analýza}
-Prvým krokom pipeline je statická analýza nástrojom \texttt{flutter analyze}, ktorý kontroluje kód podľa sady pravidiel \texttt{flutter\_lints}. Zachytí napríklad nepoužívané importy, chýbajúce ošetrenie hodnoty \texttt{null} alebo použitie zastaraných rozhraní ešte pred spustením testov.
+Prvým krokom pipeline je statická analýza nástrojom \texttt{flutter analyze}, ktorý kontroluje kód podľa sady pravidiel \texttt{flutter\_lints}. Tá zachytí napríklad nepoužívané importy, chýbajúce ošetrenie hodnoty \texttt{null} alebo použitie zastaraných rozhraní ešte pred spustením testov.
 
 \subsection{Jednotkové a widget testy}
 Jednotkové a widget testy som písal pomocou knižnice \texttt{flutter\_test}, ktorá je súčasťou Flutteru. Jednotkové testy overujú logiku bez používateľského rozhrania. Widget testy vykreslia obrazovku alebo jej časť vo virtuálnom prostredí a overujú, čo sa zobrazí a ako obrazovka reaguje na akcie používateľa. Ich počty podľa testovanej oblasti sú v tabuľke \ref{tab:unit_testy}.
@@ -197,7 +197,7 @@ Jednotkové a widget testy som písal pomocou knižnice \texttt{flutter\_test}, 
     \label{tab:unit_testy}
 \end{table}
 
-Aby bolo možné testovať aj kód, ktorý pracuje s Firebase, časovačmi alebo sieťou, má aplikácia v kóde testovacie vstupné body. Poskytovatelia stavu prijímajú svoje závislosti ako voliteľné parametre a v teste dostanú jednoduché náhrady. Sťahovanie obsahu programu dostane namiesto skutočného HTTP klienta podvrhnutý klient, ktorý vráti pripravené odpovede. Vďaka tomu je možné otestovať aj poškodený manifest alebo stav, keď GitHub ešte vracia starú verziu obsahu. Testy, ktoré závisia od času, bežia pomocou knižnice \texttt{fake\_async}, ktorá umožňuje posúvať virtuálny čas bez čakania. Výpis \ref{list:test_sharedstream} ukazuje test zdieľaného listenera z výpisu \ref{list:sharedstream}. Test overuje, že zlyhaný listener sa po sekunde znova otvorí a obrazovka opäť dostáva nové hodnoty.
+Aby bolo možné testovať aj kód, ktorý pracuje s Firebase, časovačmi alebo sieťou, pridal som do aplikácie testovacie vstupné body. Poskytovatelia stavu prijímajú svoje závislosti ako voliteľné parametre a v teste dostanú jednoduché náhrady. Sťahovanie obsahu programu dostane namiesto skutočného HTTP klienta podvrhnutý klient, ktorý vráti pripravené odpovede. Vďaka tomu je možné otestovať aj poškodený manifest alebo stav, keď GitHub ešte vracia starú verziu obsahu. Testy, ktoré závisia od času, bežia pomocou knižnice \texttt{fake\_async}, ktorá umožňuje posúvať virtuálny čas bez čakania. Výpis \ref{list:test_sharedstream} ukazuje test zdieľaného listenera z výpisu \ref{list:sharedstream}. Test overuje, že zlyhaný listener sa po sekunde znova otvorí a obrazovka opäť dostáva nové hodnoty.
 
 \begin{lstlisting}[language=Dart,caption={Test obnovy zdieľaného listenera po chybe},label=list:test_sharedstream]
 test('a listener that fails is reopened while screens still watch', () {
@@ -246,7 +246,7 @@ test('a leader code makes a leader', async () => {
 });
 \end{lstlisting}
 
-Testy pravidiel sa zatiaľ spúšťajú ručne, v pipeline zaradené nie sú. Ich zaradenie do priebežnej integrácie je súčasťou budúceho vývoja.
+Testy pravidiel zatiaľ spúšťam ručne a v pipeline zaradené nie sú. Ich zaradenie do priebežnej integrácie je súčasťou budúceho vývoja.
 
 \subsection{Systémové testy}
 Celé používateľské scenáre overujú systémové testy v nástroji Maestro\cite{maestro_docs}. Maestro ovláda skutočnú zostavenú aplikáciu na emulátore Androidu alebo simulátore iOS rovnako ako používateľ: ťuká na prvky podľa ich textu, vypĺňa polia a overuje, čo je zobrazené. Opakujúce sa kroky, napríklad registrácia, prihlásenie alebo založenie družiny, sú vyčlenené do znovupoužiteľných podtokov. Väčšina tokov priamo automatizuje scenáre z používateľského testovania, takže každá zmena aplikácie sa overí na rovnakých scenároch, aké plnili testeri. Zoznam tokov je v tabuľke \ref{tab:maestro}.
@@ -271,7 +271,7 @@ Celé používateľské scenáre overujú systémové testy v nástroji Maestro\
     \label{tab:maestro}
 \end{table}
 
-Systémové testy bežia v pipeline na emulátore Androidu aj na simulátore iOS. Ich obmedzením je, že pracujú so skutočným projektom Firebase. Každý beh vytvára nové testovacie účty a družiny, ktoré v produkčnej databáze zostávajú. Oddelenie testovacieho prostredia, napríklad nasmerovaním testovacích zostavení na emulátor alebo na samostatný projekt Firebase, je súčasťou budúceho vývoja.
+Systémové testy bežia v pipeline na emulátore Androidu aj na simulátore iOS. Ich obmedzením však je, že pracujú so skutočným projektom Firebase. Každý beh vytvára nové testovacie účty a družiny, ktoré v produkčnej databáze zostávajú. Oddelenie testovacieho prostredia, napríklad nasmerovaním testovacích zostavení na emulátor alebo na samostatný projekt Firebase, je súčasťou budúceho vývoja.
 
 \subsection{Priebežná integrácia}
 Testy sú zaradené do pipeline v službe GitHub Actions, ktorá sa spúšťa pri každom pull requeste a pred každým vydaním. Pipeline postupuje od najrýchlejších testov k najpomalším:
@@ -280,10 +280,10 @@ Testy sú zaradené do pipeline v službe GitHub Actions, ktorá sa spúšťa pr
     \item zostavenie aplikácie pre Android a spustenie systémových testov na emulátore,
     \item zostavenie aplikácie pre iOS a spustenie systémových testov na simulátore.
 \end{enumerate}
-Zostavenie a systémové testy sa spustia iba vtedy, ak prejde prvý krok.
+Zostavenie a systémové testy sa spustia iba vtedy, ak prejde prvý krok. Mimo tejto pipeline beží raz týždenne aj kontrola známych zraniteľností v závislostiach aplikácie, ktorá je opísaná v sekcii \ref{sec:impl_sbom}.
 
 \section{Overenie požiadaviek}
-Tabuľka \ref{tab:overenie} uvádza, ako bola overená každá požiadavka z analýzy. Väčšina funkčných požiadaviek je overená systémovým testom aj používateľským testovaním. Požiadavky, ktoré systémové testy nepokrývajú, sú overené jednotkovými testami, testami pravidiel alebo ručne.
+Na záver som v tabuľke \ref{tab:overenie} zhrnul, ako bola overená každá požiadavka z analýzy. Väčšina funkčných požiadaviek je overená systémovým testom aj používateľským testovaním. Požiadavky, ktoré systémové testy nepokrývajú, sú overené jednotkovými testami, testami pravidiel alebo ručne.
 
 \begin{table}[htbp]
     \centering

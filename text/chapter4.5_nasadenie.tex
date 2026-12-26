@@ -1,9 +1,9 @@
 \chapter{Nasadenie}
 \begin{chapterabstract}
-Táto kapitola popisuje nasadenie systému do prevádzky: backendu na platforme Firebase, obsahu programu do verejného repozitára a klientskej aplikácie do obchodov s aplikáciami. Popisuje aj automatizovaný proces vydávania nových verzií a na záver vyhodnocuje používanie aplikácie od jej zverejnenia.
+V tejto kapitole opisujem nasadenie systému do prevádzky, a to backendu na platforme Firebase, obsahu programu do verejného repozitára a klientskej aplikácie do obchodov s aplikáciami. Ďalej je opísaný automatizovaný proces vydávania nových verzií a na záver kapitoly vyhodnocujem používanie aplikácie od jej zverejnenia.
 \end{chapterabstract}
 
-Systém sa skladá z niekoľkých častí, ktoré sa nasadzujú nezávisle. Ich rozmiestnenie zobrazuje diagram nasadenia na obrázku \ref{fig:nasadenie}. Klientska aplikácia sa do zariadení dostáva cez obchody Google Play a App Store. Za behu komunikuje cez HTTPS s projektom Firebase, ktorý zahŕňa Firebase Authentication, Cloud Firestore a Firebase Crashlytics, a s verejným repozitárom obsahu programu na GitHube.
+Systém sa skladá z niekoľkých častí, ktoré sa nasadzujú nezávisle od seba. Ich rozmiestnenie je zobrazené na diagrame nasadenia na obrázku \ref{fig:nasadenie}. Klientska aplikácia sa do zariadení dostáva cez obchody Google Play a App Store. Za behu komunikuje cez HTTPS s projektom Firebase, ktorý zahŕňa Firebase Authentication, Cloud Firestore a Firebase Crashlytics, a s verejným repozitárom obsahu programu na GitHube.
 
 \begin{figure}[htbp]
     \centering
@@ -13,20 +13,20 @@ Systém sa skladá z niekoľkých častí, ktoré sa nasadzujú nezávisle. Ich 
 \end{figure}
 
 \section{Backend}
-Backend beží v jednom projekte Firebase v bezplatnom pláne Spark (\ref{req:cost}). Keďže nejde o vlastný server, nasadenie backendu znamená iba nastavenie služieb projektu a nasadenie bezpečnostných pravidiel. Pravidlá sú uložené v repozitári aplikácie v súbore \texttt{firestore.rules} a do projektu sa nasadzujú nástrojom Firebase CLI. Sú tak verzované spolu s kódom, ktorý od nich závisí, a každá ich zmena prechádza rovnakým pull requestom ako zmena aplikácie.
+Backend beží v jednom projekte Firebase v bezplatnom pláne Spark (\ref{req:cost}). Keďže nejde o vlastný server, nasadenie backendu znamená iba nastaviť služby projektu a nasadiť bezpečnostné pravidlá. Pravidlá sú uložené v repozitári aplikácie v súbore \texttt{firestore.rules} a do projektu sa nasadzujú nástrojom Firebase CLI. Vďaka tomu sú verzované spolu s kódom, ktorý od nich závisí, a každá ich zmena prechádza rovnakým pull requestom ako zmena aplikácie.
 
-Jediný dokument, ktorý sa po nasadení upravuje ručne, je konfiguračný dokument \texttt{config/app}. Obsahuje aktuálnu verziu obsahu programu a minimálnu podporovanú verziu aplikácie. Minimálnu verziu nastavuje samostatný workflow v GitHub Actions, ktorý sa spúšťa ručne po tom, ako je nová verzia dostupná v obchode, a ktorý minimálnu verziu nikdy nezníži.
+Jediným dokumentom, ktorý sa po nasadení upravuje ručne, je konfiguračný dokument \texttt{config/app}. Obsahuje aktuálnu verziu obsahu programu a minimálnu podporovanú verziu aplikácie. Minimálnu verziu nastavuje samostatný workflow v GitHub Actions, ktorý sa spúšťa ručne po tom, ako je nová verzia dostupná v obchode, a ktorý minimálnu verziu nikdy nezníži.
 
 \section{Obsah programu}
 Obsah programu je uložený vo verejnom repozitári na GitHube (sekcia \ref{sec:impl_obsah}). Novú verziu obsahu zverejním tak, že zmenené súbory nahrám do hlavnej vetvy repozitára, pomocný skript vygeneruje nový manifest s kontrolnými súčtami a v dokumente \texttt{config/app} zvýšim číslo verzie obsahu. Aplikácie si obsah stiahnu na pozadí a použijú ho pri ďalšom spustení. Pred vydaním novej verzie aplikácie sa aktuálny obsah z repozitára pribalí aj do samotnej aplikácie, aby ho nové inštalácie nemuseli sťahovať.
 
 \section{Vydávanie aplikácie}
-Nové verzie aplikácie vydávam pomocou workflowu v GitHub Actions, ktorý sa spúšťa ručne. Pri spustení sa volí platforma a v prípade Androidu aj kanál Google Play, teda interné, uzavreté, otvorené alebo produkčné vydanie. Workflow najprv spustí celú pipeline priebežnej integrácie vrátane systémových testov a až po jej úspechu zostaví aplikáciu a nahrá ju do obchodu. Verzia, ktorá neprejde testami, sa tak k používateľom nedostane.
+Nové verzie aplikácie vydávam pomocou workflowu v GitHub Actions, ktorý sa spúšťa ručne. Pri spustení sa zvolí platforma a v prípade Androidu aj kanál Google Play, teda interné, uzavreté, otvorené alebo produkčné vydanie. Workflow najprv spustí celú pipeline priebežnej integrácie vrátane systémových testov a až po jej úspechu zostaví aplikáciu a nahrá ju do obchodu. Verzia, ktorá neprejde testami, sa tak k používateľom nedostane. Súbežne s vydaním sa vygeneruje aj SBOM danej verzie, ktorý sa priloží k vydaniu v repozitári na GitHube (sekcia \ref{sec:impl_sbom}).
 
 Číslo verzie je uložené na jedinom mieste, v súbore \texttt{pubspec.yaml}, z ktorého ho preberajú zostavenia pre Android aj iOS. Číslo zostavenia sa odvodzuje z poradového čísla behu workflowu, takže je vždy jedinečné, čo vyžadujú oba obchody.
 
 \subsection{Podpisovanie aplikácie pre Android}
-Flutter umožňuje zostaviť aplikáciu v režime pre vydanie, no Google Play prijíma iba balíky podpísané vlastným kľúčom. Predvolene je zostavenie podpísané ladiacim certifikátom, ktorý Google Play neakceptuje. Podpisový kľúč som preto vytvoril príkazom vo výpise \ref{list:keytool}.
+Flutter síce umožňuje zostaviť aplikáciu v režime pre vydanie, no Google Play prijíma iba balíky podpísané vlastným kľúčom. Predvolene je zostavenie podpísané ladiacim certifikátom, ktorý Google Play neakceptuje. Podpisový kľúč som preto vytvoril príkazom vo výpise \ref{list:keytool}.
 
 \begin{lstlisting}[language=bash,caption={Vytvorenie podpisového kľúča},label=list:keytool]
 keytool -genkey -v -keystore ~/upload-keystore.jks \
@@ -36,7 +36,7 @@ keytool -genkey -v -keystore ~/upload-keystore.jks \
 Cesta ku kľúču, jeho alias a heslá sa zostaveniu odovzdávajú v súbore \texttt{key.properties}, ktorý nie je súčasťou repozitára. Konfigurácia zostavenia pre Android ho načíta a použije pri podpisovaní verzie pre vydanie. Pri zostavení v GitHub Actions sa kľúč aj heslá načítajú zo šifrovaných premenných repozitára (secrets), z ktorých workflow pred zostavením vytvorí súbor kľúča a \texttt{key.properties}. Kľúč tak nikdy nie je uložený v repozitári.
 
 \section{Google Play}
-Na zverejnenie v Google Play bolo potrebné vytvoriť účet vývojára, pripraviť ikonu, snímky obrazovky a popis aplikácie a vyplniť informácie o spracovaní údajov. Pred verejným vydaním prebiehalo uzavreté testovanie s obmedzeným okruhom testerov. Verejne bola aplikácia v Google Play zverejnená 14. októbra 2026. Stránka aplikácie v obchode je zobrazená na obrázku \ref{google_play}.
+Na zverejnenie v Google Play som musel vytvoriť účet vývojára, pripraviť ikonu, snímky obrazovky a popis aplikácie a vyplniť informácie o spracovaní údajov. Pred verejným vydaním prebiehalo uzavreté testovanie s obmedzeným počtom testerov. Verejne bola aplikácia v Google Play zverejnená 14. októbra 2026. Stránka aplikácie v obchode je zobrazená na obrázku \ref{google_play}.
 
 \begin{figure}[htbp]
     \centering
@@ -50,12 +50,12 @@ Od verejného vydania som vydal dve aktualizácie. Verzia 1.2 priniesla Rangersk
 \section{App Store}
 Zverejnenie aplikácie v App Store sa mi v rámci práce nepodarilo stihnúť a zostáva súčasťou budúceho vývoja. Verzia pre iOS je zatiaľ dostupná iba cez platformu TestFlight, kam ju nahráva rovnaký workflow ako verziu pre Android.
 
-Plánované zverejnenie v App Store už ovplyvnilo niektoré požiadavky na aplikáciu. Pravidlá App Store vyžadujú, aby aplikácia, ktorá umožňuje vytvorenie účtu, umožnila aj jeho zmazanie priamo v aplikácii,\cite{app_store_guidelines} čo viedlo k požiadavke \ref{req:delete-account}. Príprava na kontrolu tiež viedla k zlepšeniu kontrastu farieb v aplikácii.
+Plánované zverejnenie v App Store však už ovplyvnilo niektoré požiadavky na aplikáciu. Pravidlá App Store vyžadujú, aby aplikácia, ktorá umožňuje vytvorenie účtu, umožnila aj jeho zmazanie priamo v aplikácii,\cite{app_store_guidelines} čo viedlo k požiadavke \ref{req:delete-account}. Príprava na kontrolu tiež viedla k zlepšeniu kontrastu farieb v aplikácii.
 
 \section{Metriky používania}
-Zverejnenie aplikácie som oznámil najmä vo vlastnom zbore, medzi ľuďmi, s ktorými som v priamom kontakte. Cieľom bolo udržať krátku dobu odozvy na problémy a získavať spätnú väzbu priamo od používateľov. Ďalšie šírenie som nechal na prirodzenom odporúčaní, aby metriky ukázali, či sa aplikácia odporúča ďalej.
+Zverejnenie aplikácie som oznámil najmä vo vlastnom zbore, medzi ľuďmi, s ktorými som v priamom kontakte. Cieľom bolo udržať krátku dobu odozvy na problémy a získavať spätnú väzbu priamo od používateľov. Ďalšie šírenie som nechal na odporúčaní medzi používateľmi, aby metriky ukázali, či si ju používatelia odporúčajú ďalej.
 
-Obrázok \ref{fig:metriky} zobrazuje dve metriky z konzoly Google Play za obdobie od 16. septembra do 13. decembra 2026. Prvou je počet zariadení, na ktorých je aplikácia nainštalovaná. Druhou sú mesační aktívni používatelia, teda počet používateľov, ktorí aplikáciu použili aspoň raz za posledných 30 dní. Zvislé čiary označujú verejné vydanie a obe aktualizácie.
+Na obrázku \ref{fig:metriky} sú zobrazené dve metriky z konzoly Google Play za obdobie od 16. septembra do 13. decembra 2026. Prvou je počet zariadení, na ktorých je aplikácia nainštalovaná. Druhou sú mesační aktívni používatelia, teda počet používateľov, ktorí aplikáciu použili aspoň raz za posledných 30 dní. Zvislé čiary označujú verejné vydanie a obe aktualizácie.
 
 \begin{figure}[htbp]
     \centering
@@ -84,6 +84,6 @@ Obrázok \ref{fig:metriky} zobrazuje dve metriky z konzoly Google Play za obdobi
     \label{fig:metriky}
 \end{figure}
 
-V období uzavretého testovania mala aplikácia stabilne 10 až 15 inštalácií. V polovici októbra klesol počet mesačných aktívnych používateľov na 5 až 6, pretože z 30-dňového okna vypadli testeri, ktorí aplikáciu používali iba počas uzavretého testovania. Po verejnom vydaní rástol počet inštalácií pomaly. Výraznejší rast nastal až po vydaní verzie 1.2 s Rangerským horizontom. Počet nainštalovaných zariadení dosiahol maximum 32 dňa 26. novembra a počet mesačných aktívnych používateľov maximum 28 dňa 22. novembra. Ku koncu sledovaného obdobia mala aplikácia 27 inštalácií a 19 mesačných aktívnych používateľov.
+V období uzavretého testovania mala aplikácia stabilne 10 až 15 inštalácií. V polovici októbra klesol počet mesačných aktívnych používateľov na 5 až 6, pretože z 30-dňového okna vypadli testeri, ktorí aplikáciu používali iba počas uzavretého testovania. Po verejnom vydaní rástol počet inštalácií len pomaly a výraznejší rast nastal až po vydaní verzie 1.2 s Rangerským horizontom. Počet nainštalovaných zariadení dosiahol maximum 32 dňa 26. novembra a počet mesačných aktívnych používateľov maximum 28 dňa 22. novembra. Ku koncu sledovaného obdobia mala aplikácia 27 inštalácií a 19 mesačných aktívnych používateľov.
 
-Absolútne čísla sú malé, čo zodpovedá zámerne obmedzenému šíreniu v rámci jedného zboru. Podstatnejší je pomer aktívnych používateľov k inštaláciám, ktorý sa od polovice novembra pohyboval približne medzi 0,7 a 1. Pomer môže krátkodobo presiahnuť 1, pretože mesační aktívni používatelia zahŕňajú aj tých, ktorí aplikáciu v posledných 30 dňoch použili a medzitým ju odinštalovali. Väčšina ľudí, ktorí si aplikáciu nainštalovali, ju teda aj aktívne používa. Aplikáciu si zároveň niektorí používatelia odinštalovali, pretože počet inštalácií klesol z maxima 32 na 27. Rast po vydaní Rangerského horizontu naznačuje, že pre používateľov je rozhodujúce, aby aplikácia pokrývala program ich vekovej kategórie.
+Absolútne čísla sú malé, čo však zodpovedá zámerne obmedzenému šíreniu v rámci jedného zboru. Podstatnejší je pomer aktívnych používateľov k inštaláciám, ktorý sa od polovice novembra pohyboval približne medzi 0,7 a 1. Pomer môže krátkodobo presiahnuť 1, pretože mesační aktívni používatelia zahŕňajú aj tých, ktorí aplikáciu v posledných 30 dňoch použili a medzitým ju odinštalovali. Väčšina ľudí, ktorí si aplikáciu nainštalovali, ju teda aj aktívne používa. Zároveň si niektorí používatelia aplikáciu odinštalovali, keďže počet inštalácií klesol z maxima 32 na 27. Rast po vydaní Rangerského horizontu naznačuje, že pre používateľov je rozhodujúce, aby aplikácia pokrývala program ich vekovej kategórie.

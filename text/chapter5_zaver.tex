@@ -1,18 +1,18 @@
 \chapter{Záver}
-V rámci tejto záverečnej práce bola navrhnutá, vytvorená, otestovaná a zverejnená mobilná aplikácia zameraná na skautov z prostredia Slovenského skautingu. Obsahom aplikácie je ako programová ponuka tak aj podpora pre družinovú spoluprácu.
+Cieľom mojej práce bolo navrhnúť, implementovať a otestovať aplikáciu, ktorá členom Slovenského skautingu sprístupní programovú ponuku organizácie a radcom zjednoduší sledovanie pokroku členov ich družiny. V rámci práce bola navrhnutá, vytvorená, otestovaná a zverejnená mobilná aplikácia, ktorej obsahom je programová ponuka aj podpora pre družinovú spoluprácu.
 
-Ciele práce boli naplnené a dokonca zverejnením aplikácie táto práca predčila svoje ciele. Pomocou postupnej inkrementácie prototypov sa použiteľnosť aplikácie úkazala ako dostatočná a nový používatelia spĺňali testovacie scénare bez žiadnych problémov.
+Ciele práce boli naplnené a zverejnením aplikácie práca svoje ciele dokonca predčila. Vďaka postupnému zdokonaľovaniu prototypov sa použiteľnosť aplikácie ukázala ako dostatočná a noví používatelia plnili testovacie scenáre bez väčších problémov.
 
-Pri návrhu boli zohľadnené požiadavky ktoré vzišli z analýzy a bolo navrhnuté robustné riešenie systému. Na základe brandingu Slovenského skautingu bolo navrhnuté aj používateľské rozhranie ktoré zohľadnilo rôzny vek a prostredie v ktorom sa bude aplikácia používať. Návrh zároveň zvládol vyriešit aj obmedzenia dané neziskovým prostredím.
+V rámci práce bola najprv prevedená analýza existujúcich riešení a cieľovej skupiny, z ktorej vzišli požiadavky na aplikáciu. Na základe týchto požiadaviek bol vypracovaný návrh robustného riešenia systému. Podľa vizuálnej identity Slovenského skautingu bolo navrhnuté aj používateľské rozhranie, ktoré zohľadňuje rôzny vek používateľov a prostredie, v ktorom sa bude aplikácia používať. Návrh zároveň vyriešil aj obmedzenia, ktoré vyplývajú z neziskového prostredia.
 
-Samotná implementácia práce využila moderné technológie ktoré umožnili využitie rovnakého zdrojového kódu na viacerých cieľových platformách. Zároveň pri implementácii boli zohľadnené a implementované bezpečnostné opatrenia aby sa zabránilo zneužitiu dát používateľov.
+Pri implementácii som využil moderné technológie, ktoré umožnili použiť rovnaký zdrojový kód na viacerých cieľových platformách. Zároveň som pri implementácii zohľadnil a implementoval bezpečnostné opatrenia, aby sa zabránilo zneužitiu dát používateľov.
 
-Verifikačné testovanie aplikácie bolo nedielnou súčasťou vývoja a automatické testy boli implementované spolu so samotnou aplikáciou. Viacero fáz používateľského testovania pomohli doladiť použiteľnosť aplikácie aby bola intuitívna a jednoduchá na použitie.
+Testovanie aplikácie bolo neoddeliteľnou súčasťou vývoja a automatické testy som implementoval spolu so samotnou aplikáciou. Viacero fáz používateľského testovania pomohlo doladiť použiteľnosť aplikácie tak, aby bola intuitívna a jednoduchá na použitie.
 
-Od bodu kedy aplikácia splňovala všetky svoje požiadavky ktoré musela obsahovať prebehlo aj jej zverejnenie a postupný nárast používateľov. V rámci práce bolo zhodnotených aj prvých pár mesiacov používania aplikácie používateľmi. V rámci práce prebehlo aj pár aktualizácií aplikácie ktoré priniesli nové časti programu do aplikácie.
+Keď aplikácia spĺňala všetky požiadavky, ktoré musela obsahovať, prebehlo aj jej zverejnenie a postupne pribúdali používatelia. Na záver práce boli zhodnotené prvé mesiace používania aplikácie. Počas tohto obdobia som vydal aj niekoľko aktualizácií, ktoré do aplikácie priniesli nové časti programu.
 
 \section{Budúci vývoj}
-Súčasťou budúceho vývoja bude prinášať nové prvky programu ktoré prinášajú svoje vlastné mechaniky a nespadajú do zaužívaného prostredia v rámci programu Slovenského skautingu. Ďalšou podstatnou časťou je monitorovanie zraniteľností a zlepšovanie bezpečnosti aplikácie s vývojom technológií. Z práce zároveň vyplývajú tieto konkrétne kroky:
+Súčasťou budúceho vývoja bude dopĺňanie ďalších prvkov programu, ktoré majú vlastné mechaniky a nezapadajú do zaužívanej štruktúry programu Slovenského skautingu. Ďalšou podstatnou časťou je monitorovanie zraniteľností a zlepšovanie bezpečnosti aplikácie s vývojom technológií. Z práce zároveň vyplývajú tieto konkrétne kroky:
 \begin{itemize}
     \item prihlásenie existujúcim účtom Google alebo Apple prostredníctvom OAuth a OpenID Connect, ktoré Firebase Authentication podporuje,
     \item mechanizmus na získanie súhlasu zákonného zástupcu pri registrácii detí mladších ako 16 rokov (sekcia \ref{sec:gdpr}),
@@ -20,4 +20,4 @@ Súčasťou budúceho vývoja bude prinášať nové prvky programu ktoré prin�
     \item administrácia obsahu programu pre programových vedúcich SLSK.
 \end{itemize}
 
-Budúcim vývojom aplikácie sa plánujem zaoberať aj pomimo tejto záverečnej práce a chcem pomôcť zapojiť digitálne prvky do skautingu so zachovaním jeho podstaty. 
+Mojím hlavným zámerom a motiváciou v rámci tejto práce bolo pomôcť zapojiť digitálne prvky do skautingu tak, aby sa zachovala jeho podstata. Budúcim vývojom aplikácie sa preto plánujem zaoberať aj mimo tejto záverečnej práce. 
