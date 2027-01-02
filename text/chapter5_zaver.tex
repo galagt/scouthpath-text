@@ -1,23 +1,25 @@
 \chapter{Záver}
-Cieľom mojej práce bolo navrhnúť, implementovať a otestovať aplikáciu, ktorá členom Slovenského skautingu sprístupní programovú ponuku organizácie a radcom zjednoduší sledovanie pokroku členov ich družiny. V rámci práce bola navrhnutá, vytvorená, otestovaná a zverejnená mobilná aplikácia, ktorej obsahom je programová ponuka aj podpora pre družinovú spoluprácu.
+Cieľom mojej práce bolo navrhnúť, implementovať a otestovať aplikáciu, ktorá členom Slovenského skautingu sprístupní programovú ponuku organizácie a radcom zjednoduší sledovanie pokroku členov ich družiny. V rámci práce bola navrhnutá, vytvorená, otestovaná a v obchode Google Play zverejnená mobilná aplikácia, ktorej obsahom je programová ponuka aj podpora pre družinovú spoluprácu.
 
-Ciele práce boli naplnené a zverejnením aplikácie práca svoje ciele dokonca predčila. Vďaka postupnému zdokonaľovaniu prototypov sa použiteľnosť aplikácie ukázala ako dostatočná a noví používatelia plnili testovacie scenáre bez väčších problémov.
+Ciele práce boli naplnené a zverejnením aplikácie práca predčila zadanie, ktoré vyžadovalo iba HiFi prototyp. Vďaka postupnému zdokonaľovaniu prototypov sa použiteľnosť aplikácie ukázala ako dostatočná a v poslednej fáze testovania noví používatelia vo veku od 9 do 42 rokov zvládli všetky scenáre, ktoré plnili, iba pri založení vlastnej družiny dvaja z nich zaváhali.
 
-V rámci práce bola najprv prevedená analýza existujúcich riešení a cieľovej skupiny, z ktorej vzišli požiadavky na aplikáciu. Na základe týchto požiadaviek bol vypracovaný návrh robustného riešenia systému. Podľa vizuálnej identity Slovenského skautingu bolo navrhnuté aj používateľské rozhranie, ktoré zohľadňuje rôzny vek používateľov a prostredie, v ktorom sa bude aplikácia používať. Návrh zároveň vyriešil aj obmedzenia, ktoré vyplývajú z neziskového prostredia.
+V rámci práce bola najprv vykonaná analýza existujúcich riešení a cieľovej skupiny, z ktorej vzišli požiadavky na aplikáciu. Namiesto progresívnej webovej aplikácie zo zadania som zvolil natívnu aplikáciu, najmä pre jednoduché pridanie do družiny cez odkaz. Podľa vizuálnej identity Slovenského skautingu bolo navrhnuté aj používateľské rozhranie, ktoré zohľadňuje rôzny vek používateľov a prostredie, v ktorom sa aplikácia používa. Návrh zároveň vyriešil aj obmedzenia neziskového prostredia, keďže backend nevyžaduje pravidelné platby ani vlastný server.
 
-Pri implementácii som využil moderné technológie, ktoré umožnili použiť rovnaký zdrojový kód na viacerých cieľových platformách. Zároveň som pri implementácii zohľadnil a implementoval bezpečnostné opatrenia, aby sa zabránilo zneužitiu dát používateľov.
+Pri implementácii som využil framework Flutter a platformu Firebase, ktoré umožnili použiť rovnaký zdrojový kód pre Android aj iOS. Zároveň som implementoval bezpečnostné pravidlá, ktoré sprístupňujú údaje o členoch a ich progrese iba v rámci ich družiny.
 
-Testovanie aplikácie bolo neoddeliteľnou súčasťou vývoja a automatické testy som implementoval spolu so samotnou aplikáciou. Viacero fáz používateľského testovania pomohlo doladiť použiteľnosť aplikácie tak, aby bola intuitívna a jednoduchá na použitie.
+Testovanie aplikácie bolo neoddeliteľnou súčasťou vývoja a automatizované testy som implementoval spolu so samotnou aplikáciou. Viacero fáz používateľského testovania odhalilo najmä nevýrazné tlačidlá, nejasné gestá a problémy v družinovej časti. Zistené problémy som opravoval priebežne, no založenie ďalšej družiny je vhodné ešte zjednodušiť.
 
-Keď aplikácia spĺňala všetky požiadavky, ktoré musela obsahovať, prebehlo aj jej zverejnenie a postupne pribúdali používatelia. Na záver práce boli zhodnotené prvé mesiace používania aplikácie. Počas tohto obdobia som vydal aj niekoľko aktualizácií, ktoré do aplikácie priniesli nové časti programu.
+Aplikácia spĺňa všetky požiadavky z analýzy okrem programu Vlčia stopa, ktorý do prvej verzie zahrnutý nebol. Na záver práce boli zhodnotené prvé dva mesiace od zverejnenia. Počas tohto obdobia som vydal dve aktualizácie a aplikácia dosiahla maximum 28 mesačných aktívnych používateľov pri zámerne obmedzenom šírení.
 
 \section{Budúci vývoj}
-Súčasťou budúceho vývoja bude dopĺňanie ďalších prvkov programu, ktoré majú vlastné mechaniky a nezapadajú do zaužívanej štruktúry programu Slovenského skautingu. Ďalšou podstatnou časťou je monitorovanie zraniteľností a zlepšovanie bezpečnosti aplikácie s vývojom technológií. Z práce zároveň vyplývajú tieto konkrétne kroky:
+Súčasťou budúceho vývoja bude zverejnenie v App Store a dopĺňanie ďalších prvkov programu, napríklad Vlčej stopy. Ďalšou podstatnou časťou je pokračovanie v monitorovaní zraniteľností a zlepšovanie bezpečnosti aplikácie. Z práce zároveň vyplývajú tieto konkrétne kroky:
 \begin{itemize}
-    \item prihlásenie existujúcim účtom Google alebo Apple prostredníctvom OAuth a OpenID Connect, ktoré Firebase Authentication podporuje,
     \item mechanizmus na získanie súhlasu zákonného zástupcu pri registrácii detí mladších ako 16 rokov (sekcia \ref{sec:gdpr}),
-    \item nasadenie služby Firebase App Check na ochranu pred zneužitím kvóty databázy,
+    \item nasadenie služby Firebase App Check a ochrana progresu pred úpravou skautom (sekcia \ref{sec:navrh_zabezpecenia}),
+    \item návod pri prvom spustení aplikácie,
+    \item oddelené testovacie prostredie a testy bezpečnostných pravidiel v pipeline,
+    \item prihlásenie existujúcim účtom Google alebo Apple,
     \item administrácia obsahu programu pre programových vedúcich SLSK.
 \end{itemize}
 
-Mojím hlavným zámerom a motiváciou v rámci tejto práce bolo pomôcť zapojiť digitálne prvky do skautingu tak, aby sa zachovala jeho podstata. Budúcim vývojom aplikácie sa preto plánujem zaoberať aj mimo tejto záverečnej práce. 
+Mojím hlavným zámerom a motiváciou v rámci tejto práce bolo pomôcť zapojiť digitálne prvky do skautingu tak, aby sa zachovala jeho podstata. Budúcim vývojom aplikácie sa preto plánujem zaoberať aj mimo tejto záverečnej práce.

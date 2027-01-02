@@ -1,15 +1,15 @@
 \chapter{Testovanie}
 \begin{chapterabstract}
-Táto kapitola sa venuje testovaniu aplikácie, ktoré slúži na overenie jej kvality. Aplikáciu som overoval z dvoch strán. Používateľským testovaním som overoval použiteľnosť a prebiehalo v troch fázach, od LoFi prototypu až po iteratívne testovanie nasadenej aplikácie. Automatizovaným testovaním som overoval správnosť na úrovni jednotiek, bezpečnostných pravidiel aj celých používateľských scenárov. Na záver kapitoly zhŕňam, ako boli overené jednotlivé požiadavky.
+Táto kapitola sa venuje testovaniu aplikácie, ktoré slúži na overenie jej kvality. Aplikáciu som overoval z dvoch strán. Používateľským testovaním som overoval použiteľnosť a prebiehalo v štyroch fázach, od LoFi prototypu až po testovanie nasadenej aplikácie s používateľmi rôzneho veku. Automatizovaným testovaním som overoval správnosť na úrovni jednotiek, bezpečnostných pravidiel aj celých používateľských scenárov. Na záver kapitoly zhŕňam, ako boli overené jednotlivé požiadavky.
 \end{chapterabstract}
 
 \section{Používateľské testovanie}
-Používateľské testovanie prebiehalo v troch fázach. Prvou bolo testovanie LoFi prototypu, ktoré sa zameriavalo na logické členenie aplikácie a navigáciu. Druhou bolo skupinové testovanie vyvíjanej aplikácie so skautmi a radcami. V tretej fáze som prešiel na iteratívne testovanie s menším počtom testerov, pri ktorom nájdené chyby opravujem priebežne medzi jednotlivými sedeniami.
+Používateľské testovanie prebiehalo v štyroch fázach. Prvou bolo testovanie LoFi prototypu, ktoré sa zameriavalo na logické členenie aplikácie a navigáciu. Druhou bolo skupinové testovanie vyvíjanej aplikácie so skautmi a radcami. V tretej fáze som prešiel na iteratívne testovanie s menším počtom testerov, pri ktorom nájdené chyby opravujem priebežne medzi jednotlivými sedeniami. Štvrtou fázou bolo testovanie s ďalšími piatimi testermi vo veku od 9 do 42 rokov. LoFi prototyp sa testoval v prvej z týchto fáz, zvyšné tri ďalej označujem ako prvú až tretiu fázu testovania aplikácie.
 
 \subsection{Priebeh testovania}
 Každé sedenie malo rovnakú štruktúru. Tester najprv vyplnil vstupný dotazník, potom plnil testovacie scenáre na zariadení a na záver vyplnil dotazník spätnej väzby. Pred začiatkom som ho oboznámil s cieľom testovania a s tým, že neúspech pri plnení scenára nie je jeho chybou, ale chybou aplikácie. Počas plnenia scenárov som testera pozoroval a zapisoval si miesta, kde zaváhal alebo postupoval inak, ako som očakával.
 
-Keďže väčšinu testerov tvorili maloletí, výsledky v práci uvádzam anonymizovane a testeri sú označení iba poradovým číslom T1 až T7.
+Keďže väčšinu testerov tvorili maloletí, výsledky v práci uvádzam anonymizovane a testeri sú označení iba poradovým číslom T1 až T12.
 
 \subsection{Dotazník pred testovaním}
 Vstupný dotazník slúžil na zaradenie testera do vekovej kategórie a na určenie, či bude plniť aj scenáre radcu. Obsahoval nasledujúce otázky:
@@ -30,7 +30,7 @@ Na získanie spätnej väzby som použil dotazník s otázkami na celkový dojem
 \end{enumerate}
 
 \subsection{Testovacie scenáre}
-Testovacie scenáre vychádzajú z prípadov použitia z analýzy. Každý tester plnil scenáre člena a tester, ktorý už radcuje alebo s radcovaním začína, plnil aj scenáre radcu.
+Testovacie scenáre vychádzajú z prípadov použitia z analýzy. Každý tester plnil scenáre člena a tester, ktorý už radcuje alebo s radcovaním začína, plnil aj scenáre radcu. V tretej fáze testovania aplikácie plnili scenáre radcu aj dvaja testeri, ktorí sa radcovaniu nevenujú.
 
 Testovací scenár pre radcov:
 \begin{enumerate}
@@ -39,7 +39,7 @@ Testovací scenár pre radcov:
     \item Zobrazte zoznam členov družiny.
     \item Na schôdzke ste so všetkými členmi družiny splnili úlohu Identita z Prvého skauta. Splňte túto úlohu členom družiny v aplikácii.
     \item Blíži sa koniec roka a chcete zistiť, komu sa podarilo splniť úlohu Tik-tak z Prvého skauta. Zobrazte progres všetkých členov družiny v tejto úlohe.
-    \item Člen vašej družiny Breza nemá smartfón, no chcete evidovať jeho progres. Vytvorte virtuálneho člena družiny s prezývkou Breza. (Pridané v tretej fáze testovania.)
+    \item Člen vašej družiny Breza nemá smartfón, no chcete evidovať jeho progres. Vytvorte virtuálneho člena družiny s prezývkou Breza. (Pridané v druhej fáze testovania aplikácie.)
 \end{enumerate}
 
 Testovací scenár pre členov:
@@ -113,7 +113,7 @@ Všetci testeri uviedli pravidelnú účasť na zborových podujatiach. Výsledk
     \label{tab:scenare_radca}
 \end{table}
 
-Odpovede z dotazníka po testovaní sú v tabuľke \ref{tab:dotaznik1}. Celkový zážitok testeri hodnotili na stupnici do 10. Voľné odpovede uvádzam s doplnenou diakritikou, inak v podobe, v akej ich testeri napísali.
+Odpovede z dotazníka po testovaní sú v tabuľke \ref{tab:dotaznik1}. Celkový zážitok testeri hodnotili na stupnici do 10.
 
 \begin{table}[htbp]
     \centering
@@ -167,7 +167,83 @@ Keďže ide o skúsenú používateľku aj radkyňu, odhalila viacero problémov
     \label{tab:problemy2}
 \end{table}
 
-Niektoré zistenia potvrdzujú problémy z prvej fázy, najmä nevýrazné tlačidlá a nejasné gestá. Nové sú hlavne problémy so spätnou väzbou a s družinovou časťou, ktoré mladší testeri nemohli odhaliť, pretože družinu nevedú. Chýbajúcu odozvu pri splnení úlohy som už opravil: po splnení úlohy sa zobrazí krátke oznámenie v spodnej časti obrazovky (snackbar). Opravy ďalších problémov a ďalšie sedenia druhej fázy prebiehajú priebežne.
+Niektoré zistenia potvrdzujú problémy z prvej fázy, najmä nevýrazné tlačidlá a nejasné gestá. Nové sú hlavne problémy so spätnou väzbou a s družinovou časťou, ktoré mladší testeri nemohli odhaliť, pretože družinu nevedú. Chýbajúcu odozvu pri splnení úlohy som už opravil: po splnení úlohy sa zobrazí krátke oznámenie v spodnej časti obrazovky (snackbar). Ďalšie problémy opravujem priebežne.
+
+\section{Tretia fáza testovania aplikácie}
+Tretej fázy sa zúčastnilo päť nových testerov (T8 až T12) vo veku 9, 14, 17, 19 a 42 rokov. Oproti predchádzajúcim fázam sa tak rozšírilo vekové rozpätie testerov, keďže najmladší tester prvej fázy mal 12 rokov a najstaršia testerka druhej fázy 25 rokov. Jeden z testerov (T10) nie je členom skautskej organizácie. Testeri plnili rovnaké scenáre ako v druhej fáze. Ich profil je v tabuľke \ref{tab:testeri3}, kde stĺpec Člen vyjadruje členstvo v skautskej organizácii.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|c|l|}
+        \hline
+        \textbf{Tester} & \textbf{Vek} & \textbf{Smartfón (roky)} & \textbf{Člen} & \textbf{Aktívna účasť} \\ \hline
+        T8 & 9 & 2 & áno & program \\ \hline
+        T9 & 14 & 4 & áno & program, začiatky radcovania \\ \hline
+        T10 & 17 & 7 & nie & žiadna \\ \hline
+        T11 & 19 & 10 & áno & program \\ \hline
+        T12 & 42 & 15 & áno & radcovanie \\ \hline
+    \end{tabular}
+    \caption{Profil testerov tretej fázy}
+    \label{tab:testeri3}
+\end{table}
+
+Deväťročný tester T8 plnil iba prvé štyri scenáre člena. Piaty scenár, teda založenie vlastnej družiny, som mu nezadal, pretože sa s radcovaním počíta až vo vyššom veku. Z rovnakého dôvodu sa nezapojil ani do scenárov radcu. Ostatní štyria testeri plnili všetky scenáre člena aj radcu, a to vrátane testerov T10 a T11, ktorí sa radcovaniu nevenujú. Zapojil som ich zámerne, aby som overil, či je radcovská časť aplikácie použiteľná aj pre niekoho, kto s radcovaním len začína a nemá s ním reálnu prax. Výsledky sú v tabuľkách \ref{tab:scenare_clen3} a \ref{tab:scenare_radca3}, kde Ú znamená úspešne, Č čiastočne a pomlčka označuje scenár, ktorý tester neplnil.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|l|c|c|c|c|c|c|}
+        \hline
+        \textbf{Scenár člena} & \textbf{T8} & \textbf{T9} & \textbf{T10} & \textbf{T11} & \textbf{T12} & \textbf{Úspešne} \\ \hline
+        1 Účet a pridanie do družiny & Ú & Ú & Ú & Ú & Ú & 5/5 \\ \hline
+        2 Sledovanie odborky & Ú & Ú & Ú & Ú & Ú & 5/5 \\ \hline
+        3 Splnenie úloh odborky & Ú & Ú & Ú & Ú & Ú & 5/5 \\ \hline
+        4 Žiadosť o schválenie & Ú & Ú & Ú & Ú & Ú & 5/5 \\ \hline
+        5 Založenie vlastnej družiny & -- & Ú & Č & Ú & Č & 2/4 \\ \hline
+    \end{tabular}
+    \caption{Výsledky scenárov člena v tretej fáze}
+    \label{tab:scenare_clen3}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|l|c|c|c|c|c|}
+        \hline
+        \textbf{Scenár radcu} & \textbf{T9} & \textbf{T10} & \textbf{T11} & \textbf{T12} & \textbf{Úspešne} \\ \hline
+        1 Účet a založenie družiny & Ú & Ú & Ú & Ú & 4/4 \\ \hline
+        2 Kód družiny & Ú & Ú & Ú & Ú & 4/4 \\ \hline
+        3 Zoznam členov & Ú & Ú & Ú & Ú & 4/4 \\ \hline
+        4 Splnenie úlohy členom & Ú & Ú & Ú & Ú & 4/4 \\ \hline
+        5 Progres družiny v úlohe & Ú & Ú & Ú & Ú & 4/4 \\ \hline
+        6 Virtuálny člen & Ú & Ú & Ú & Ú & 4/4 \\ \hline
+    \end{tabular}
+    \caption{Výsledky scenárov radcu v tretej fáze}
+    \label{tab:scenare_radca3}
+\end{table}
+
+Odpovede z dotazníka po testovaní sú v tabuľke \ref{tab:dotaznik3}. Návrhy na zlepšenie neuviedol žiadny z testerov, preto ich tabuľka neobsahuje.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{|c|c|c|p{6.2cm}|}
+        \hline
+        \textbf{Tester} & \textbf{Zážitok} & \textbf{Navigácia} & \textbf{Čo sa páčilo a čo nie} \\ \hline
+        T8 & 9 & bez problémov & prehľadnosť programu \\ \hline
+        T9 & 9 & bez problémov & výzor aplikácie \\ \hline
+        T10 & 9 & dobrá & vyzerá to super \\ \hline
+        T11 & 10 & dobrá & prehľadnosť Rangerského horizontu, jednoduchosť aplikácie \\ \hline
+        T12 & 9 & dobrá & prehľad družiny bol parádny \\ \hline
+    \end{tabular}
+    \caption{Odpovede z dotazníka po testovaní v tretej fáze}
+    \label{tab:dotaznik3}
+\end{table}
+
+\subsection{Vyhodnotenie tretej fázy}
+Všetci testeri dosiahli výsledok vo všetkých scenároch, ktoré plnili. Menšie problémy sa objavili iba v piatom scenári člena, pri ktorom testeri T10 a T12 so založením vlastnej družiny spočiatku zaváhali, no napokon ho zvládli, preto som ho u nich hodnotil ako čiastočne splnený. Zvyšní dvaja testeri tento scenár splnili bez problémov. Scenáre radcu zvládli bez problémov všetci štyria testeri, ktorí ich plnili, hoci dvaja z nich sa radcovaniu nevenujú a jeden nie je ani členom skautskej organizácie. Naznačuje to, že radcovskú časť aplikácie dokáže používať aj začínajúci radca bez predchádzajúcej praxe.
+
+Celkový zážitok ohodnotili štyria testeri známkou 9 a jeden známkou 10. Priemerné hodnotenie tak bolo 9,2, kým v prvej fáze 8,5. Navigáciu nikto neoznačil za problematickú. Testeri oceňovali najmä prehľadnosť a vzhľad aplikácie.
+
+Najväčší rozdiel oproti prvej fáze je v dvoch scenároch, ktoré v nej dopadli najhoršie. Založenie vlastnej družiny v prvej fáze nesplnil očakávanou cestou žiadny zo šiestich testerov, v tretej fáze ho úspešne splnili dvaja zo štyroch testerov a zvyšní dvaja čiastočne. Zobrazenie progresu družiny vo vybranej úlohe v prvej fáze úspešne splnil jeden zo šiestich testerov, v tretej všetci štyria. Keďže ide o malý počet testerov a v každej fáze testovali iní ľudia, tieto výsledky nemožno chápať ako štatistický dôkaz zlepšenia. Zaváhanie dvoch testerov zároveň ukazuje, že založenie ďalšej družiny zostáva najmenej zrejmou časťou testovaných scenárov a je vhodné ho ďalej zjednodušiť.
 
 \section{Automatizované testovanie}
 Okrem používateľského testovania som počas vývoja písal aj automatizované testy. Rozdelil som ich podľa veľkosti testovanej časti do troch úrovní: jednotkové a widget testy, testy bezpečnostných pravidiel a systémové testy celých scenárov. Jednotkové, widget a systémové testy sa spúšťajú automaticky pri každom pull requeste.
